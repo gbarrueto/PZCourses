@@ -22,7 +22,7 @@ AllCops:
 
 # Layout
 Layout/LineLength:
-  Max: 120
+  Max: 100
   Enabled: true
 Layout/AssignmentIndentation:
   Enabled: true
@@ -32,7 +32,7 @@ Layout/IndentationStyle:
   Enabled: true
 Layout/IndentationWidth:
   Enabled: true
-  Width: 2
+  Width: 4
 Layout/MultilineMethodCallIndentation:
   Enabled: true
 Layout/ArgumentAlignment:
