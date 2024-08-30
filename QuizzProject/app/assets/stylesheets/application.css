@@ -13,3 +13,7 @@
  *= require_tree .
  *= require_self
  */
+h1 {
+    color: rgb(52, 146, 222);
+    font-size: 5em;
+}
