@@ -1,6 +1,6 @@
 databases:
-  - name: Grupo71
-    databaseName: ZomboiDB
+  - name: grupo71
+    databaseName: zomboidb
     user: mysite
     plan: free
 
