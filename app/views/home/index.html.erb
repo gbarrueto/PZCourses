@@ -1,8 +1,9 @@
-<main class="container">
-  <div class="row text-center justify-content-center">
-    <div class="col">
-      <h1 class="display-4">Hello World!</h1>
-        <%= image_tag 'zomboidIcon64.png', alt: 'Spiffo', class: 'img-fluid' %>
-    </div>
-  </div>
-</main>
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Home#index</title>
+  </head>
+  <body>
+    <h1 style="text-align:center;color:green">Hello, world!</h1>
+    <img src="<%= asset_path('zomboidIcon64.png') %>" style="display:block;margin:auto">
+  </body>
