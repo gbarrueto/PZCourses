@@ -9,7 +9,7 @@ services:
     name: pzcourses
     runtime: ruby
     plan: free
-    buildCommand: "./QuizzProject/bin/render-build.sh"
+    buildCommand: "./bin/render-build.sh"
     # preDeployCommand: "bundle exec rails db:migrate" # preDeployCommand only available on paid instance types
     startCommand: "bundle exec rails server"
     envVars:
