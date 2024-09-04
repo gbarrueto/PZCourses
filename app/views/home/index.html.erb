@@ -5,5 +5,23 @@
   </head>
   <body>
     <h1 style="text-align:center;color:green">Hello, world!</h1>
-    <img src="<%= asset_path('zomboidIcon64.png') %>" style="display:block;margin:auto">
+    
+    <!-- Imagen como botón -->
+    <img src="<%= asset_path('zomboidIcon64.png') %>" style="display:block;margin:auto; cursor: pointer;" id="sound-button">
+
+    <!-- Audio -->
+    <audio id="sound-effect" src="<%= asset_path('m_zombie.mp3') %>"></audio>
+
+    <!-- Script para reproducir el sonido -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const button = document.getElementById('sound-button');
+        const sound = document.getElementById('sound-effect');
+
+        button.addEventListener('click', function() {
+          sound.play();
+        });
+      });
+    </script>
   </body>
+</html>
