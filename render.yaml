@@ -1,5 +1,5 @@
 databases:
-  - name: grupo71
+  - name: grupo71_2
     databaseName: zomboidb
     user: mysite
     plan: free
