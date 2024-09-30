@@ -1,7 +1,7 @@
 class CreateBuzons < ActiveRecord::Migration[7.0]
   def change
     create_table :buzons do |t|
-      t.string :cantidad_mensajes
+      t.integer :cantidad_mensajes
 
       t.timestamps
     end
