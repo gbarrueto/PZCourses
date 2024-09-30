@@ -5,4 +5,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "articles#index"
   root "home#index"
+
+  # Student request
+  delete "course_student/:course_id/:student_id", to: "course_student#abandon_course"
 end
