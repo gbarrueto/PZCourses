@@ -1,0 +1,2 @@
+class Buzon < ApplicationRecord
+end
