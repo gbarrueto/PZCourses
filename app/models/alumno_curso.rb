@@ -1,0 +1,2 @@
+class AlumnoCurso < ApplicationRecord
+end
