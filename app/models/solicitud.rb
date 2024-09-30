@@ -1,2 +1,0 @@
-class Solicitud < ApplicationRecord
-end

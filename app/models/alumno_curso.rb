@@ -1,2 +1,0 @@
-class AlumnoCurso < ApplicationRecord
-end

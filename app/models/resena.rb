@@ -1,2 +1,0 @@
-class Resena < ApplicationRecord
-end
