@@ -8,13 +8,11 @@ class CourseStudentController < ApplicationController
 
     if @course_student
       @course_student.destroy
-      
-      # course = Course.find(params[:course_id])
-      # people_n = course.people_amount - 1
-      # course.update(people_amount: people_n)
-      render json: { message: "Course abandoned "}, status: :ok
+      @message = "Course abandoned"
+      render json: { message: @message}, status: :ok
     else
-      render json: { message: "Course or student not found "}, status: :not_found
+      @message = "Course or student not found"
+      render json: { message: @message }, status: :not_found
     end
   end
 
