@@ -1,10 +1,10 @@
 class CreateMessages < ActiveRecord::Migration[7.0]
   def change
     create_table :messages do |t|
-      t.string :mailbox_id
-      t.string :student_id
-      t.string :body
-      t.string :date
+      t.references :mailbox_id
+      t.references :student_id
+      t.string     :body
+      t.date       :date
 
       t.timestamps
     end
