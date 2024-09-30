@@ -1,13 +1,13 @@
 class Student < ApplicationRecord
-    has_many :resenas, dependent: :destroy
-    has_many :solicitudes, dependent: :destroy
-    has_many :mensajes, dependent: :destroy
-    has_many :alumno_cursos, dependent: :destroy
-    has_many :cursos, through: :alumno_cursos
+    has_many :reviews, dependent: :destroy
+    has_many :requests, dependent: :destroy
+    has_many :messagges, dependent: :destroy
+    has_many :course_students, dependent: :destroy
+    has_many :courses, through: :course_students
 
-    validates :nombre, presence: true
-    validates :descripcion, length: { maximum: 500 }
-    validates :numero_de_telefono, presence: true, uniqueness: true, length: { is: 11 }
-    validates :correo, presence: true, uniqueness: true
-    validates :contrasena, presence: true
+    validates :name, presence: true
+    validates :description, length: { maximum: 500 }
+    validates :phone, presence: true, uniqueness: true, length: { is: 11 }
+    validates :email, presence: true, uniqueness: true
+    validates :password, presence: true
 end
