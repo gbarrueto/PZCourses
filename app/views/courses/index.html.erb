@@ -4,7 +4,6 @@
 
 <div id="courses">
   <h1> Courses </h1>
-  <h2> Current user: <%= current_student.id %> </h2>
   <table class="styled-table">
     <thead>
       <tr>
@@ -20,7 +19,6 @@
     <tbody>
   <% @courses.each do |course| %>
     <tr>
-    <td><%= course.id %></td>
     <td><%= course.title %></td>
     <td><%= course.description %></td>
     <td><%= course.people_amount %></td>
@@ -28,7 +26,7 @@
     <td><%= course.class_type %></td>
     <td><%= course.questions_quizz %></td>
     <td><%= link_to "Show this course", course %></td>
-    <td><button id="request-join-button-<%= course.id %>" type="button" onClick="request_join_course(<%= course %>)">Request Join</button></td>
+    <td><button id="request-join-button-<%= course.id %>" type="button" onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>)">Request Join</button></td>
     </tr>
   <% end %>
     </tbody>
@@ -39,23 +37,20 @@
 
 
 <script>
-  function request_join_course(course) {
-    console.log("in function");
-    const request_button = document.getElementById(`request-join-button-${course.id}`);
-    console.log("button get");
+  function request_join_course(course_id, professor_id) {
+    const request_button = document.getElementById(`request-join-button-${course_id}`);
     request_button.disabled = true;
     const request_data = {
-      resource: {
-        student_id: <%= current_student.id %>,
-        requested_course_id: course.id,
-        professor_id: couser.professor.id,
+      request: {
+        student_id: "<%= current_student.id %>",
+        requested_course_id: course_id,
+        professor_id: professor_id,
         description: "",
         date_course_range: "30-10-24",
         status: "Pending",
         request_type: "Join"
       }
     }
-    console.log("request created");
 
     fetch(`/requests`, {
       method: 'POST',
@@ -67,7 +62,7 @@
     })
     .then(response => response.json())
     .then(data => {
-      if (data.resource) {
+      if (data.id) {
         alert('Request successful')
       }
       else {
@@ -76,6 +71,7 @@
       }
     })
     .catch(error => {
+      alert("Error has happened");
       console.error('Error:', error)
       request_button.disabled = false;
     });
