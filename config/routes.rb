@@ -8,4 +8,15 @@ Rails.application.routes.draw do
 
   # CourseStudent requests
   resources :course_students
+
+  # devise
+  
+  devise_for :students, controllers: {
+    sessions: 'students/sessions',
+    registrations: 'students/registrations',
+    passwords: 'students/passwords',
+    confirmations: 'students/confirmations',
+    unlocks: 'students/unlocks'
+  }
+  
 end
