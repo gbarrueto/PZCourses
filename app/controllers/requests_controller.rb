@@ -18,9 +18,9 @@ class RequestsController < ApplicationController
     @request = Request.new(request_params)
 
     if @request.save
-      render json: { message: 'Request created', resource: @request }
+      render json: @request
     else
-      render json: { errors: @request.errors.full_messages }
+      render json: @request.errors
     end
   end
 
