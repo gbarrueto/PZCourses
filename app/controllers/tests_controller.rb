@@ -1,4 +1,4 @@
-class TestController < ApplicationController
+class TestsController < ApplicationController
 
   # GET /tests
   def index
