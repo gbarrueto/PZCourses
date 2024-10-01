@@ -17,8 +17,8 @@ Rails.application.routes.draw do
   # RUTAS TEST.
   resources :tests
 
-
   # RUTAS COURSESTUDENT
+
   resources :course_students
 
   # RUTAS REQUEST
