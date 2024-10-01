@@ -1,0 +1,58 @@
+class CoursesController < ApplicationController
+
+  # GET /courses
+  def index
+    @courses = Course.all
+  end
+
+  # GET /courses/1
+  def show
+    @course = Course.find(params[:id])
+  end
+
+  # GET /courses/new
+  def new 
+    @course = Course.new
+    @test = Test.new
+  end
+
+  # POST /courses
+  def create
+    @course = Course.new(course_params)
+    if @course.save
+      logger.info "redirect"
+      redirect_to course_url(@course), notice: "Course was successfully created."
+    else
+      render :new, status: :unprocessable_entity
+    end
+  end
+
+  # GET /courses/1/edit
+  def edit
+    @course = Course.find(params[:id])
+  end
+
+  # PATCH/PUT /courses/1 
+  def update
+    @course = Course.find(params[:id])
+    if @course.update(course_params)
+      redirect_to course_url(@course), notice: "Course was successfully updated."
+    else
+      render :edit, status: :unprocessable_entity 
+    end
+  end
+
+  # DELETE /courses/1
+  def destroy
+    @course = Course.find(params[:id])
+    @course.destroy
+    redirect_to course_url, notice: "Course was successfully destroyed."
+    
+  end
+
+  private
+    def course_params
+      params.require(:course).permit(:professor_id, :mailbox_id, :description, :title, :people_amount, :date, :class_type, :questions_quizz)
+    end
+
+end

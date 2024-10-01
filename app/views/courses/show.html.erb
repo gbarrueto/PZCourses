@@ -1,0 +1,35 @@
+<p style="color: green"><%= notice %></p>
+
+<div>
+  <%= link_to "Edit this Course", edit_course_path(@course) %> |
+  <%= link_to "Back to Courses", courses_path %>
+</div>
+<table class="styled-table">
+  <tr>
+    <td><b>Title:</b></td>
+    <td><i><%= @course.title %></i></td>
+  <tr>
+  <tr>
+    <td><b>Description:</b></td>
+    <td><i><%= @course.description %></i></td>
+  <tr>
+  <tr>
+    <td><b>People_amount:</b></td>
+    <td><i><%= @course.people_amount %></i></td>
+  <tr>
+  <tr>
+    <td><b>Date:</b></td>
+    <td><i><%= @course.date %></i></td>
+  <tr>
+  <tr>
+    <td><b>Class_type:</b></td>
+    <td><i><%= @course.class_type %></i></td>
+  <tr>
+  <tr>
+    <td><b>Questions_quizz:</b></td>
+    <td><i><%= @course.questions_quizz %></i></td>
+  <tr>
+</table>
+<div>
+  <%= button_to "Destroy", @course, method: :delete, class:"button-2" %>
+</div>
