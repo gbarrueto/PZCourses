@@ -15,6 +15,13 @@ class CourseStudentsController < ApplicationController
 
   # POST /course_students
   def create
+    @course_student = CourseStudent.new(course_student_params)
+
+    if @course_student.save
+      render json: @course_student
+    else
+      render json: @course_student.errors
+    end
   end
 
   # GET /course_students/:id/edit
@@ -27,14 +34,10 @@ class CourseStudentsController < ApplicationController
 
   # DELETE /course_students/:id
   def destroy
-    # @course_student = CourseStudent.find_by( student_id: params[:student_id], course_id: params[:course_id] )
     @course_student = CourseStudent.find(params[:id])
 
     if @course_student
       @course_student.destroy
-      # redirect_to course_students_url, notice: "CourseStudent destroyed"
-    # else
-    #   redirect_to course_students_url, notice: "CourseStudent not found"
     end
   end
 
