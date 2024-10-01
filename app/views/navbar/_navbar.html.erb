@@ -1,0 +1,40 @@
+<nav id="<%= navbar_id %>" class="navbar navbar-expand-lg navbar-light bg-light">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+      <img src="<%= asset_path 'zomboidIcon64.png' %>" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
+      PZCourses
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="#">Acerca de</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Contacto</a>
+        </li>
+
+        <% if student_signed_in? %>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Perfil</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Notificaciones</a>
+          </li>
+          <li class="nav-item">
+            <%= button_to 'Desconectarse', destroy_student_session_path, method: :delete, class: 'btn btn-link nav-link' %>
+          </li>
+        <% else %>
+          <li class="nav-item">
+            <%= link_to "Iniciar sesión", new_student_session_path, class: "nav-link" %>
+          </li>
+          <li class="nav-item">
+            <%= link_to "Registrarse", new_student_registration_path, class: "nav-link" %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</nav>

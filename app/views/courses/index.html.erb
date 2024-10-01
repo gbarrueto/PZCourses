@@ -25,10 +25,12 @@
     <td><%= course.class_type %></td>
     <td><%= course.questions_quizz %></td>
     <td><%= link_to "Show this course", course %></td>
-    <% if Request.where(student_id: current_student.id, requested_course_id: course.id).exists? or CourseStudent.where(student_id: current_student.id, course_id: course.id).exists? %>
-      <td><button id="request-join-button-<%= course.id %>" type="button" disabled=true onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>)">Request Join</button></td>
-    <% else %>
-      <td><button id="request-join-button-<%= course.id %>" type="button" onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>)">Request Join</button></td>
+    <% if student_signed_in? %>
+      <% if Request.where(student_id: current_student.id, requested_course_id: course.id).exists? or CourseStudent.where(student_id: current_student.id, course_id: course.id).exists? %>
+        <td><button id="request-join-button-<%= course.id %>" type="button" disabled=true onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">Request Join</button></td>
+      <% else %>
+        <td><button id="request-join-button-<%= course.id %>" type="button" onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">Request Join</button></td>
+      <% end %>
     <% end %>
     </tr>
   <% end %>
@@ -40,12 +42,12 @@
 
 
 <script>
-  function request_join_course(course_id, professor_id) {
+  function request_join_course(course_id, professor_id, student_id) {
     const request_button = document.getElementById(`request-join-button-${course_id}`);
     request_button.disabled = true;
     const request_data = {
       request: {
-        student_id: "<%= current_student.id %>",
+        student_id: student_id,
         requested_course_id: course_id,
         professor_id: professor_id,
         description: "",

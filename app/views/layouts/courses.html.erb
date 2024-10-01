@@ -15,7 +15,7 @@
     <article id="mainCourses">
     <%= yield %>
     </article>
-    <nav id="mainNav">Nav</nav>
+    <%= render 'navbar/navbar', navbar_id: 'mainNav' %>
     <div id="siteAds">Ads</div>
     <footer id="pageFooter"> Nuevo Footer</footer>
   </body>
