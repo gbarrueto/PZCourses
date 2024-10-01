@@ -6,6 +6,9 @@ Rails.application.routes.draw do
   # root "articles#index"
   root "home#index"
 
+  # CourseStudent requests
+  resources :course_students
+
   # devise
   
   devise_for :students, controllers: {
@@ -15,4 +18,5 @@ Rails.application.routes.draw do
     confirmations: 'students/confirmations',
     unlocks: 'students/unlocks'
   }
+  
 end
