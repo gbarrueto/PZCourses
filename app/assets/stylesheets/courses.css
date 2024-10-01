@@ -1,4 +1,4 @@
-body { 
+.course_body { 
     display: grid;
     grid-template-areas: 
         "header header ads"
@@ -15,22 +15,22 @@ header, footer, article, nav, div {
     padding: 1.2em;
 }
 
-#pageHeader {
+.course_body #pageHeader {
     grid-area: header;
     background-color: blue;
 }
-#pageFooter {
+.course_body #pageFooter {
     grid-area: footer;
     background-color: antiquewhite;
 }
-#mainArticle { 
+.course_body #mainArticle { 
     grid-area: article;      
 }
-#mainNav { 
+.course_body #mainNav { 
     grid-area: nav; 
     background-color: beige;
 }
-#siteAds { 
+.course_body #siteAds { 
     grid-area: ads; 
     background-color: aliceblue;
 } 
@@ -48,7 +48,7 @@ header, footer, article, nav, div {
       grid-template-columns: 1fr;
    }
   }
-.styled-table {
+  .course_body .styled-table {
     border-collapse: collapse;
     margin: 25px 0;
     font-size: 0.9em;
@@ -57,37 +57,37 @@ header, footer, article, nav, div {
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
 }
 
-.styled-table thead tr {
+.course_body .styled-table thead tr {
     background-color: #009879;
     color: #ffffff;
     text-align: left;
 }
 
-.styled-table th,
-.styled-table td {
+.course_body .styled-table th,
+.course_body .styled-table td {
     padding: 12px 15px;
 }
 
-.styled-table tbody tr {
+.course_body .styled-table tbody tr {
     border-bottom: 1px solid #dddddd;
 }
 
-.styled-table tbody tr:nth-of-type(even) {
+.course_body .styled-table tbody tr:nth-of-type(even) {
     background-color: #f3f3f3;
 }
 
-.styled-table tbody tr:last-of-type {
+.course_body .styled-table tbody tr:last-of-type {
     border-bottom: 2px solid #009879;
 }
 
-.styled-table tbody tr.active-row {
+.course_body .styled-table tbody tr.active-row {
     font-weight: bold;
     color: #009879;
 }
 
 
 
-.button {
+.course_body .button {
   appearance: none;
   background-color: #009879;
   border: 1px solid rgba(27, 31, 35, .15);
@@ -111,7 +111,7 @@ header, footer, article, nav, div {
   vertical-align: middle;
   white-space: nowrap;
 }
-.button-2 {
+.course_body .button-2 {
     appearance: none;
     background-color: red;
     border: 1px solid rgba(27, 31, 35, .15);
@@ -137,18 +137,18 @@ header, footer, article, nav, div {
   }
 
 
-form {
+  .course_body form {
 	width: 100%;
 	max-width: 28rem;
 }
 
 
-label {
+.course_body label {
     display: block;
     width: max-content;
 }
 
-input {
+.course_body input {
 	color: inherit;
 	border: 2px solid #666;
 	padding: .5rem;
