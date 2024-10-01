@@ -25,7 +25,7 @@
       <td><%= request.status %></td>
       <td><%= request.request_type %></td>
       <td><button id="accept-request-button-<%= request.id %>" type="button" onClick="accept_request(<%= request.id %>, <%= request.student_id %>, <%= request.requested_course_id %>)">Accept Request</button></td>
-      <td><button id="deny-request-button-<%= request.id %>" type="button" onClick="deny_request()">Deny Request</button></td>
+      <td><button id="deny-request-button-<%= request.id %>" type="button" onClick="deny_request(<%= request.id %>)">Deny Request</button></td>
     </tr>
   <% end %>
     </tbody>
@@ -34,6 +34,7 @@
 
 
 <script>
+
   function destroy_request(request_id) {
     fetch(`/requests/${request_id}`, {
       method: 'DELETE',
@@ -47,7 +48,7 @@
         window.location.reload(); // Redirect to the course_students page
       }
       else {
-        alert("Couldn't abandon course");
+        alert("Couldn't delete request");
       }
     })
     .catch(error => {
@@ -95,7 +96,12 @@
     });
   }
 
-  function deny_request() {
+  function deny_request(request_id) {
+    const accept_button = document.getElementById(`accept-request-button-${request_id}`);
+    const deny_button = document.getElementById(`deny-request-button-${request_id}`);
+    accept_button.disabled = true;
+    deny_button.disabled = true;
 
+    destroy_request(request_id);
   }
 </script>
