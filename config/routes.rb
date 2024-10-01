@@ -6,6 +6,18 @@ Rails.application.routes.draw do
   # root "articles#index"
   root "home#index"
 
+  # --------- KAEL CHANGES ----------------
+
+  # RUTAS PROFESOR.
+  resources :professors
+
+  # RUTAS CURSO.
+  resources :courses
+
+  # RUTAS TEST.
+  resources :tests
+
+
   # CourseStudent requests
   resources :course_students
 
@@ -18,5 +30,5 @@ Rails.application.routes.draw do
     confirmations: 'students/confirmations',
     unlocks: 'students/unlocks'
   }
-  
+ 
 end
