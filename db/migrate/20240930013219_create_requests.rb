@@ -7,7 +7,7 @@ class CreateRequests < ActiveRecord::Migration[7.0]
       t.string :description
       t.date :date_course_range
       t.string :status
-      t.string :type
+      t.string :request_type
 
       t.timestamps
     end

@@ -1,0 +1,31 @@
+<p style="color: green"><%= notice %></p>
+
+<div id="requests">
+  <h1> Requests </h1>
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>student_id</th>
+        <th>course_id</th>
+        <th>professor_id</th>
+        <th>description</th>
+        <th>date_course_range</th>
+        <th>status</th>
+        <th>type</th>
+      </tr>
+    </thead>
+    <tbody>
+  <% @requests.each do |request| %>
+    <tr>
+      <td><%= request.student_id %></td>
+      <td><%= request.requested_course_id %></td>
+      <td><%= request.professor_id %></td>
+      <td><%= request.description %></td>
+      <td><%= request.date_course_range %></td>
+      <td><%= request.status %></td>
+      <td><%= request.request_type %></td>
+    </tr>
+  <% end %>
+    </tbody>
+  </table>  
+</div>
