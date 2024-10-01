@@ -4,7 +4,7 @@
   <%= render "students/shared/error_messages", resource: resource %>
 
   <div class="field">
-    <%= f.label :name %><br />
+    <%= f.label :nombre %><br />
     <%= f.text_field :name, autofocus: true, autocomplete: "name" %>
   </div>
 
@@ -14,13 +14,13 @@
   </div>
 
   <div class="field">
-    <%= f.label :phone %><br />
+    <%= f.label :Telefono %><br />
     <%= f.phone_field :phone, autofocus: true, autocomplete: "phone", class: "form-control", placeholder: "569 1234 5678" %>
   </div>
 
 
   <div class="field">
-    <%= f.label :password %>
+    <%= f.label :Contraseña %>
     <% if @minimum_password_length %>
     <em>(<%= @minimum_password_length %> characters minimum)</em>
     <% end %><br />
@@ -28,7 +28,7 @@
   </div>
 
   <div class="field">
-    <%= f.label :password_confirmation %><br />
+    <%= f.label :Confirmar_contraseña %><br />
     <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
   </div>
 
