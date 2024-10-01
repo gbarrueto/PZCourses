@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <h1>Student requests. Course: <%= @course.title %></h1>
+    <p>
+      Student <%= @student.name %> is requesting 
+      to join to the course <%= @course.title %>.<br>
+    </p>
+    <p>
+      To handle the request, just follow this link: <%= @url %>.
+    </p>
+  </body>
+</html>

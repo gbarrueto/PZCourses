@@ -18,6 +18,11 @@ class RequestsController < ApplicationController
     @request = Request.new(request_params)
 
     if @request.save
+      @professor = Professor.find(@request.professor_id)
+      @student = Student.find(@request.student_id)
+      @course = Course.find(@request.requested_course_id)
+      RequestMailer.with(professor: @professor, student: @student, course: @course).notify_request_to_professor.deliver_now
+
       render json: @request
     else
       render json: @request.errors
