@@ -30,6 +30,49 @@
     <td><i><%= @course.questions_quizz %></i></td>
   <tr>
 </table>
-<div>
+<div style="display:flex;">
   <%= button_to "Destroy", @course, method: :delete, class:"button-2" %>
+  <button id="request-join-button-<%= @course.id %>" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>)">Request Join</button>
 </div>
+
+<script>
+  function request_join_course(course_id, professor_id) {
+    const request_button = document.getElementById(`request-join-button-${course_id}`);
+    request_button.disabled = true;
+    const request_data = {
+      request: {
+        student_id: "<%= current_student.id %>",
+        requested_course_id: course_id,
+        professor_id: professor_id,
+        description: "",
+        date_course_range: "30-10-24",
+        status: "Pending",
+        request_type: "Join"
+      }
+    }
+
+    fetch(`/requests`, {
+      method: 'POST',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'), // CSRF token for Rails
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(request_data)
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.id) {
+        alert('Request successful')
+      }
+      else {
+        alert("Couldn't request join to the course");
+        request_button.disabled = false;
+      }
+    })
+    .catch(error => {
+      alert("Error has happened");
+      console.error('Error:', error)
+      request_button.disabled = false;
+    });
+  }
+</script>
