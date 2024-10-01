@@ -25,7 +25,7 @@
     <td><%= course.class_type %></td>
     <td><%= course.questions_quizz %></td>
     <td><%= link_to "Show this course", course %></td>
-    <% if Request.where(student_id: current_student.id, requested_course_id: course.id).exists? %>
+    <% if Request.where(student_id: current_student.id, requested_course_id: course.id).exists? or CourseStudent.where(student_id: current_student.id, course_id: course.id).exists? %>
       <td><button id="request-join-button-<%= course.id %>" type="button" disabled=true onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>)">Request Join</button></td>
     <% else %>
       <td><button id="request-join-button-<%= course.id %>" type="button" onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>)">Request Join</button></td>
