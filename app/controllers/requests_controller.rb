@@ -34,6 +34,11 @@ class RequestsController < ApplicationController
 
   # DELETE /requests/:id
   def destroy
+    @request = Request.find(params[:id])
+
+    if @request
+      @request.destroy
+    end
   end
 
   
