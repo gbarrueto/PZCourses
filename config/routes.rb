@@ -18,8 +18,11 @@ Rails.application.routes.draw do
   resources :tests
 
 
-  # CourseStudent requests
+  # RUTAS COURSESTUDENT
   resources :course_students
+
+  # RUTAS REQUEST
+  resources :requests
 
   # devise
   

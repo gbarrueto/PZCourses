@@ -4,9 +4,11 @@
 
 <div id="courses">
   <h1> Courses </h1>
+  <h2> Current user: <%= current_student.id %> </h2>
   <table class="styled-table">
     <thead>
       <tr>
+      <th>Id</th>
       <th>Title</th>
       <th>Description</th>
       <th>People_amount</th>
@@ -18,6 +20,7 @@
     <tbody>
   <% @courses.each do |course| %>
     <tr>
+    <td><%= course.id %></td>
     <td><%= course.title %></td>
     <td><%= course.description %></td>
     <td><%= course.people_amount %></td>
@@ -25,8 +28,56 @@
     <td><%= course.class_type %></td>
     <td><%= course.questions_quizz %></td>
     <td><%= link_to "Show this course", course %></td>
+    <td><button id="request-join-button-<%= course.id %>" type="button" onClick="request_join_course(<%= course %>)">Request Join</button></td>
     </tr>
   <% end %>
     </tbody>
   </table>  
 </div>
+
+
+
+
+<script>
+  function request_join_course(course) {
+    console.log("in function");
+    const request_button = document.getElementById(`request-join-button-${course.id}`);
+    console.log("button get");
+    request_button.disabled = true;
+    const request_data = {
+      resource: {
+        student_id: <%= current_student.id %>,
+        requested_course_id: course.id,
+        professor_id: couser.professor.id,
+        description: "",
+        date_course_range: "30-10-24",
+        status: "Pending",
+        request_type: "Join"
+      }
+    }
+    console.log("request created");
+
+    fetch(`/requests`, {
+      method: 'POST',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'), // CSRF token for Rails
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(request_data)
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.resource) {
+        alert('Request successful')
+      }
+      else {
+        alert("Couldn't request join to the course");
+        request_button.disabled = false;
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error)
+      request_button.disabled = false;
+    });
+  }
+</script>
