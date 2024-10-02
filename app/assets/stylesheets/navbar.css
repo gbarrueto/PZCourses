@@ -1,0 +1,27 @@
+
+/* Logo */
+.navbar-brand {
+  transition: 0.3s;
+}
+
+.navbar-brand:hover {
+  transform: scale(1.1);
+}
+.navbar-brand:active {
+  transform: scale(0.9);
+  transition: .3s;
+}
+
+/* Navbar items */
+.nav-item {
+  transition: .3s;
+}
+
+.nav-item:hover {
+  transform: scale(1.1);
+  transition: .3s;
+}
+
+.nav-item:active {
+  transform: scale(0.9);
+}
