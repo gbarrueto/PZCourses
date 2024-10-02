@@ -33,11 +33,11 @@
 <div style="display:flex;">
   <% if student_signed_in? %>
     <%= button_to "Destroy", @course, method: :delete, class:"button-2" %>
-    <% if Request.where(student_id: current_student.id, requested_course_id: @course.id).exists? or CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists? %>
-        <button id="request-join-button-<%= @course.id %>" type="button" disabled=true onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Request Join</button>
-      <% else %>
-        <button id="request-join-button-<%= @course.id %>" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Request Join</button>
-      <% end %>
+    <% if Request.where(student_id: current_student.id, requested_course_id: @course.id).exists? %>
+      <button id="request-join-button-<%= @course.id %>" type="button" disabled=true onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Request Join</button>
+    <% elsif !CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?%>
+      <button id="request-join-button-<%= @course.id %>" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Request Join</button>
+    <% end %>
   <% end %>
 </div>
 
