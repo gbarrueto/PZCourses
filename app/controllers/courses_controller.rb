@@ -55,8 +55,8 @@ class CoursesController < ApplicationController
   private
     def course_params
       params.require(:course).permit(:professor_id, :description, :title, :people_amount, :date, :class_type, :questions_quizz, 
-      tests_attributes: [:id, :name, :questions_amount, :_destroy, 
-      questions_attributes: [:id, :body, :_destroy, 
-      alternatives_attributes: [:id, :body, :correct, :_destroy]]])
+      tests_attributes: [:id, :name, :questions_amount, :_destroy,])
+      # questions_attributes: [:id, :body, :_destroy, 
+      # alternatives_attributes: [:id, :body, :correct, :_destroy]]])
     end
 end

@@ -1,6 +1,5 @@
-<%= form_with model: @course, local: true, id: 'course-form' do |form| %>
+<%= form_with model: @course, local: true do |form| %>
   <h3>Course</h3>
-  
   <%= form.label :title, 'Título del curso' %>
   <%= form.text_field :title %>
 
@@ -23,36 +22,12 @@
   <div id="tests">
     <%= form.fields_for :tests do |test_form| %>
       <div class="test-fields">
-        <%= test_form.label :name, "Nombre del test" %>
+        <%= test_form.label :name %>
         <%= test_form.text_field :name %>
 
-        <%= test_form.label :questions_amount, "Cantidad de preguntas" %>
+        <%= test_form.label :questions_amount %>
         <%= test_form.number_field :questions_amount %>
-
-        <!-- Preguntas -->
-        <div class="questions">
-          <%= test_form.fields_for :questions do |question_form| %>
-            <div class="question-fields">
-              <%= question_form.label :body, "Pregunta" %>
-              <%= question_form.text_field :body %>
-
-              <!-- Alternativas -->
-              <div class="alternatives">
-                <%= question_form.fields_for :alternatives do |alternative_form| %>
-                  <div class="alternative-fields">
-                    <%= alternative_form.label :body, "Alternativa" %>
-                    <%= alternative_form.text_field :body %>
-                    
-                    <%= alternative_form.check_box :correct %>
-                    <%= alternative_form.label :correct, "Es correcta?" %>
-                  </div>
-                <% end %>
-              </div>
-              <%= link_to "Agregar Alternativa", '#', class: "add_alternative" %>
-            </div>
-          <% end %>
-        </div>
-        <%= link_to "Agregar Pregunta", '#', class: "add_question" %>
+        
         <%= link_to "Eliminar Test", '#', class: "remove_test" %>
       </div>
     <% end %>
