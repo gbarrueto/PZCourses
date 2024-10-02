@@ -2,7 +2,8 @@
 
 <div>
   <%= link_to "Edit this Course", edit_course_path(@course) %> |
-  <%= link_to "Back to Courses", courses_path %>
+  <%= link_to "Back to Courses", courses_path %> |
+  <%= link_to "Back to MyCourses", course_students_path %>
 </div>
 <table class="styled-table">
   <tr>
@@ -32,16 +33,44 @@
 </table>
 <div style="display:flex;">
   <% if student_signed_in? %>
-    <%= button_to "Destroy", @course, method: :delete, class:"button-2" %>
     <% if Request.where(student_id: current_student.id, requested_course_id: @course.id).exists? %>
       <button id="request-join-button-<%= @course.id %>" type="button" disabled=true onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Request Join</button>
     <% elsif !CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?%>
       <button id="request-join-button-<%= @course.id %>" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Request Join</button>
+    <% else %>
+      <% course_student = CourseStudent.find_by(student_id: current_student.id, course_id: @course.id) %>
+      <button id="abandon-button-<%= course_student.id %>" class="abandon-button" type="button" onClick="abandon_course(<%= course_student.id %>)">Abandon Course</button>
     <% end %>
   <% end %>
 </div>
 
 <script>
+  function abandon_course(course_student_id) {
+    const abandon_button = document.getElementById(`abandon-button-${course_student_id}`);
+    abandon_button.disabled = true;
+
+    fetch(`/course_students/${course_student_id}`, {
+      method: 'DELETE',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'), // CSRF token for Rails
+        'Content-Type': 'application/json'
+      }
+    })
+    .then(response => {
+      if (response.ok) {
+        window.location.reload(); // Redirect to the course_students page
+      }
+      else {
+        alert("Couldn't abandon course");
+        abandon_button.disabled = false;
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error)
+      abandon_button.disabled = false;
+    });
+  }
+
   function request_join_course(course_id, professor_id, student_id) {
     const request_button = document.getElementById(`request-join-button-${course_id}`);
     request_button.disabled = true;
