@@ -4,7 +4,7 @@ import "controllers"
 //import Rails from "@rails/ujs";
 //Rails.start();
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener("turbo:load", function() {
     var loginBtn = document.getElementById('loginBtn');
     var registerBtn = document.getElementById('registerBtn');
     var bubble = document.getElementById('optionsBubble');
