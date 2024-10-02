@@ -7,55 +7,16 @@
 
 <p style="color: green"><%= notice %></p>
 
-<div id="course_student">
+<div id="courses_student">
   <h1> Courses Student </h1>
-  <table class="styled-table">
-    <thead>
-      <tr>
-        <th>student_id</th>
-        <th>course_id</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>
   <% if student_signed_in? %>
-    <% @course_students.where(student_id: current_student.id).find_each do |course_student| %>
-      <tr>
-        <td><%= course_student.student_id %></td>
-        <td><%= course_student.course_id %></td>
-        <td><button id="abandon-button-<%= course_student.id %>" type="button" onClick="abandon_course(<%= course_student.id %>)">Abandon Course</button></td>
-      </tr>
-    <% end %>
+    <div class="courses">
+      <% @course_students.where(student_id: current_student.id).find_each do |course_student| %>
+        <% @course = Course.find(course_student.course_id) %>
+        <%= render 'course_card', title: @course.title, professor: Professor.find(@course.professor_id).name, type: @course.class_type, description: @course.description, course_student_id: course_student.id %>
+      <% end %>
+    </div>
   <% end %>
-    </tbody>
-  </table>  
 </div>
 
 
-<script>
-  function abandon_course(course_student_id) {
-    const abandon_button = document.getElementById(`abandon-button-${course_student_id}`);
-    abandon_button.disabled = true;
-
-    fetch(`/course_students/${course_student_id}`, {
-      method: 'DELETE',
-      headers: {
-        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'), // CSRF token for Rails
-        'Content-Type': 'application/json'
-      }
-    })
-    .then(response => {
-      if (response.ok) {
-        window.location.reload(); // Redirect to the course_students page
-      }
-      else {
-        alert("Couldn't abandon course");
-        abandon_button.disabled = false;
-      }
-    })
-    .catch(error => {
-      console.error('Error:', error)
-      abandon_button.disabled = false;
-    });
-  }
-</script>
