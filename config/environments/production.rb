@@ -62,6 +62,20 @@ Rails.application.configure do
   # config.active_job.queue_adapter     = :resque
   # config.active_job.queue_name_prefix = "QuizzProject_production"
 
+  # Mailer configuration
+  
+  config.action_mailer.delivery_method = :smtp
+
+  config.action_mailer.smtp_settings = {
+  address: "smtp.gmail.com",
+  port: 587,
+  domain: "gmail.com",
+  user_name: "pzcourses71@gmail.com",
+  password: "yfjh bhir disr dumd",
+  authentication: "plain",
+  enable_starttls_auto: true
+}
+
   config.action_mailer.default_url_options = { host: 'https://pzcourses.onrender.com', port: 10000 }
 
   config.action_mailer.perform_caching = false
