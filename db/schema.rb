@@ -97,7 +97,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_10_02_011412) do
     t.string "description"
     t.date "date_course_range"
     t.string "status"
-    t.string "request_type"
+    t.string "type"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["professor_id"], name: "index_requests_on_professor_id"
