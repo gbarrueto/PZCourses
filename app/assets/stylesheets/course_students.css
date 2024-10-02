@@ -1,0 +1,46 @@
+
+.courses {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  column-gap: 10px;
+  row-gap: 10px;
+}
+
+.course-card {
+  position: relative;
+  z-index: 1;
+  padding: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.3);
+  box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  background-color: rgba(126, 253, 211, 0.397);
+  color: rgb(70, 48, 3);
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.course-card:hover {
+  transform: scale(1.1);
+  background-color: rgba(100, 184, 156, 0.849);
+}
+.course-card:active {
+  background-color: rgba(80, 141, 121, 0.959);
+}
+
+.abandon-button {
+  transform: scale(.8);
+  background-color: #f00202;
+  color: #fcfdd1;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+.abandon-button:hover {
+  background-color: #bb0404;
+}
+.abandon-button:disabled {
+  background-color: #686565;
+}
