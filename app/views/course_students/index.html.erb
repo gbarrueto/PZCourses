@@ -13,7 +13,7 @@
     <div class="courses">
       <% @course_students.where(student_id: current_student.id).find_each do |course_student| %>
         <% @course = Course.find(course_student.course_id) %>
-        <%= render 'course_card', course: @course, title: @course.title, professor: Professor.find(@course.professor_id).name, type: @course.class_type, description: @course.description, course_student_id: course_student.id %>
+        <%= render 'course_card', course: @course, title: @course.title, professor: Professor.find(@course.professor_id).name, type: @course.class_type, course_student_id: course_student.id %>
       <% end %>
     </div>
   <% end %>
