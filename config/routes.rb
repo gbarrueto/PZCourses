@@ -9,7 +9,7 @@ Rails.application.routes.draw do
   # --------- KAEL CHANGES ----------------
 
   # RUTAS PROFESOR.
-  resources :professors
+  # resources :professors
 
   # RUTAS CURSO.
   resources :courses
@@ -32,6 +32,14 @@ Rails.application.routes.draw do
     passwords: 'students/passwords',
     confirmations: 'students/confirmations',
     unlocks: 'students/unlocks'
+  }
+
+  devise_for :professors, controllers: {
+    sessions: 'professors/sessions',
+    registrations: 'professors/registrations',
+    passwords: 'professors/passwords',
+    confirmations: 'professors/confirmations',
+    unlocks: 'professors/unlocks'
   }
  
 end
