@@ -5,8 +5,8 @@ class CreateProfessors < ActiveRecord::Migration[7.0]
       t.string :description
       t.string :profile_image
       t.string :phone
-      t.string :email
-      t.string :password
+      # t.string :email
+      # t.string :password
 
       t.timestamps
     end
