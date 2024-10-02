@@ -92,7 +92,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_09_30_115950) do
     t.string "description"
     t.date "date_course_range"
     t.string "status"
-    t.string "request_type"
+    t.string "type"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["professor_id"], name: "index_requests_on_professor_id"
@@ -117,6 +117,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_09_30_115950) do
     t.string "profile_image"
     t.string "phone"
     t.string "email"
+    t.string "password"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "encrypted_password", default: "", null: false

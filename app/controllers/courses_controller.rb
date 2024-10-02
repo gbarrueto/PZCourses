@@ -13,7 +13,8 @@ class CoursesController < ApplicationController
   # GET /courses/new
   def new 
     @course = Course.new
-    @test = Test.new
+    # Inicializamos al menos un test.
+    @course.tests.build
   end
 
   # POST /courses
@@ -21,7 +22,7 @@ class CoursesController < ApplicationController
     @course = Course.new(course_params)
     if @course.save
       logger.info "redirect"
-      redirect_to course_url(@course), notice: "Course was successfully created."
+      redirect_to course_url(@course), notice: "The course and the test have been successfully created."
     else
       render :new, status: :unprocessable_entity
     end
@@ -47,12 +48,11 @@ class CoursesController < ApplicationController
     @course = Course.find(params[:id])
     @course.destroy
     redirect_to course_url, notice: "Course was successfully destroyed."
-    
   end
 
   private
     def course_params
-      params.require(:course).permit(:professor_id, :mailbox_id, :description, :title, :people_amount, :date, :class_type, :questions_quizz)
+      params.require(:course).permit(:professor_id, :mailbox_id, :description, :title, :people_amount, :date, :class_type, :questions_quizz, \
+      tests_attributes: [:id, :name, :questions_amount, :_destroy])
     end
-
 end
