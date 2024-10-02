@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2024_10_02_011412) do
+ActiveRecord::Schema[7.0].define(version: 2024_10_02_194958) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -25,6 +25,15 @@ ActiveRecord::Schema[7.0].define(version: 2024_10_02_011412) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "alternatives", force: :cascade do |t|
+    t.bigint "question_id", null: false
+    t.string "body"
+    t.boolean "correct", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["question_id"], name: "index_alternatives_on_question_id"
+  end
+
   create_table "course_students", force: :cascade do |t|
     t.bigint "student_id", null: false
     t.bigint "course_id", null: false
@@ -36,7 +45,6 @@ ActiveRecord::Schema[7.0].define(version: 2024_10_02_011412) do
 
   create_table "courses", force: :cascade do |t|
     t.bigint "professor_id", null: false
-    t.bigint "mailbox_id", null: false
     t.string "description"
     t.string "title"
     t.integer "people_amount"
@@ -45,14 +53,15 @@ ActiveRecord::Schema[7.0].define(version: 2024_10_02_011412) do
     t.string "questions_quizz"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.index ["mailbox_id"], name: "index_courses_on_mailbox_id"
     t.index ["professor_id"], name: "index_courses_on_professor_id"
   end
 
   create_table "mailboxes", force: :cascade do |t|
+    t.bigint "course_id", null: false
     t.integer "message_amount"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["course_id"], name: "index_mailboxes_on_course_id"
   end
 
   create_table "messages", force: :cascade do |t|
@@ -97,7 +106,7 @@ ActiveRecord::Schema[7.0].define(version: 2024_10_02_011412) do
     t.string "description"
     t.date "date_course_range"
     t.string "status"
-    t.string "type"
+    t.string "request_type"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["professor_id"], name: "index_requests_on_professor_id"
@@ -141,10 +150,11 @@ ActiveRecord::Schema[7.0].define(version: 2024_10_02_011412) do
     t.index ["course_id"], name: "index_tests_on_course_id"
   end
 
+  add_foreign_key "alternatives", "questions"
   add_foreign_key "course_students", "courses"
   add_foreign_key "course_students", "students"
-  add_foreign_key "courses", "mailboxes"
   add_foreign_key "courses", "professors"
+  add_foreign_key "mailboxes", "courses"
   add_foreign_key "messages", "mailboxes"
   add_foreign_key "messages", "students"
   add_foreign_key "questions", "tests"

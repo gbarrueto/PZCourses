@@ -1,5 +1,5 @@
 class Course < ApplicationRecord
-  belongs_to :mailbox
+  has_one    :mailbox
   belongs_to :professor
 
   has_many :reviews, dependent: :destroy
@@ -7,8 +7,6 @@ class Course < ApplicationRecord
   has_many :students, through: :course_students
   has_many :tests, dependent: :destroy
   has_many :requests, foreign_key: "requested_course_id", dependent: :destroy
-
-  # --------------- NEW CHANGES IN MODEL -------------------
 
   # Para que el formulario de curso pueda aceptar también atributos para los tests.
   accepts_nested_attributes_for :tests, allow_destroy: true

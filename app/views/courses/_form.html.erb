@@ -1,48 +1,66 @@
-<%= form_with model: @course, local: true do |form| %>
-     
-    <!-- FORMULARIO CURSO -->  
+<%= form_with model: @course, local: true, id: 'course-form' do |form| %>
+  <h3>Course</h3>
+  
+  <%= form.label :title, 'Título del curso' %>
+  <%= form.text_field :title %>
 
-    <h3>Course</h3>
+  <%= form.label :description, 'Descripción del curso' %>
+  <%= form.text_area :description %>
 
-    <%= form.label :title, 'Título del curso' %>
-    <%= form.text_field :nombre %>
+  <%= form.label :people_amount, 'Cantidad de personas' %>
+  <%= form.number_field :people_amount %>
 
-    <%= form.label :descripcion, 'Descripción del curso' %>
-    <%= form.text_area :descripcion %>
+  <%= form.label :date, 'Fecha del curso' %>
+  <%= form.date_select :date %>
 
-    <%= form.label :people_amount, 'Cantidad de personas' %>
-    <%= form.number_field :people_amount %>
+  <%= form.label :class_type, 'Tipo de la clase' %>
+  <%= form.select :class_type, options_for_select(['Teoría', 'Práctica']) %>
 
-    <%= form.label :date, 'Fecha del curso' %>
-    <%= form.date_select :date %>
-
-    <%= form.label :class_type, 'Tipo de la clase' %>
-    <%= form.select :class_type, options_for_select(['Teoría', 'Práctica']) %>
-
-    <%= form.label :questions_quizz, 'Tipo de preguntas' %>
-    <%= form.number_field :questions_quizz %>
-
-  <!-- FORMULARIO TEST -->  
+  <%= form.label :questions_quizz, 'Cantidad de tests' %>
+  <%= form.number_field :questions_quizz %>
 
   <h3>Test/s</h3>
-
   <div id="tests">
     <%= form.fields_for :tests do |test_form| %>
       <div class="test-fields">
-        <%= test_form.label :name, 'Nombre del test' %>
+        <%= test_form.label :name, "Nombre del test" %>
         <%= test_form.text_field :name %>
-        
-        <%= test_form.label :questions_amount, 'Cantidad de preguntas' %>
+
+        <%= test_form.label :questions_amount, "Cantidad de preguntas" %>
         <%= test_form.number_field :questions_amount %>
 
-        <%= link_to 'Eliminar', '#', class: 'remove_test' %>
+        <!-- Preguntas -->
+        <div class="questions">
+          <%= test_form.fields_for :questions do |question_form| %>
+            <div class="question-fields">
+              <%= question_form.label :body, "Pregunta" %>
+              <%= question_form.text_field :body %>
+
+              <!-- Alternativas -->
+              <div class="alternatives">
+                <%= question_form.fields_for :alternatives do |alternative_form| %>
+                  <div class="alternative-fields">
+                    <%= alternative_form.label :body, "Alternativa" %>
+                    <%= alternative_form.text_field :body %>
+                    
+                    <%= alternative_form.check_box :correct %>
+                    <%= alternative_form.label :correct, "Es correcta?" %>
+                  </div>
+                <% end %>
+              </div>
+              <%= link_to "Agregar Alternativa", '#', class: "add_alternative" %>
+            </div>
+          <% end %>
+        </div>
+        <%= link_to "Agregar Pregunta", '#', class: "add_question" %>
+        <%= link_to "Eliminar Test", '#', class: "remove_test" %>
       </div>
     <% end %>
   </div>
 
-  <%= link_to 'Añadir Test', '#', id: 'add_test' %>
-
-  <%= form.submit 'Crear Curso' %>
+  <%= link_to "Agregar Test", '#', id: "add_test" %>
+  
+  <%= form.submit "Crear Curso" %>
 <% end %>
 
 <%= javascript_include_tag "nested_form" %>

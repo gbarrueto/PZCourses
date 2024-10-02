@@ -1,4 +1,4 @@
 class Mailbox < ApplicationRecord
-  has_one :course
-  has_many :messagges, dependent: :destroy
+  belongs_to :course
+  has_many   :messagges, dependent: :destroy
 end

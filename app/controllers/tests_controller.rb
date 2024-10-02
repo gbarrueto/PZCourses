@@ -13,6 +13,10 @@ class TestsController < ApplicationController
   # GET /tests/new
   def new 
     @test = Test.new
+    # Inicializamos al menos una pregunta dentro del test
+    question = @test.questions.build
+    # Inicializamos al menos una alternativa dentro de la pregunta
+    question.alternatives.build
   end
 
   # POST /tests
@@ -50,7 +54,9 @@ class TestsController < ApplicationController
 
   private
     def test_params
-      params.require(:test).permit(:course_id, :name, :questions_amount)
+      params.require(:test).permit(:course_id, :name, :questions_amount, 
+        questions_attributes: [:id, :body, :_destroy, 
+        alternatives_attributes: [:id, :body, :correct, :_destroy]])
     end
 
 end

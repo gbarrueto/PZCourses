@@ -17,6 +17,12 @@ Rails.application.routes.draw do
   # RUTAS TEST.
   resources :tests
 
+  # RUTAS QUESTIONS.
+  resources :questions
+
+  # RUTAS ALTERNATIVES.
+  resources :alternatives
+
   # RUTAS COURSESTUDENT
 
   resources :course_students
