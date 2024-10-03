@@ -7,29 +7,21 @@
 
 <p style="color: green"><%= notice %></p>
 
-<div id="requests">
+<div class="requests-body">
   <h1> Requests </h1>
   <table class="styled-table">
     <thead>
       <tr>
-        <th>student_id</th>
-        <th>course_id</th>
-        <th>professor_id</th>
-        <th>description</th>
-        <th>date_course_range</th>
-        <th>status</th>
-        <th>type</th>
+        <th>Student</th>
+        <th>Course</th>
+        <th>Requesting to</th>
       </tr>
     </thead>
     <tbody>
   <% @requests.each do |request| %>
     <tr>
-      <td><%= request.student_id %></td>
-      <td><%= request.requested_course_id %></td>
-      <td><%= request.professor_id %></td>
-      <td><%= request.description %></td>
-      <td><%= request.date_course_range %></td>
-      <td><%= request.status %></td>
+      <td><%= Student.find(request.student_id).name %></td>
+      <td><%= Course.find(request.requested_course_id).title %></td>
       <td><%= request.request_type %></td>
       <td><button id="accept-request-button-<%= request.id %>" type="button" onClick="accept_request(<%= request.id %>, <%= request.student_id %>, <%= request.requested_course_id %>)">Accept Request</button></td>
       <td><button id="deny-request-button-<%= request.id %>" type="button" onClick="deny_request(<%= request.id %>)">Deny Request</button></td>
@@ -52,7 +44,7 @@
     })
     .then(response => {
       if (response.ok) {
-        window.location.reload(); // Redirect to the course_students page
+        window.location.reload();
       }
       else {
         alert("Couldn't delete request");
