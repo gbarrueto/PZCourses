@@ -6,7 +6,7 @@ class CourseStudentsController < ApplicationController
 
   # Solo el profesor puede aceptar o rechazar a un estudiante, asi como eliminarlo
 
-  before_action :authenticate_professor!, only: [:create, :destroy]
+  before_action :authenticate_professor!, only: [:create]
 
   # GET /course_students
   def index
