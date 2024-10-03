@@ -37,6 +37,12 @@
         <td><b>Questions_quizz:</b></td>
         <td><i><%= @course.questions_quizz %></i></td>
       <tr>
+      <!-- BOTÓN QUE NOS ENVIA A LAS EVALUACIONES O TESTS.  -->
+      <tr>
+        <td colspan="2">
+          <%= link_to "Ver evaluaciones del curso", course_tests_path(@course), class: "button" %>
+        </td>
+      <tr>
     </table>
     <div style="display:flex;">
       <% if student_signed_in? %>

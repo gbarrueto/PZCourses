@@ -1,0 +1,20 @@
+<h1>Evaluaciones de <%= @course.title %></h1>
+
+<table class="styled-table">
+  <thead>
+    <tr>
+      <th>Título</th>
+      <th>Cantidad de preguntas</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @tests.each do |test| %>
+      <tr>
+        <td><%= test.name %></td>
+        <td><%= test.questions_amount %></td>
+        <td><%= link_to 'Ver detalles', course_test_path(@course, test) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
