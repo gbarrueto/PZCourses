@@ -32,4 +32,10 @@
 .env
 node_modules
 
+
+# Ignore render build
 bin/render-build.sh
+
+# Ignore schema
+
+db/schema.rb

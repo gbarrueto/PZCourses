@@ -4,6 +4,8 @@ class Professors::RegistrationsController < Devise::RegistrationsController
   # before_action :configure_sign_up_params, only: [:create]
   # before_action :configure_account_update_params, only: [:update]
 
+  layout 'reg_session'
+
   before_action :check_student_signed_in, only: [:new, :create]
 
   private

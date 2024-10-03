@@ -3,6 +3,8 @@
 class Professors::SessionsController < Devise::SessionsController
   # before_action :configure_sign_in_params, only: [:create]
 
+  layout 'reg_session'
+
   before_action :check_student_signed_in, only: [:new, :create]
 
   private
