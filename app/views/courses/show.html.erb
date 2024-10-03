@@ -1,10 +1,12 @@
 <p style="color: green"><%= notice %></p>
 
 <div>
-  <%= link_to "Edit this Course", edit_course_path(@course) %> |
-  <%= link_to "Back to Courses", courses_path %> |
+  <% if professor_signed_in? %>
+    <%= link_to "Edit this Course", edit_course_path(@course) %> |
+  <% end %>
+  <%= link_to "Back to Courses", courses_path %>
   <% if student_signed_in? %>
-    <%= link_to "Back to MyCourses", course_students_path %>
+    | <%= link_to "Back to MyCourses", course_students_path %>
   <% end %>
 </div>
 
