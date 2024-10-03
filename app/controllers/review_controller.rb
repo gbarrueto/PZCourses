@@ -27,5 +27,5 @@ class ReviewController < ApplicationController
   def destroy
     @review = Review.find(params[:id])
     @review.destroy
-  
+  end
 end
