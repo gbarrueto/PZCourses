@@ -1,5 +1,9 @@
+require 'date'
+
 class CoursesController < ApplicationController
 
+  before_action :authenticate_professor!, only: [:new, :create, :edit, :update, :destroy]
+  before_action :authorize_professor, only: [:edit, :update, :destroy]
   # GET /courses
   def index
     @courses = Course.all
@@ -22,10 +26,12 @@ class CoursesController < ApplicationController
   def create
     # @course = Course.new(course_params)
     @course = current_professor.courses.build(course_params)
-
+    @course.date = Date.today
+    @course.people_amount = 0
     logger.info "Course Parameters: #{course_params.inspect}"
     if @course.save
       logger.info "redirect"
+
       redirect_to course_url(@course), notice: "The course and the test have been successfully created."
     else
       render :new, status: :unprocessable_entity
@@ -53,6 +59,14 @@ class CoursesController < ApplicationController
     @course.destroy
     redirect_to course_url, notice: "Course was successfully destroyed."
   end
+
+  def authorize_professor
+    @course = Course.find(params[:id])
+    unless current_professor == @course.professor
+      redirect_to course_url(@course), notice: "You are not authorized to perform this action."
+    end
+  end
+  
 
   private
     def course_params

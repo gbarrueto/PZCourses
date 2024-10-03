@@ -2,32 +2,36 @@
 
 <!-- Verificar que sea un procesor el que inició sesión. -->
 <% if professor_signed_in? %>
-  <%= link_to 'New', new_course_path, class: 'button' %>
+  <%= link_to 'Crear curso', new_course_path, class: 'button' %>
 <% end %>
 
 <div id="courses">
-  <h1> Courses </h1>
+  <h1> Cursos </h1>
   <table class="styled-table">
     <thead>
       <tr>
-      <th>Title</th>
-      <th>Description</th>
-      <th>People_amount</th>
-      <th>Date</th>
-      <th>Class_type</th>
-      <th>Questions_quizz</th>
+      <th>Título</th>
+      <th>Descripción</th>
+      <th>Alumnos</th>
+      <th>Fecha</th>
+      <th>Modalidad</th>
+      <th>Profesor</th>
       </tr>
     </thead>
     <tbody>
   <% @courses.each do |course| %>
+
+    <% @course_professor = Professor.find(course.professor_id) %>
+    <% @professor_name = @course_professor.name %>
+
     <tr>
     <td><%= course.title %></td>
     <td><%= course.description %></td>
     <td><%= course.people_amount %></td>
     <td><%= course.date %></td>
     <td><%= course.class_type %></td>
-    <td><%= course.questions_quizz %></td>
-    <td><%= link_to "Show this course", course %></td>
+    <td><%= @professor_name %></td>
+    <td><%= link_to "Ver curso", course %></td>
 
     <!-- Verificar que sea un estudiante el que inició sesión. -->
     <% if student_signed_in? %>

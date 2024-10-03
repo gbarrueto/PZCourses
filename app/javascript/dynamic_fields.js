@@ -5,7 +5,7 @@
 * PERMITIR AL USUARIO AÑADIR TESTS DINÁMICAMENTE.
 */
 
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("turbo:load", function() {
   let testIndex = document.querySelectorAll('.test-fields').length;
 
   // Añadir nuevo test
