@@ -1,6 +1,9 @@
 <p style="color: green"><%= notice %></p>
 
-<%= link_to 'New', new_course_path, class: 'button' %>
+<!-- Verificar que sea un procesor el que inició sesión. -->
+<% if professor_signed_in? %>
+  <%= link_to 'New', new_course_path, class: 'button' %>
+<% end %>
 
 <div id="courses">
   <h1> Courses </h1>
@@ -25,6 +28,8 @@
     <td><%= course.class_type %></td>
     <td><%= course.questions_quizz %></td>
     <td><%= link_to "Show this course", course %></td>
+
+    <!-- Verificar que sea un estudiante el que inició sesión. -->
     <% if student_signed_in? %>
       <% if Request.where(student_id: current_student.id, requested_course_id: course.id).exists? or CourseStudent.where(student_id: current_student.id, course_id: course.id).exists? %>
         <td><button id="request-join-button-<%= course.id %>" type="button" disabled=true onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">Request Join</button></td>
