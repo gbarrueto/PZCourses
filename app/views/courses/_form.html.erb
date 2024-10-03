@@ -1,41 +1,71 @@
-<%= form_with model: @course, local: true do |form| %>
-  <h3>Course</h3>
-  <%= form.label :title, 'Título del curso' %>
-  <%= form.text_field :title %>
-
-  <%= form.label :description, 'Descripción del curso' %>
-  <%= form.text_area :description %>
-
-  <%= form.label :people_amount, 'Cantidad de personas' %>
-  <%= form.number_field :people_amount %>
-
-  <%= form.label :date, 'Fecha del curso' %>
-  <%= form.date_select :date %>
-
-  <%= form.label :class_type, 'Tipo de la clase' %>
-  <%= form.select :class_type, options_for_select(['Teoría', 'Práctica']) %>
-
-  <%= form.label :questions_quizz, 'Cantidad de tests' %>
-  <%= form.number_field :questions_quizz %>
-
-  <h3>Test/s</h3>
-  <div id="tests">
-    <%= form.fields_for :tests do |test_form| %>
-      <div class="test-fields">
-        <%= test_form.label :name %>
-        <%= test_form.text_field :name %>
-
-        <%= test_form.label :questions_amount %>
-        <%= test_form.number_field :questions_amount %>
-        
-        <%= link_to "Eliminar Test", '#', class: "remove_test" %>
-      </div>
-    <% end %>
+<%= form_with(model: @course, local: true) do |f| %>
+  
+  <!-- Campos para Course -->
+  <div>
+    <%= f.label :title, "Course Title" %>
+    <%= f.text_field :title %>
   </div>
 
-  <%= link_to "Agregar Test", '#', id: "add_test" %>
-  
-  <%= form.submit "Crear Curso" %>
-<% end %>
+  <div>
+    <%= f.label :description, "Course Description" %>
+    <%= f.text_area :description %>
+  </div>
 
-<%= javascript_include_tag "nested_form" %>
+  <div>
+    <%= f.label :people_amount, "People Amount" %>
+    <%= f.number_field :people_amount %>
+  </div>
+
+  <div>
+    <%= f.label :date, "Course Date" %>
+    <%= f.date_field :date %>
+  </div>
+
+  <div>
+    <%= f.label :class_type, "Class Type" %>
+    <%= f.select :class_type, ['Online', 'In-Person', 'Hybrid'] %>
+  </div>
+
+  <div>
+    <%= f.label :questions_quizz, "Questions Quizz" %>
+    <%= f.number_field :questions_quizz %>
+  </div>
+
+  <!-- Campos anidados para Tests -->
+  <%= f.fields_for :tests do |test_fields| %>
+    <div>
+      <%= test_fields.label :name, "Test Name" %>
+      <%= test_fields.text_field :name %>
+    </div>
+
+    <div>
+      <%= test_fields.label :questions_amount, "Questions Amount" %>
+      <%= test_fields.number_field :questions_amount %>
+    </div>
+
+    <!-- Campos anidados para Questions -->
+    <%= test_fields.fields_for :questions do |question_fields| %>
+      <div>
+        <%= question_fields.label :body, "Question Body" %>
+        <%= question_fields.text_field :body %>
+      </div>
+
+      <!-- Campos anidados para Alternatives -->
+      <%= question_fields.fields_for :alternatives do |alternative_fields| %>
+        <div>
+          <%= alternative_fields.label :body, "Alternative Body" %>
+          <%= alternative_fields.text_field :body %>
+        </div>
+
+        <div>
+          <%= alternative_fields.label :correct, "Correct?" %>
+          <%= alternative_fields.check_box :correct %>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+
+  <!-- Botón para guardar -->
+  <%= f.submit "Save Course" %>
+
+<% end %>

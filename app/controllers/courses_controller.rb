@@ -13,12 +13,14 @@ class CoursesController < ApplicationController
   # GET /courses/new
   def new 
     @course = Course.new
-    # Inicializamos al menos un test.
-    @course.tests.build
+    test = @course.tests.build
+    question = test.questions.build
+    question.alternatives.build
   end
 
   # POST /courses
   def create
+    # @course = Course.new(course_params)
     @course = current_professor.courses.build(course_params)
 
     logger.info "Course Parameters: #{course_params.inspect}"
@@ -55,8 +57,12 @@ class CoursesController < ApplicationController
   private
     def course_params
       params.require(:course).permit(:professor_id, :description, :title, :people_amount, :date, :class_type, :questions_quizz, 
-      tests_attributes: [:id, :name, :questions_amount, :_destroy,])
-      # questions_attributes: [:id, :body, :_destroy, 
-      # alternatives_attributes: [:id, :body, :correct, :_destroy]]])
+        tests_attributes: [:id, :name, :questions_amount, :_destroy, 
+          questions_attributes: [:id, :body, :_destroy, 
+            alternatives_attributes: [:id, :body, :correct, :_destroy]
+          ]
+        ]
+      )
     end
+
 end
