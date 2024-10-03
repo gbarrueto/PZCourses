@@ -18,7 +18,7 @@
       </tr>
     </thead>
     <tbody>
-  <% @requests.each do |request| %>
+  <% @requests.all.each do |request| %>
     <tr>
       <td><%= Student.find(request.student_id).name %></td>
       <td><%= Course.find(request.requested_course_id).title %></td>
