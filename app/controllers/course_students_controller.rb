@@ -10,9 +10,7 @@ class CourseStudentsController < ApplicationController
 
   # GET /course_students
   def index
-    if student_signed_in?
-      @course_students = CourseStudent.where(student_id: current_student.id)
-    end
+    @course_students = CourseStudent.where(student_id: current_student.id)
   end
   
   # GET /course_students/:id
