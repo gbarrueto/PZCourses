@@ -2,7 +2,9 @@ class RequestsController < ApplicationController
 
   # GET /requests
   def index
-    @requests = Request.all
+    if professor_signed_in?
+      @requests = Request.where(professor_id: current_professor.id)
+    end
   end
   
   # GET /requests/:id
