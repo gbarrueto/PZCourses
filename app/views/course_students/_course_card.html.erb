@@ -2,9 +2,10 @@
 <%= link_to course, class: "text-decoration-none" do %>
   <div class="course-card">
     <h2> <%= title %> </h2>
-    <p><strong>Professor:</strong> <%= professor %> <p>
-    <p><strong>Type:</strong> <%= type %> <p>
+    <p><strong>Profesor:</strong> <%= professor %> <p>
+    <p><strong>Tipo:</strong> <%= type %> <p>
   </div>
 <% end %>
-<button id="abandon-button-<%= course_student_id %>" class="abandon-button" type="button" onClick="abandon_course(<%= course_student_id %>)">Abandon Course</button>
+<button id="abandon-button-<%= course_student_id %>" class="abandon-button" type="button" onClick="abandon_course(<%= course_student_id %>)">Abandonar Curso</button>
+<button class="review-button" type="button">Añadir Review</button>
 </div>
