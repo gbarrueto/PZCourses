@@ -17,4 +17,30 @@
     </div>
 </div>
 
+<script>
+  function abandon_course(course_student_id) {
+    const abandon_button = document.getElementById(`abandon-button-${course_student_id}`);
+    abandon_button.disabled = true;
 
+    fetch(`/course_students/${course_student_id}`, {
+      method: 'DELETE',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'), // CSRF token for Rails
+        'Content-Type': 'application/json'
+      }
+    })
+    .then(response => {
+      if (response.ok) {
+        window.location.reload(); // Redirect to the course_students page
+      }
+      else {
+        alert("Couldn't abandon course");
+        abandon_button.disabled = false;
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error)
+      abandon_button.disabled = false;
+    });
+  }
+</script>
