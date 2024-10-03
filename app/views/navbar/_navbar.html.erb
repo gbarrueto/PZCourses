@@ -49,14 +49,16 @@
           <li class="nav-item">
             <button id="registerBtn" class="session_button">Registrarse</button>
           </li>
+          <!-- Burbuja de opciones -->
+          <% if !(professor_signed_in? or student_signed_in?)%>
+            <div id="optionsBubble" class="hidden">
+              <button id="studentLogin" onclick="window.location.href='/students/sign_in'" class="bubble_button_1">Alumno</button>
+              <button id="professorLogin" onclick="window.location.href='/professors/sign_in'" class="bubble_button_2">Profesor</button>
+            </div>
+          <% end %>
         <% end %>
       </ul>
     </div>
   </div>
 </nav>
 
-<!-- Burbuja de opciones -->
-<div id="optionsBubble" class="hidden">
-  <button id="studentLogin" onclick="window.location.href='/students/sign_in'" class="bubble_button_1">Alumno</button>
-  <button id="professorLogin" onclick="window.location.href='/professors/sign_in'" class="bubble_button_2">Profesor</button>
-</div>

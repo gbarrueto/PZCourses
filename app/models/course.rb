@@ -1,4 +1,9 @@
 class Course < ApplicationRecord
+
+    # Define modalidades de curso.
+
+  CLASS_TYPES = ['Presencial','Semi-presencial','Virtual'].freeze
+
   has_one    :mailbox
   belongs_to :professor
 
@@ -19,4 +24,7 @@ class Course < ApplicationRecord
 
   validates :description, length: { maximum: 500 }
   validates :title, length: { maximum: 64 }
+  validates :class_type, presence: true, inclusion: { in: CLASS_TYPES }
+
+
 end

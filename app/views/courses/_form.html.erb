@@ -6,6 +6,17 @@
     <%= f.text_field :title %>
   </div>
 
+  <!-- Seleccion de modalidad -->
+  <div>
+    <%= f.label :class_type, "Class Type" %>
+    <%= f.select :class_type, Course::CLASS_TYPES %>
+
+  <!-- Descripcion del curso -->
+
+  <div>
+    <%= f.label :description, "Course Description" %>
+    <%= f.text_area :description %>
+  
   <!-- Tests -->
   <div id="tests">
     <%= f.fields_for :tests do |test_fields| %>
@@ -14,9 +25,8 @@
         <%= test_fields.label :name, "Test Name" %>
         <%= test_fields.text_field :name %>
 
-        <%= test_fields.label :questions_amount, "Questions Amount" %>
-        <%= test_fields.number_field :questions_amount %>
-
+        <!--%= test_fields.label :questions_amount, "Questions Amount" %-->
+        <!--%= test_fields.number_field :questions_amount %-->
         <!-- Preguntas para el test -->
         <div class="questions">
           <%= test_fields.fields_for :questions do |question_fields| %>
@@ -28,9 +38,12 @@
               <div class="alternatives">
                 <%= question_fields.fields_for :alternatives do |alternative_fields| %>
                   <div class="alternative-fields">
-                    <%= alternative_fields.label :body, "Alternative" %>
+                    <%= alternative_fields.label :body, "Option" %>
                     <%= alternative_fields.text_field :body %>
-                    <%= alternative_fields.check_box :correct %>
+                    <div style= "display: flex; align-items: center;">
+                      <%= alternative_fields.label :correct, "Mark as correct", style: "margin-left: 5px;" %>
+                      <%= alternative_fields.check_box :correct, {}, true, false %>
+                    </div>
                   </div>
                 <% end %>
               </div>
