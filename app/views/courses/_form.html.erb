@@ -6,66 +6,51 @@
     <%= f.text_field :title %>
   </div>
 
-  <div>
-    <%= f.label :description, "Course Description" %>
-    <%= f.text_area :description %>
-  </div>
+  <!-- Tests -->
+  <div id="tests">
+    <%= f.fields_for :tests do |test_fields| %>
+      <div class="test-fields">
+        <h4>Test</h4>
+        <%= test_fields.label :name, "Test Name" %>
+        <%= test_fields.text_field :name %>
 
-  <div>
-    <%= f.label :people_amount, "People Amount" %>
-    <%= f.number_field :people_amount %>
-  </div>
+        <%= test_fields.label :questions_amount, "Questions Amount" %>
+        <%= test_fields.number_field :questions_amount %>
 
-  <div>
-    <%= f.label :date, "Course Date" %>
-    <%= f.date_field :date %>
-  </div>
+        <!-- Preguntas para el test -->
+        <div class="questions">
+          <%= test_fields.fields_for :questions do |question_fields| %>
+            <div class="question-fields">
+              <%= question_fields.label :body, "Question" %>
+              <%= question_fields.text_field :body %>
 
-  <div>
-    <%= f.label :class_type, "Class Type" %>
-    <%= f.select :class_type, ['Online', 'In-Person', 'Hybrid'] %>
-  </div>
+              <!-- Alternativas -->
+              <div class="alternatives">
+                <%= question_fields.fields_for :alternatives do |alternative_fields| %>
+                  <div class="alternative-fields">
+                    <%= alternative_fields.label :body, "Alternative" %>
+                    <%= alternative_fields.text_field :body %>
+                    <%= alternative_fields.check_box :correct %>
+                  </div>
+                <% end %>
+              </div>
 
-  <div>
-    <%= f.label :questions_quizz, "Questions Quizz" %>
-    <%= f.number_field :questions_quizz %>
-  </div>
+              <button type="button" class="add-alternative">Add Alternative</button>
+              <button type="button" class="remove-question">Remove Question</button>
+            </div>
+          <% end %>
+        </div>
 
-  <!-- Campos anidados para Tests -->
-  <%= f.fields_for :tests do |test_fields| %>
-    <div>
-      <%= test_fields.label :name, "Test Name" %>
-      <%= test_fields.text_field :name %>
-    </div>
-
-    <div>
-      <%= test_fields.label :questions_amount, "Questions Amount" %>
-      <%= test_fields.number_field :questions_amount %>
-    </div>
-
-    <!-- Campos anidados para Questions -->
-    <%= test_fields.fields_for :questions do |question_fields| %>
-      <div>
-        <%= question_fields.label :body, "Question Body" %>
-        <%= question_fields.text_field :body %>
+        <button type="button" class="add-question">Add Question</button>
+        <button type="button" class="remove-test">Remove Test</button>
       </div>
-
-      <!-- Campos anidados para Alternatives -->
-      <%= question_fields.fields_for :alternatives do |alternative_fields| %>
-        <div>
-          <%= alternative_fields.label :body, "Alternative Body" %>
-          <%= alternative_fields.text_field :body %>
-        </div>
-
-        <div>
-          <%= alternative_fields.label :correct, "Correct?" %>
-          <%= alternative_fields.check_box :correct %>
-        </div>
-      <% end %>
     <% end %>
-  <% end %>
+  </div>
 
-  <!-- Botón para guardar -->
+  <button type="button" id="add-test">Add Test</button>
+
   <%= f.submit "Save Course" %>
 
 <% end %>
+
+<%= javascript_include_tag "dynamic_fields" %>
