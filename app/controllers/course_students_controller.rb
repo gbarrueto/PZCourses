@@ -26,11 +26,11 @@ class CourseStudentsController < ApplicationController
     @course_student = CourseStudent.new(course_student_params)
 
     if @course_student.save
-      @request = Request.find_by(student_id:@course_student.student_id, requested_course_id:@course_student.course_id)
-      @professor = Professor.find(@request.professor_id)
-      @student = Student.find(@request.student_id)
-      @course = Course.find(@request.requested_course_id)
-      RequestMailer.with(request: @request, professor: @professor, student: @student, course: @course).student_request_status.deliver_later
+      # @request = Request.find_by(student_id:@course_student.student_id, requested_course_id:@course_student.course_id)
+      # @professor = Professor.find(@request.professor_id)
+      # @student = Student.find(@request.student_id)
+      # @course = Course.find(@request.requested_course_id)
+      # RequestMailer.with(request: @request, professor: @professor, student: @student, course: @course).student_request_status.deliver_later
 
       render json: @course_student
     else
