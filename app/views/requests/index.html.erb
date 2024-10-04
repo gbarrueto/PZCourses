@@ -123,8 +123,9 @@
         request: { status: 'Rejected' }
       })
     })
-    .catch(error => console.error("Error updating request:", error));
-
-    destroy_request(request_id);
+    .then(() => {
+      destroy_request(request_id);
+    })
+    .catch(error => console.error("Error updating request:", error));    
   }
 </script>
