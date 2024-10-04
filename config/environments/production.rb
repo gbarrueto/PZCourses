@@ -76,7 +76,7 @@ Rails.application.configure do
   enable_starttls_auto: true
 }
 
-  config.action_mailer.default_url_options = { host: 'https://pzcourses.onrender.com', port: 10000 }
+  config.action_mailer.default_url_options = { host: 'https://pzcourses.onrender.com', protocol: 'https' }
 
   config.action_mailer.perform_caching = false
 

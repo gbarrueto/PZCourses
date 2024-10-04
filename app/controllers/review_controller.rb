@@ -13,9 +13,22 @@ class ReviewController < ApplicationController
   end
 
   def new
+    @review = Review.new
   end
 
+  # POST /reviews
   def create
+    @review = Review.new
+    @review.course_id = params[:course_id]
+    @review.student_id = current_student.id
+    # El estudiante debe pertenecer al curso para poder hacer una review
+
+    if CourseStudent.where(course_id: @review.course_id, student_id: @review.student_id).empty?
+      render json: { error: 'You must be enrolled in the course to review it.' }, status: :unprocessable_entity
+    else
+      @review.calification = params[:calification]
+      @review.body = params[:body]
+      @review.save
   end
 
   def edit
