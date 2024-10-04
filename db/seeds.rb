@@ -6,6 +6,38 @@
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
 
+# Creación de alumnos
+students_data = [
+  {
+    name: "Juanito",
+    description: "Estudiante genérico. Pobre Juanito.",
+    profile_image: "juanito.jpg",
+    phone: "56912345678",
+    email: "juanito@gmail.com",
+    password: "generico1"
+  },
+  {
+    name: "Pablito",
+    description: "Estudiante genérico. Pobre Pablito.",
+    profile_image: "pablito.jpg",
+    phone: "56912345679",
+    email: "pablito@gmail.com",
+    password: "generico2"
+  }
+]
+
+students = students_data.map do |student|
+  created_student = Student.find_or_create_by(email: student[:email]) do |s|
+    s.name = student[:name]
+    s.description = student[:description]
+    s.profile_image = student[:profile_image]
+    s.phone = student[:phone]
+    s.password = student[:password]
+  end
+  puts created_student.errors.full_messages unless created_student.persisted?
+  created_student
+end
+
 # Creación de profesores
 professors_data = [
   {
@@ -44,7 +76,7 @@ courses_data = [
     professor_id: professors.first&.id,
     description: "Curso especializado en el uso de armas en Project Zomboid. Aprenderás sobre munición, recarga y eficiencia en combate.",
     title: "Uso de armas en Project Zomboid",
-    people_amount: 10,
+    people_amount: 0,
     date: Date.new(2024, 10, 03),
     class_type: "Virtual",
     questions_quizz: 5
@@ -53,7 +85,7 @@ courses_data = [
     professor_id: professors.second&.id,
     description: "Aprenderás a construir refugios y gestionar recursos para sobrevivir durante más tiempo en el juego.",
     title: "Supervivencia y construcción de refugios",
-    people_amount: 15,
+    people_amount: 0,
     date: Date.new(2024, 10, 10),
     class_type: "Presencial",
     questions_quizz: 7
@@ -165,4 +197,54 @@ alternatives_data = [
 alternatives_data.map do |alternative|
   created_alternative = Alternative.create(alternative)
   puts created_alternative.errors.full_messages unless created_alternative.persisted?
+end
+
+# Creación de course_students
+course_students_data = [
+  {
+    course_id: courses.first&.id,
+    student_id: students.first&.id
+  },
+  {
+    course_id: courses.second&.id,
+    student_id: students.first&.id
+  },
+  {
+    course_id: courses.second&.id,
+    student_id: students.second&.id
+  }
+]
+
+course_students = course_students_data.map do |course_student|
+  created_course_student = CourseStudent.create(course_student)
+  puts created_course_student.errors.full_messages unless created_course_student.persisted?
+  created_course_student
+end
+
+# Creación de reviews
+reviews_data = [
+  {
+    course_id: course_students.first&.course_id,
+    student_id: course_students.first&.student_id,
+    calification: 3,
+    body: "Review genérica de Juanito. Aceptable dice Juanito."
+  },
+  {
+    course_id: course_students.second&.course_id,
+    student_id: course_students.second&.student_id,
+    calification: 4,
+    body: "Review genérica de Juanito. Buen curso dice Juanito."
+  },
+  {
+    course_id: course_students.third&.course_id,
+    student_id: course_students.third&.student_id,
+    calification: 5,
+    body: "Review genérica de Pablito. El mejor curso dice Pablito."
+  }
+]
+
+reviews_data.map do |review|
+  created_review = Review.create(review)
+  puts created_review.errors.full_messages unless created_review.persisted?
+  created_review
 end
