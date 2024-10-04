@@ -4,5 +4,18 @@ class Test < ApplicationRecord
   has_many :questions, dependent: :destroy
   
   accepts_nested_attributes_for :questions, allow_destroy: true
+
+  after_create :increment_course_tests
+  after_destroy :decrement_course_tests
+
+  private
+
+  def increment_course_tests
+    course.update(questions_quizz: course.tests.count)
+  end
+
+  def decrement_course_tests
+    course.update(questions_quizz: course.tests.count)
+  end
   
 end
