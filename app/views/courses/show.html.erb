@@ -2,9 +2,9 @@
 
 <div>
   <% if professor_signed_in? %>
-    <%= link_to "Edit this Course", edit_course_path(@course) %> |
+    <%= link_to "Editar este curso", edit_course_path(@course) %> |
   <% end %>
-  <%= link_to "Back to Courses", courses_path %>
+  <%= link_to "Volver a los cursos", courses_path %>
   <% if student_signed_in? %>
     | <%= link_to "Back to MyCourses", course_students_path %>
   <% end %>
@@ -14,28 +14,24 @@
   <div style = "margin: 0 10px; flex: 1;">
     <table class="styled-table">
       <tr>
-        <td><b>Title:</b></td>
+        <td><b>Título:</b></td>
         <td><i><%= @course.title %></i></td>
       <tr>
       <tr>
-        <td><b>Description:</b></td>
+        <td><b>Descripcion:</b></td>
         <td><i><%= @course.description %></i></td>
       <tr>
       <tr>
-        <td><b>People_amount:</b></td>
+        <td><b>Cantidad de alumnos:</b></td>
         <td><i><%= @course.people_amount %></i></td>
       <tr>
       <tr>
-        <td><b>Date:</b></td>
+        <td><b>Fecha:</b></td>
         <td><i><%= @course.date %></i></td>
       <tr>
       <tr>
-        <td><b>Class_type:</b></td>
+        <td><b>Formato:</b></td>
         <td><i><%= @course.class_type %></i></td>
-      <tr>
-      <tr>
-        <td><b>Questions_quizz:</b></td>
-        <td><i><%= @course.questions_quizz %></i></td>
       <tr>
       <!-- BOTÓN QUE NOS ENVIA A LAS EVALUACIONES O TESTS.  -->
       <tr>
