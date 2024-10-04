@@ -8,9 +8,6 @@ Rails.application.routes.draw do
 
   # --------- KAEL CHANGES ----------------
 
-  # RUTAS PROFESOR.
-  # resources :professors
-
   # RUTAS CURSO.
   resources :courses
 
@@ -29,6 +26,10 @@ Rails.application.routes.draw do
 
   # RUTAS REQUEST
   resources :requests
+
+  # RUTAS REVIEW
+
+  resources :reviews
 
   # devise
   
