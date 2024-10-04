@@ -1,7 +1,10 @@
-Student requests. Course: <%= @course.title %>
+Curso <%= @course.title %>
 ===============================================
 
-Student <%= @student.name %> is requesting 
-to join to the course <%= @course.title %>.
+Estimado <%= @professor.name %>
 
-To handle the request, just follow this link: <%= @url %>.
+Le notificamos que el estudiante <%= @student.name %>
+ha realizado una solicitud para ingresar a su 
+curso <%= @course.title %>.
+
+Revise sus solicitudes en <%= @requests_url %>
