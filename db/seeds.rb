@@ -13,7 +13,7 @@ students_data = [
     description: "Estudiante genérico. Pobre Juanito.",
     profile_image: "juanito.jpg",
     phone: "56912345678",
-    email: "juanito@gmail.com",
+    email: "juanito@pz71.com",
     password: "generico1"
   },
   {
@@ -21,7 +21,7 @@ students_data = [
     description: "Estudiante genérico. Pobre Pablito.",
     profile_image: "pablito.jpg",
     phone: "56912345679",
-    email: "pablito@gmail.com",
+    email: "pablito@pz71.com",
     password: "generico2"
   }
 ]
@@ -45,7 +45,7 @@ professors_data = [
     description: "Experto en supervivencia en zonas urbanas y en el uso de armas de fuego para la defensa contra zombies.",
     profile_image: "eduardo_bustos.jpg",
     phone: "56923457436",
-    email: "eduardo.bustos@gmail.com",
+    email: "eduardo.bustos@pz71.com",
     password: "123456"
   },
   {
@@ -53,8 +53,16 @@ professors_data = [
     description: "Apasionado por la recolección y la creación de refugios seguros en escenarios postapocalípticos.",
     profile_image: "felipe_sepulveda.jpg",
     phone: "56934572348",
-    email: "felipe.sepulveda@gmail.com",
+    email: "felipe.sepulveda@pz71.com",
     password: "animalito1231"
+  },
+  {
+    name: "Maximiliano",
+    description: "Un reptiliano",
+    profile_image: "Maximiliano.jpg",
+    phone: "56987456123",
+    email: "correa.maxi30@gmail.com",
+    password: "maximiliano"
   }
 ]
 
@@ -79,7 +87,7 @@ courses_data = [
     people_amount: 0,
     date: Date.new(2024, 10, 03),
     class_type: "Virtual",
-    questions_quizz: 5
+    questions_quizz: 0
   },
   {
     professor_id: professors.second&.id,
@@ -88,7 +96,16 @@ courses_data = [
     people_amount: 0,
     date: Date.new(2024, 10, 10),
     class_type: "Presencial",
-    questions_quizz: 7
+    questions_quizz: 0
+  },
+  {
+    professor_id: professors.third&.id,
+    description: "Aprenderás a ser un verdadero reptiliano.",
+    title: "Cómo ser reptiliano",
+    people_amount: 0,
+    date: Date.new(2024, 10, 10),
+    class_type: "Virtual",
+    questions_quizz: 0
   }
 ]
 
@@ -109,12 +126,17 @@ tests_data = [
   {
     course_id: courses.first&.id,
     name: "Test de armas",
-    questions_amount: 5
+    questions_amount: 0
   },
   {
     course_id: courses.second&.id,
     name: "Test de supervivencia",
-    questions_amount: 7
+    questions_amount: 0
+  },
+  {
+    course_id: courses.third&.id,
+    name: "Test de reptiliano",
+    questions_amount: 0
   }
 ]
 
@@ -141,6 +163,10 @@ questions_data = [
   {
     test_id: tests.second&.id,
     body: "¿Cuál es la mejor ubicación para establecer un refugio en Project Zomboid?"
+  },
+  {
+    test_id: tests.third&.id,
+    body: "¿Cuál es el mejor reptiliano?"
   }
 ]
 
@@ -191,6 +217,11 @@ alternatives_data = [
     question_id: questions.fourth&.id,
     body: "Una casa pequeña en el campo",
     correct: false
+  },
+  {
+    question_id: questions.fifth&.id,
+    body: "Un reptil",
+    correct: true
   }
 ]
 
@@ -240,7 +271,13 @@ reviews_data = [
     student_id: course_students.third&.student_id,
     calification: 5,
     body: "Review genérica de Pablito. El mejor curso dice Pablito."
-  }
+  },
+  {
+    course_id: course_students.third&.course_id,
+    student_id: course_students.third&.student_id,
+    calification: 5,
+    body: "Review genérica de Pablito. El mejor curso dice Pablito."
+  },
 ]
 
 reviews_data.map do |review|
