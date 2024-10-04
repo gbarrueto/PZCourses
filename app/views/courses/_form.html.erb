@@ -1,3 +1,10 @@
+<script>
+  if (!window.location.hash) {
+    window.location = window.location + '#loaded';
+    window.location.reload();
+  }
+</script>
+
 <%= form_with(model: @course, local: true) do |f| %>
   
   <!-- Campos para Course -->
