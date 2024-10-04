@@ -35,11 +35,14 @@
 
     <!-- Verificar que sea un estudiante el que inició sesión. -->
     <% if student_signed_in? %>
-      <% if Request.where(student_id: current_student.id, requested_course_id: course.id).exists? or CourseStudent.where(student_id: current_student.id, course_id: course.id).exists? %>
-        <td><button id="request-join-button-<%= course.id %>" type="button" disabled=true onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">Request Join</button></td>
-      <% else %>
-        <td><button id="request-join-button-<%= course.id %>" type="button" onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">Request Join</button></td>
-      <% end %>
+      <td>
+        <% if Request.where(student_id: current_student.id, requested_course_id: course.id).exists? or CourseStudent.where(student_id: current_student.id, course_id: course.id).exists? %>
+          <button id="request-join-button-<%= course.id %>" type="button" disabled=true onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
+        <% else %>
+          <button id="request-join-button-<%= course.id %>" type="button" onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
+        <% end %>
+      </td>
+      <td><p id="request_notice_<%= course.id %>"></p></td>
     <% end %>
     </tr>
   <% end %>
@@ -54,6 +57,9 @@
   function request_join_course(course_id, professor_id, student_id) {
     const request_button = document.getElementById(`request-join-button-${course_id}`);
     request_button.disabled = true;
+
+    const notice_element = document.getElementById(`request_notice_${course_id}`);
+
     const request_data = {
       request: {
         student_id: student_id,
@@ -77,15 +83,18 @@
     .then(response => response.json())
     .then(data => {
       if (data.id) {
-        alert('Request successful')
+        notice_element.textContent = 'Solicitud enviada correctamente.';
+        notice_element.style.color = 'green';
       }
       else {
-        alert("Couldn't request join to the course");
+        notice_element.textContent = 'No se pudo enviar la solicitud.';
+        notice_element.style.color = 'red';
         request_button.disabled = false;
       }
     })
     .catch(error => {
-      alert("Error has happened");
+      notice_element.textContent = 'Ocurrió un error al enviar la solicitud.';
+      notice_element.style.color = 'red';
       console.error('Error:', error)
       request_button.disabled = false;
     });

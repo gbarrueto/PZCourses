@@ -6,6 +6,8 @@ Rails.application.routes.draw do
   # root "articles#index"
   root "home#index"
 
+
+  # --------- KAEL CHANGES ----------------
   # RUTAS CURSO Y TESTS.
   resources :courses do
     resources :tests, only: [:index, :show]
@@ -17,6 +19,10 @@ Rails.application.routes.draw do
 
   # RUTAS REQUEST
   resources :requests
+
+  # RUTAS REVIEW
+
+  resources :reviews
 
   # devise
   

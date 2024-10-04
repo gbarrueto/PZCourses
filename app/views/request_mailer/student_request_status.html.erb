@@ -4,14 +4,25 @@
     <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
   </head>
   <body>
-    <h1>Requests Status. Course: <%= @course.title %></h1>
+    <h1>Curso <%= @course_title %></h1>
+    <p>Estimado <%= @student_name %><br><br></p>
     <p>
-      Student <%= @student.name %>, your request
-      to join to the course <%= @course.title %>
-      has status <%= @course.title %>.<br>
-    </p>
-    <p>
-      Link to the main page: <%= @url %>.
+      Le informamos que su solicitud de ingreso 
+      al curso <%= @course_title %> se encuentra
+      <% if @request_status == 'Accepted' %>
+      aceptada.<br><br>
+
+      Revise su nuevo curso en <%= @student_courses_url %>
+      <% elsif @request_status == 'Rejected' %>
+      rechazada.<br><br>
+
+      Revise los cursos disponibles en <%= @courses_url %>
+      <% else %>
+      a la espera de ser revisada por el profesor
+      <%= @professor_name %>.<br><br>
+
+      Revise más cursos en <%= @courses_url %>
+      <% end %>
     </p>
   </body>
 </html>

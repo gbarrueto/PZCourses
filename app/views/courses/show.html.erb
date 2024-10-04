@@ -40,18 +40,19 @@
         </td>
       <tr>
     </table>
-    <div style="display:flex;">
-      <% if student_signed_in? %>
-        <% if Request.where(student_id: current_student.id, requested_course_id: @course.id).exists? %>
-          <button id="request-join-button-<%= @course.id %>" type="button" disabled=true onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Request Join</button>
-        <% elsif !CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?%>
-          <button id="request-join-button-<%= @course.id %>" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Request Join</button>
-        <% else %>
-          <% course_student = CourseStudent.find_by(student_id: current_student.id, course_id: @course.id) %>
-          <button id="abandon-button-<%= course_student.id %>" class="abandon-button" type="button" onClick="abandon_course(<%= course_student.id %>)">Abandon Course</button>
-        <% end %>
-      <% end %>
-    </div>
+    <% if student_signed_in? %>
+      <div style="display:flex;">
+          <% if Request.where(student_id: current_student.id, requested_course_id: @course.id).exists? %>
+            <button id="request-join-button-<%= @course.id %>" type="button" disabled=true onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
+          <% elsif !CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?%>
+            <button id="request-join-button-<%= @course.id %>" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
+          <% else %>
+            <% course_student = CourseStudent.find_by(student_id: current_student.id, course_id: @course.id) %>
+            <button id="abandon-button-<%= course_student.id %>" class="abandon-button" type="button" onClick="abandon_course(<%= course_student.id %>)">Abandonar Curso</button>
+          <% end %>
+      </div>
+      <p id="request_notice"></p>
+    <% end %>
   </div>
 <div style = "margin: 0 10px; flex: 1;">
   <h2>Reviews</h2>
@@ -92,13 +93,13 @@
     fetch(`/course_students/${course_student_id}`, {
       method: 'DELETE',
       headers: {
-        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'), // CSRF token for Rails
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
         'Content-Type': 'application/json'
       }
     })
     .then(response => {
       if (response.ok) {
-        window.location.reload(); // Redirect to the course_students page
+        window.location.reload();
       }
       else {
         alert("Couldn't abandon course");
@@ -114,6 +115,9 @@
   function request_join_course(course_id, professor_id, student_id) {
     const request_button = document.getElementById(`request-join-button-${course_id}`);
     request_button.disabled = true;
+
+    const notice_element = document.getElementById('request_notice');
+
     const request_data = {
       request: {
         student_id: student_id,
@@ -137,15 +141,18 @@
     .then(response => response.json())
     .then(data => {
       if (data.id) {
-        alert('Request successful')
+        notice_element.textContent = 'Solicitud enviada correctamente.';
+        notice_element.style.color = 'green';
       }
       else {
-        alert("Couldn't request join to the course");
+        notice_element.textContent = 'No se pudo enviar la solicitud.';
+        notice_element.style.color = 'red';
         request_button.disabled = false;
       }
     })
     .catch(error => {
-      alert("Error has happened");
+      notice_element.textContent = 'Ocurrió un error al enviar la solicitud.';
+      notice_element.style.color = 'red';
       console.error('Error:', error)
       request_button.disabled = false;
     });
