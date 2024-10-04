@@ -42,9 +42,9 @@ class RequestsController < ApplicationController
     @request = Request.find(params[:id])
 
     if @request.update(request_params)
-      render json: { message: "Request Updated" }
+      render json: @request
     else
-      render json: { message: "Failed at Update" }
+      render json: @request.errors
     end
   end
 
