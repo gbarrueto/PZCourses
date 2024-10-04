@@ -1,10 +1,3 @@
-
-// -------------- ARCHIVO JAVASCRIPT DE PRUEBA -------------------
-
-/*
-* PERMITIR AL USUARIO AÑADIR TESTS DINÁMICAMENTE.
-*/
-
 document.addEventListener("turbo:load", function() {
   let testIndex = document.querySelectorAll('.test-fields').length;
 
@@ -17,7 +10,7 @@ document.addEventListener("turbo:load", function() {
     let newTestHTML = testsDiv.querySelector(".test-fields").outerHTML;
     newTestHTML = newTestHTML.replace(/\[tests_attributes\]\[\d+\]/g, `[tests_attributes][${testIndex}]`);
     newTestDiv.innerHTML = newTestHTML;
-    
+
     testsDiv.appendChild(newTestDiv);
     testIndex++;
   });
@@ -53,17 +46,34 @@ document.addEventListener("turbo:load", function() {
 
     // Eliminar test
     if (event.target.classList.contains("remove-test")) {
-      event.target.closest(".test-fields").remove();
+      let testsDiv = document.getElementById("tests");
+      if (testsDiv.querySelectorAll(".test-fields").length > 1) {
+        event.target.closest(".test-fields").remove();
+      } else {
+        alert("No se puede eliminar el único test.");
+      }
     }
 
     // Eliminar pregunta
     if (event.target.classList.contains("remove-question")) {
-      event.target.closest(".question-fields").remove();
+      let testFields = event.target.closest('.test-fields');
+      let questionsDiv = testFields.querySelector('.questions');
+      if (questionsDiv.querySelectorAll(".question-fields").length > 1) {
+        event.target.closest(".question-fields").remove();
+      } else {
+        alert("No se puede eliminar la única pregunta.");
+      }
     }
 
     // Eliminar alternativa
     if (event.target.classList.contains("remove-alternative")) {
-      event.target.closest(".alternative-fields").remove();
+      let questionFields = event.target.closest('.question-fields');
+      let alternativesDiv = questionFields.querySelector('.alternatives');
+      if (alternativesDiv.querySelectorAll(".alternative-fields").length > 1) {
+        event.target.closest(".alternative-fields").remove();
+      } else {
+        alert("No se puede eliminar la única alternativa.");
+      }
     }
   });
 });
