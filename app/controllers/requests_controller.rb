@@ -61,7 +61,8 @@ class RequestsController < ApplicationController
       request_status = @request.status
 
       if @request.destroy
-        RequestMailer.with(request_status: request_status, professor_name: professor_name, student_name: student_name, student_email: student_email, course_title: course_title).student_request_status.deliver_later
+        RequestMailer.with(request_status: request_status, professor_name: professor_name, student_name: student_name, student_email: student_email, 
+                           course_title: course_title).student_request_status.deliver_later
       end
     end
   end

@@ -22,7 +22,7 @@ AllCops:
 
 # Layout
 Layout/LineLength:
-  Max: 150
+  Max: 160
   Enabled: true
 Layout/AssignmentIndentation:
   Enabled: true
