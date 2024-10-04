@@ -1,6 +1,6 @@
 class RequestsController < ApplicationController
 
-  before_action :authenticate_professor!, only: [:index, :destroy]
+  before_action :authenticate_professor!, only: [:index, :update, :destroy]
 
   before_action :authenticate_student!, only: [:create]
 
@@ -39,6 +39,13 @@ class RequestsController < ApplicationController
 
   # PATCH/PUT /requests/:id
   def update
+    @request = Request.find(params[:id])
+
+    if @request.update(request_params)
+      render json: { message: "Request Updated" }
+    else
+      render json: { message: "Failed at Update" }
+    end
   end
 
   # DELETE /requests/:id
