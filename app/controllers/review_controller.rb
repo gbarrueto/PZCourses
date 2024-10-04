@@ -29,6 +29,7 @@ class ReviewController < ApplicationController
       @review.calification = params[:calification]
       @review.body = params[:body]
       @review.save
+    end
   end
 
   def edit
