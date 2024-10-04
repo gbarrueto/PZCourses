@@ -1,8 +1,21 @@
-Requests Status. Course: <%= @course_title %>
+Curso <%= @course_title %>
 ===============================================
 
-Student <%= @student_name %>, your request
-to join to the course <%= @course_title %>
-has status <%= @request_status %>.
+Estimado <%= @student_name %>
 
-Link to the main page: <%= @url %>.
+Le informamos que su solicitud de ingreso 
+al curso <%= @course_title %> se encuentra
+<% if @request_status == 'Accepted' %>
+aceptada.
+
+Revise su nuevo curso en <%= @student_courses_url %>
+<% elsif @request_status == 'Rejected' %>
+rechazada.
+
+Revise los cursos disponibles en <%= @courses_url %>
+<% else %>
+a la espera de ser revisada por el profesor.a
+<%= professor_name %>.
+
+Revise más cursos en <%= @courses_url %>
+<% end %>
