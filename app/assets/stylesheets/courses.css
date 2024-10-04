@@ -174,7 +174,6 @@ header, footer, article, nav, div {
 	font-size: 1rem;
 	background: inherit;
 	border-radius: .25rem;
-	width: 100%;
 }
 
 .course_body .hidden {
