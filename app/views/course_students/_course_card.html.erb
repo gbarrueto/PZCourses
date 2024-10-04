@@ -7,5 +7,6 @@
   </div>
 <% end %>
 <button id="abandon-button-<%= course_student_id %>" class="abandon-button" type="button" onClick="abandon_course(<%= course_student_id %>)">Abandonar Curso</button>
-<button class="review-button" type="button">Añadir Review</button>
+<button class="review-button-<%= course_student_id %>" type="button">Añadir Review</button>
+<p id="course_notice_<%= course_student_id %>"></p>
 </div>
