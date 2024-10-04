@@ -9,4 +9,5 @@ class Request < ApplicationRecord
                                   message: "%{value} not a valid status" }
 
   validates :request_type, presence: true , inclusion: { in: ["Join", "Drop"] , message: "%{value} not a valid type" }
+
 end

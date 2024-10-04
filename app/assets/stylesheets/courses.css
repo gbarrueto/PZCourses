@@ -27,10 +27,33 @@ header, footer, article, nav, div {
 .course_body #mainArticle { 
     grid-area: article;      
 }
+/* Navbar */
 .course_body #mainNav { 
     grid-area: nav; 
     background-color: beige;
-}
+  }
+  /* Logo */
+  .course_body #mainNav .navbar-brand {
+    transition: 0.3s;
+  }
+  .course_body #mainNav .navbar-brand:hover {
+    transform: scale(1.1);
+  }
+  .course_body #mainNav .navbar-brand:active {
+    transform: scale(0.9);
+    transition: .3s;
+  }
+  /* Navbar items */
+  .course_body #mainNav .nav-item {
+    transition: .3s;
+  }
+  .course_body #mainNav .nav-item:hover {
+    transform: scale(1.1);
+    transition: .3s;
+  }
+  .course_body #mainNav .nav-item:active {
+    transform: scale(0.9);
+  }
 
 /* Stack the layout on small devices/viewports. */
 @media all and (max-width: 575px) {

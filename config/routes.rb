@@ -6,19 +6,12 @@ Rails.application.routes.draw do
   # root "articles#index"
   root "home#index"
 
+
   # --------- KAEL CHANGES ----------------
-
-  # RUTAS CURSO.
-  resources :courses
-
-  # RUTAS TEST.
-  resources :tests
-
-  # RUTAS QUESTIONS.
-  resources :questions
-
-  # RUTAS ALTERNATIVES.
-  resources :alternatives
+  # RUTAS CURSO Y TESTS.
+  resources :courses do
+    resources :tests, only: [:index, :show]
+  end
 
   # RUTAS COURSESTUDENT
 

@@ -2,7 +2,9 @@ class RequestsController < ApplicationController
 
   # GET /requests
   def index
-    @requests = Request.all
+    if professor_signed_in?
+      @requests = Request.where(professor_id: current_professor.id)
+    end
   end
   
   # GET /requests/:id
@@ -42,7 +44,16 @@ class RequestsController < ApplicationController
     @request = Request.find(params[:id])
 
     if @request
-      @request.destroy
+      student = Student.find(@request.student_id)
+      student_email = student.email
+      student_name = student.name
+      course = Course.find(@request.requested_course_id)
+      course_title = course.title
+      request_status = @request.status
+
+      if @request.destroy
+        RequestMailer.with(request_status: request_status, student_name: student_name, student_email: student_email, course_title: course_title).student_request_status.deliver_later
+      end
     end
   end
 
