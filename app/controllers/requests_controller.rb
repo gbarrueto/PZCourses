@@ -24,7 +24,7 @@ class RequestsController < ApplicationController
       @student = Student.find(@request.student_id)
       @course = Course.find(@request.requested_course_id)
       RequestMailer.with(professor: @professor, student: @student, course: @course).notify_request_to_professor.deliver_later
-      
+
       render json: @request
     else
       render json: @request.errors
@@ -44,7 +44,16 @@ class RequestsController < ApplicationController
     @request = Request.find(params[:id])
 
     if @request
-      @request.destroy
+      student = Student.find(@request.student_id)
+      student_email = student.email
+      student_name = student.name
+      course = Course.find(@request.requested_course_id)
+      course_title = course.title
+      request_status = @request.status
+
+      if @request.destroy
+        RequestMailer.with(request_status: request_status, student_name: student_name, student_email: student_email, course_title: course_title).student_request_status.deliver_later
+      end
     end
   end
 
