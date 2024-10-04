@@ -18,10 +18,11 @@ class Course < ApplicationRecord
 
   # Al menos un test esta presente.
   validates_associated :tests
-  validates :tests, length: { minimum: 1, message: 'There must be at least one test.' }
+  validates :tests, length: { minimum: 0, message: 'There must be at least one test.' }
 
   # --------------------------------------------------------
 
+  validates :title, presence: true, uniqueness: true
   validates :description, length: { maximum: 500 }
   validates :title, length: { maximum: 64 }
   validates :class_type, presence: true, inclusion: { in: CLASS_TYPES }
