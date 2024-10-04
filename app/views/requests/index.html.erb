@@ -61,6 +61,18 @@
     accept_button.disabled = true;
     deny_button.disabled = true;
 
+    fetch(`/requests/${request_id}`, {
+      method: 'PATCH',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        request: { status: 'Accepted' }
+      })
+    })
+    .catch(error => console.error("Error updating request:", error));
+
     const course_student_data = {
       course_student: {
         student_id: student_id,
@@ -71,7 +83,7 @@
     fetch(`/course_students`, {
       method: 'POST',
       headers: {
-        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'), // CSRF token for Rails
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
         'Content-Type': 'application/json'
       },
       body: JSON.stringify(course_student_data)
@@ -100,6 +112,18 @@
     const deny_button = document.getElementById(`deny-request-button-${request_id}`);
     accept_button.disabled = true;
     deny_button.disabled = true;
+
+    fetch(`/requests/${request_id}`, {
+      method: 'PATCH',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        request: { status: 'Rejected' }
+      })
+    })
+    .catch(error => console.error("Error updating request:", error));
 
     destroy_request(request_id);
   }
