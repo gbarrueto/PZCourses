@@ -1,0 +1,33 @@
+<h1>Evaluación: <%= @test.name %></h1>
+
+<div style="margin-top: 20px;">
+  <h2>Detalles de la evaluacion:</h2>
+  <table class="styled-table">
+    <tr>
+      <td><b>Título:</b></td>
+      <td><%= @test.name %></td>
+    </tr>
+    <tr>
+      <td><b>Cantidad de preguntas:</b></td>
+      <td><%= @test.questions_amount %></td>
+    </tr>
+  </table>
+
+  <h2 style="margin-top: 40px;">Preguntas</h2>
+
+  <% @questions.each do |question| %>
+    <div class="question" style="margin-top: 20px;">
+      <h3><%= question.body %></h3>
+      <ul>
+        <% question.alternatives.each do |alternative| %>
+          <li>
+            <%= alternative.body %>
+            <% if alternative.correct? %>
+              <span style="color: green;">(Correcta)</span>
+            <% end %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+</div>

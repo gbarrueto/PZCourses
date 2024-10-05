@@ -5,4 +5,41 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "articles#index"
   root "home#index"
+
+
+  # --------- KAEL CHANGES ----------------
+  # RUTAS CURSO Y TESTS.
+  resources :courses do
+    resources :tests, only: [:index, :show]
+  end
+
+  # RUTAS COURSESTUDENT
+
+  resources :course_students
+
+  # RUTAS REQUEST
+  resources :requests
+
+  # RUTAS REVIEW
+
+  resources :reviews
+
+  # devise
+  
+  devise_for :students, controllers: {
+    sessions: 'students/sessions',
+    registrations: 'students/registrations',
+    passwords: 'students/passwords',
+    confirmations: 'students/confirmations',
+    unlocks: 'students/unlocks'
+  }
+
+  devise_for :professors, controllers: {
+    sessions: 'professors/sessions',
+    registrations: 'professors/registrations',
+    passwords: 'professors/passwords',
+    confirmations: 'professors/confirmations',
+    unlocks: 'professors/unlocks'
+  }
+ 
 end

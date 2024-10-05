@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <h1>Curso <%= @course.title %></h1>
+    <p>Estimado <%= @professor.name %><br><br> </p>
+    <p>
+      Le notificamos que el estudiante <%= @student.name %>
+      ha realizado una solicitud para ingresar a su 
+      curso <%= @course.title %>.<br><br>
+    </p>
+    <p>
+      Revise sus solicitudes en <%= @requests_url %>
+    </p>
+  </body>
+</html>

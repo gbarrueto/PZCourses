@@ -1,0 +1,31 @@
+class Course < ApplicationRecord
+
+    # Define modalidades de curso.
+
+  CLASS_TYPES = ['Presencial','Semi-presencial','Virtual'].freeze
+
+  has_one    :mailbox
+  belongs_to :professor
+
+  has_many :reviews, dependent: :destroy
+  has_many :course_students, dependent: :destroy
+  has_many :students, through: :course_students
+  has_many :tests, dependent: :destroy
+  has_many :requests, foreign_key: "requested_course_id", dependent: :destroy
+
+  # Para que el formulario de curso pueda aceptar también atributos para los tests.
+  accepts_nested_attributes_for :tests, allow_destroy: true
+
+  # Al menos un test esta presente.
+  validates_associated :tests
+  validates :tests, length: { minimum: 0, message: 'There must be at least one test.' }
+
+  # --------------------------------------------------------
+
+  validates :title, presence: true, uniqueness: true
+  validates :description, length: { maximum: 500 }
+  validates :title, length: { maximum: 64 }
+  validates :class_type, presence: true, inclusion: { in: CLASS_TYPES }
+
+
+end

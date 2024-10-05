@@ -1,0 +1,158 @@
+<head>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</head>
+
+<%= render 'navbar/navbar', navbar_id: '' %>
+
+<p style="color: green"><%= notice %></p>
+
+<div class="requests-body">
+  <h1> Solicitudes </h1>
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Alumno</th>
+        <th>Curso</th>
+        <th>Solicita</th>
+      </tr>
+    </thead>
+    <tbody>
+  <% @requests.all.each do |request| %>
+    <tr>
+      <td><%= Student.find(request.student_id).name %></td>
+      <td><%= Course.find(request.requested_course_id).title %></td>
+      <td><%= request.request_type %></td>
+      <td><button id="accept-request-button-<%= request.id %>" type="button" onClick="accept_request(<%= request.id %>, <%= request.student_id %>, <%= request.requested_course_id %>)">Aceptar</button></td>
+      <td><button id="deny-request-button-<%= request.id %>" type="button" onClick="deny_request(<%= request.id %>)">Rechazar</button></td>
+      <td><p id="request_notice_<%= request.id %>"></p></td>
+    </tr>
+  <% end %>
+    </tbody>
+  </table>  
+</div>
+
+
+<script>
+
+  function destroy_request(request_id) {
+    const notice_element = document.getElementById(`request_notice_${request_id}`);
+    
+    fetch(`/requests/${request_id}`, {
+      method: 'DELETE',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'), // CSRF token for Rails
+        'Content-Type': 'application/json'
+      }
+    })
+    .then(response => {
+      if (!response.ok) {
+        alert("Couldn't delete request");
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error)
+    });
+  }
+
+  function accept_request(request_id, student_id, course_id) {
+    const accept_button = document.getElementById(`accept-request-button-${request_id}`);
+    const deny_button = document.getElementById(`deny-request-button-${request_id}`);
+    accept_button.disabled = true;
+    deny_button.disabled = true;
+
+    const notice_element = document.getElementById(`request_notice_${request_id}`);
+
+    fetch(`/requests/${request_id}`, {
+      method: 'PATCH',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        request: { status: 'Accepted' }
+      })
+    })
+    .catch(error => {
+      console.error('Error:', error)
+    });
+
+    const course_student_data = {
+      course_student: {
+        student_id: student_id,
+        course_id: course_id,
+      }
+    }
+
+    fetch(`/course_students`, {
+      method: 'POST',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(course_student_data)
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.id) {
+        notice_element.textContent = 'Solicitud aceptada correctamente.';
+        notice_element.style.color = 'green';
+        destroy_request(request_id);
+      }
+      else {
+        notice_element.textContent = 'No se pudo aceptar la solicitud.';
+        notice_element.style.color = 'red';
+        accept_button.disabled = false;
+        deny_button.disabled = false;
+      }
+    })
+    .catch(error => {
+      notice_element.textContent = 'Ocurrió un error al procesar la solicitud.';
+      notice_element.style.color = 'red';
+      console.error('Error:', error)
+      accept_button.disabled = false;
+      deny_button.disabled = false;
+    });
+  }
+
+  function deny_request(request_id) {
+    const accept_button = document.getElementById(`accept-request-button-${request_id}`);
+    const deny_button = document.getElementById(`deny-request-button-${request_id}`);
+    accept_button.disabled = true;
+    deny_button.disabled = true;
+
+    const notice_element = document.getElementById(`request_notice_${request_id}`);
+
+    fetch(`/requests/${request_id}`, {
+      method: 'PATCH',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        request: { status: 'Rejected' }
+      })
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.id) {
+        notice_element.textContent = 'Solicitud rechazada correctamente.';
+        notice_element.style.color = 'green';
+        destroy_request(request_id);
+      }
+      else {
+        notice_element.textContent = 'No se pudo rechazar la solicitud.';
+        notice_element.style.color = 'red';
+        accept_button.disabled = false;
+        deny_button.disabled = false;
+      }
+    })
+    .catch(error => {
+      notice_element.textContent = 'Ocurrió un error al procesar la solicitud.';
+      notice_element.style.color = 'red';
+      console.error('Error:', error)
+      accept_button.disabled = false;
+      deny_button.disabled = false;
+    });  
+  }
+</script>

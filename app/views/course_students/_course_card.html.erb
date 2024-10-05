@@ -1,0 +1,12 @@
+<div>
+<%= link_to course, class: "text-decoration-none" do %>
+  <div class="course-card">
+    <h2> <%= title %> </h2>
+    <p><strong>Profesor:</strong> <%= professor %> <p>
+    <p><strong>Tipo:</strong> <%= type %> <p>
+  </div>
+<% end %>
+<button id="abandon-button-<%= course_student_id %>" class="abandon-button" type="button" onClick="abandon_course(<%= course_student_id %>)">Abandonar Curso</button>
+<button class="review-button-<%= course_student_id %>" type="button">Añadir Review</button>
+<p id="course_notice_<%= course_student_id %>"></p>
+</div>

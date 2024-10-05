@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  mailbox_id: MyString
+  student_id: MyString
+  body: MyString
+  date: MyString
+
+two:
+  mailbox_id: MyString
+  student_id: MyString
+  body: MyString
+  date: MyString

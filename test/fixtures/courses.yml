@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  professor_id: MyString
+  mailbox_id: MyString
+  description: MyString
+  title: MyString
+  people_amount: MyString
+  date: MyString
+  class_type: MyString
+  questions_quizz: MyString
+
+two:
+  professor_id: MyString
+  mailbox_id: MyString
+  description: MyString
+  title: MyString
+  people_amount: MyString
+  date: MyString
+  class_type: MyString
+  questions_quizz: MyString
