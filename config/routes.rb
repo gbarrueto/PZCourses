@@ -24,6 +24,9 @@ Rails.application.routes.draw do
 
   resources :reviews
 
+  get 'students/profile', to: 'students#profile', as: 'student_profile'
+  get 'professors/profile', to: 'professors#profile', as: 'professor_profile'
+  
   # devise
   
   devise_for :students, controllers: {
