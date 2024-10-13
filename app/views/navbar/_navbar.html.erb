@@ -22,9 +22,6 @@
 
         <% if student_signed_in? or professor_signed_in? %>
           <li class="nav-item">
-            <a class="nav-link" href="#">Perfil</a>
-          </li>
-          <li class="nav-item">
             <a class="nav-link" href="#">Notificaciones</a>
           </li>
           <% if student_signed_in? %>
@@ -32,11 +29,17 @@
               <a class="nav-link" href="<%= course_students_path %>">Mis Cursos</a>
             </li>
             <li class="nav-item">
+              <a class="nav-link" href="<%= student_profile_path %>">Mi Perfil</a>
+            </li>
+            <li class="nav-item">
               <%= button_to 'Desconectarse', destroy_student_session_path, method: :delete, class: 'btn btn-link nav-link' %>
             </li>
           <% elsif professor_signed_in? %>
           <li class="nav-item">
             <a class="nav-link" href="<%= requests_path %>">Solicitudes</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="<%= professor_profile_path %>">Mi Perfil</a>
           </li>
           <li class="nav-item">
             <%= button_to 'Desconectarse', destroy_professor_session_path, method: :delete, class: 'btn btn-link nav-link' %>
