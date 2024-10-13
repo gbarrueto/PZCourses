@@ -24,8 +24,13 @@ Rails.application.routes.draw do
 
   resources :reviews
 
-  get 'students/profile', to: 'students#profile', as: 'student_profile'
-  get 'professors/profile', to: 'professors#profile', as: 'professor_profile'
+  get 'student/profile', to: 'students#profile', as: 'student_profile'
+  get 'student/edit', to: 'students#edit', as: 'edit_student_profile'
+  patch 'student/update', to: 'students#update', as: 'update_student_profile'
+
+  get 'professor/profile', to: 'professors#profile', as: 'professor_profile'
+  get 'professor/edit', to: 'professors#edit', as: 'edit_professor_profile'
+  patch 'professor/update', to: 'professors#update', as: 'update_professor_profile'
   
   # devise
   
@@ -44,5 +49,7 @@ Rails.application.routes.draw do
     confirmations: 'professors/confirmations',
     unlocks: 'professors/unlocks'
   }
+
+  # resources :students
  
 end

@@ -1,0 +1,26 @@
+
+<% if student_signed_in? %>
+  <% update_path = update_student_profile_path %>
+<% else %>
+  <% update_path = update_professor_profile_path %>
+<% end %>
+
+  <%= form_with(model: @user, url: update_path, method: :patch, local: true) do |f| %>
+
+  <%= f.label :name, "Nombre" %>
+  <%= f.text_field :name %>
+  
+  <%= f.label :description, "Descripción" %>
+  <%= f.text_field :description %>
+
+  <%= f.label :profile_image, "Imagen de perfil" %>
+  <%= f.text_field :profile_image %>
+  
+  <%= f.label :phone, "Teléfono" %>
+  <%= f.text_field :phone %>
+
+  <%= f.label :email, "Email" %>
+  <%= f.text_field :email %>
+
+  <%= f.submit "Guardar" %>
+<% end %>
