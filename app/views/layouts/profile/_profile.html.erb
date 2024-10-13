@@ -9,15 +9,21 @@
 
 <div>
   <h1>Mi Perfil</h1>
+
+  <% if @user.profile_image.representable? %>
+    <%= image_tag @user.profile_image.representation(resize_to_fit: [100, 100]) %>
+  <% else %>
+    <% default_pimg_path = Rails.root.join("public/images/default_profile_image.png") %>
+    <% @user.profile_image.attach(io: File.open(default_pimg_path), filename: "default_profile_image.png", content_type: "image/png") %>
+    <%= image_tag @user.profile_image.representation(resize_to_fit: [100, 100]) %>
+  <% end %>
+
   <ul>
     <li>
       <h3>Nombre: <%= @user.name %> </h3>
     </li>
     <li>
       <h3>Descripción: <%= @user.description %> </h3>
-    </li>
-    <li>
-      <h3>Imagen de perfil: <%= @user.profile_image %> </h3>
     </li>
     <li>
       <h3>Teléfono: <%= @user.phone %> </h3>
