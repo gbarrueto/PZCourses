@@ -7,6 +7,7 @@ class Student < ApplicationRecord
   has_many :requests, dependent: :destroy
   has_many :messagges, dependent: :destroy
   has_many :course_students, dependent: :destroy
+  has_many :test_historials, dependent: :destroy
   has_many :courses, through: :course_students
 
   validates :name, presence: true
