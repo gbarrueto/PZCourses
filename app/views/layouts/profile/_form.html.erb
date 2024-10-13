@@ -7,20 +7,32 @@
 
   <%= form_with(model: @user, url: update_path, method: :patch, local: true) do |f| %>
 
-  <%= f.label :name, "Nombre" %>
-  <%= f.text_field :name %>
+  <div class="field">
+    <%= f.label :name, "Nombre" %><br/>
+    <%= f.text_field :name %>
+  </div>
   
-  <%= f.label :description, "Descripción" %>
-  <%= f.text_field :description %>
+  <div class="field">
+    <%= f.label :description, "Descripción" %><br/>
+    <%= f.text_field :description %>
+  </div>
 
-  <%= f.label :profile_image, "Imagen de perfil" %>
-  <%= f.text_field :profile_image %>
+  <div class="field">
+    <%= f.label :profile_image, "Imagen de perfil" %><br/>
+    <%= f.text_field :profile_image %>
+  </div>
   
-  <%= f.label :phone, "Teléfono" %>
-  <%= f.text_field :phone %>
+  <div class="field">
+    <%= f.label :phone, "Teléfono" %><br/>
+    <%= f.text_field :phone %>
+  </div>
 
-  <%= f.label :email, "Email" %>
-  <%= f.text_field :email %>
+  <div class="field">
+    <%= f.label :email, "Email" %><br/>
+    <%= f.text_field :email %>
+  </div>
 
-  <%= f.submit "Guardar" %>
+  <div class="actions">
+    <%= f.submit "Guardar" %>
+  </div>
 <% end %>
