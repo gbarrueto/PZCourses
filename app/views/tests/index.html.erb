@@ -13,8 +13,24 @@
       <tr>
         <td><%= test.name %></td>
         <td><%= test.questions_amount %></td>
-        <td><%= link_to 'Ver detalles', course_test_path(@course, test) %></td>
-        <td><%= link_to 'Realizar Test', new_test_historial_path(test_id: test.id), class: "btn btn-primary" %><td>
+        <td><%= link_to 'Ver detalles', course_test_path(@course, test), class: "btn btn-primary" %></td>
+        
+        <!-- Si está conectado un profesor -->
+        <% if current_professor && @is_professor %>
+          <td>Eres el profesor, no puedes realizar la evaluación.</td>
+
+        <!-- Si está conectado un estudiante y está inscrito -->
+        <% elsif current_student && @is_enrolled %>
+          <td><%= link_to 'Realizar Test', new_test_historial_path(test_id: test.id), class: "btn btn-primary" %></td>
+
+        <!-- Si está conectado un estudiante, pero no está inscrito -->
+        <% elsif current_student %>
+          <td>No estás inscrito en este curso.</td>
+
+        <!-- Si no hay estudiante ni profesor conectado (opcional) -->
+        <% else %>
+          <td>No tienes acceso a este contenido.</td>
+        <% end %>
       </tr>
     <% end %>
   </tbody>

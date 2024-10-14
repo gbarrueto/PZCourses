@@ -1,8 +1,31 @@
 <!-- app/views/test_historials/show.html.erb -->
 <h1>Resultados del Test</h1>
+
 <p>Preguntas Totales: <%= @test_historial.total_questions %></p>
 <p>Respuestas Correctas: <%= @test_historial.correct_questions %></p>
-<p>Fecha de Inicio: <%= @test_historial.initial_date %></p>
-<p>Fecha de Finalización: <%= @test_historial.final_date %></p>
+<p>Fecha: <%= @test_historial.initial_date.strftime("%d/%m/%Y") %></p>
+<p>Tiempo Inicial: <%= @test_historial.initial_date.strftime("%H:%M:%S") %></p>
+<p>Tiempo Final: <%= @test_historial.final_date.strftime("%H:%M:%S") %></p>
+<p>Tiempo Total: <%= Time.at(@test_historial.total_time).utc.strftime("%H:%M:%S") %></p>
 
-<%# <%= link_to 'Volver a la Lista de Tests', tests_path, class: "btn btn-secondary" %> %>
+<hr>
+
+<h2>Retroalimentación de las Preguntas</h2>
+
+<% @test_historial.answers.each do |answer| %>
+  <div class="question-feedback">
+    <h3>Pregunta: <%= answer.question.body %></h3>
+
+    <p>Tu respuesta: <%= answer.alternative.body %></p>
+
+    <% if answer.alternative.correct? %>
+      <p class="correct">¡Correcto!</p>
+    <% else %>
+      <p class="incorrect">Incorrecto. La respuesta correcta es: <%= answer.question.alternatives.find_by(correct: true).body %></p>
+      
+    <% end %>
+  </div>
+  <hr>
+<% end %>
+
+<%= link_to "Volver", course_tests_path(@course), class: "btn btn-primary" %>

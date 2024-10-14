@@ -2,51 +2,60 @@ class TestHistorialsController < ApplicationController
 
   def show
     @test_historial = TestHistorial.find(params[:id])
+    @test = @test_historial.test
+    @course = @test.course
   end
 
   def new
     @test = Test.find(params[:test_id])
-    
-    # Encuentra un TestHistorial existente o crea uno nuevo si no existe
-    @test_historial = TestHistorial.find_or_create_by(student: current_student, test: @test) do |th|
-      th.initial_date = Time.now
-      th.total_questions = @test.questions.count
-    end
-
-    redirect_to edit_test_historial_path(@test_historial)
-  end
-
-  def edit
-    @test_historial = TestHistorial.find(params[:id])
-    @test = @test_historial.test
     @questions = @test.questions
+
+    # Guardar el tiempo de inicio del test en la sesión
+    session[:test_start_time] = Time.now
+
+    # Renderiza la vista new
+    render :new
   end
 
-  def update
-    @test_historial = TestHistorial.find(params[:id])
+  def create
+    @test = Test.find(params[:test_id])
+    student = current_student
+
+    # Obtener el tiempo de inicio desde la sesión
+    test_start_time = session[:test_start_time]
     
-    # Actualiza las respuestas del estudiante en cada intento
-    params[:answers].each do |question_id, alternative_id|
-      # Encuentra o crea una respuesta (Answer) para cada pregunta del historial del test
-      answer = Answer.find_or_initialize_by(
-        student_id: @test_historial.student_id,
-        question_id: question_id,
-        test_historial_id: @test_historial.id
-      )
-      answer.update(alternative_id: alternative_id)
-    end
-
-    # Lógica para calcular las respuestas correctas en cada intento
-    correct_answers = @test_historial.test.correct_count(@test_historial.student.answers)
-
-    # Actualiza el historial del test con los nuevos datos
-    @test_historial.update(
-      correct_questions: correct_answers, 
-      final_date: Time.now, 
-      initial_date: @test_historial.initial_date || Time.now # Mantén la fecha inicial si ya existe
+    # Crear el TestHistorial con fecha de inicio y preguntas totales
+    @test_historial = TestHistorial.create!(
+      student: student,
+      test: @test,
+      initial_date: test_start_time,
+      total_questions: @test.questions.count
     )
 
-    redirect_to test_historial_path(@test_historial), notice: 'Test actualizado con éxito.'
+    # Iterar sobre las respuestas y crear Answer para cada una
+    params[:answers].each do |question_id, alternative_id|
+      Answer.create!(
+        student: student,
+        question_id: question_id,
+        alternative_id: alternative_id,
+        test_historial: @test_historial
+      )
+    end
+
+    # Calcular las respuestas correctas
+    correct_answers = @test.correct_count(@test_historial.answers)
+    
+    # Actualizar el TestHistorial con las respuestas correctas y fecha de finalización
+    @test_historial.update!(
+      correct_questions: correct_answers,
+      final_date: Time.now,
+      total_time: (Time.now - @test_historial.initial_date).to_i
+    )
+
+    # Limpiar el tiempo de inicio de la sesión
+    session.delete(:test_start_time)
+
+    redirect_to test_historial_path(@test_historial), notice: 'Test completado con éxito.'
   end
 
 end

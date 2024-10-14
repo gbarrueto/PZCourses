@@ -5,8 +5,9 @@ class CreateTestHistorials < ActiveRecord::Migration[7.0]
       t.references :test, null: false, foreign_key: true
       t.integer :correct_questions
       t.integer :total_questions
-      t.date :initial_date
-      t.date :final_date
+      t.datetime :initial_date
+      t.datetime :final_date
+      t.integer :total_time
 
       t.timestamps
     end

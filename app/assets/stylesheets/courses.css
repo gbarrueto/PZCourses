@@ -158,7 +158,7 @@ header, footer, article, nav, div {
 
   .course_body form {
 	width: 100%;
-	max-width: 28rem;
+	max-width: 40rem;    /* acota el texto */
 }
 
 

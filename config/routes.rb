@@ -26,7 +26,7 @@ Rails.application.routes.draw do
 
   # RUTAS TEST HISTORIAl
   
-  resources :test_historials
+  resources :test_historials, only: [:new, :create, :show]
 
   get 'student/profile', to: 'students#profile', as: 'student_profile'
   get 'student/edit', to: 'students#edit', as: 'edit_student_profile'

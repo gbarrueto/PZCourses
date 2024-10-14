@@ -5,4 +5,13 @@ class TestHistorial < ApplicationRecord
 
   has_many :answers
   
+
+  # Este método devuelve las respuestas incorrectas del TestHistorial actual
+  def incorrect_answers
+    answers.select do |answer|
+      !answer.alternative.correct?
+    end
+  end
+
+
 end
