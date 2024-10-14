@@ -24,6 +24,10 @@ Rails.application.routes.draw do
 
   resources :reviews
 
+  # RUTAS TEST HISTORIAl
+  
+  resources :test_historials
+
   get 'student/profile', to: 'students#profile', as: 'student_profile'
   get 'student/edit', to: 'students#edit', as: 'edit_student_profile'
   patch 'student/update', to: 'students#update', as: 'update_student_profile'

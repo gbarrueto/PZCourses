@@ -1,0 +1,18 @@
+<!-- app/views/test_historials/edit.html.erb -->
+<h1>Responde el Test: <%= @test.name %></h1>
+
+<%= form_with model: @test_historial, url: test_historial_path(@test_historial), method: :put do |f| %>
+  <% @questions.each do |question| %>
+    <div class="question">
+      <h3><%= question.body %></h3>
+      <% question.alternatives.each do |alternative| %>
+        <div>
+          <%= radio_button_tag "answers[#{question.id}]", alternative.id %>
+          <%= label_tag "answers_#{question.id}_#{alternative.id}", alternative.body %>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+
+  <%= f.submit "Enviar Test", class: "btn btn-primary" %>
+<% end %>

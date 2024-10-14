@@ -14,6 +14,7 @@
         <td><%= test.name %></td>
         <td><%= test.questions_amount %></td>
         <td><%= link_to 'Ver detalles', course_test_path(@course, test) %></td>
+        <td><%= link_to 'Realizar Test', new_test_historial_path(test_id: test.id), class: "btn btn-primary" %><td>
       </tr>
     <% end %>
   </tbody>

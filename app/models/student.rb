@@ -10,6 +10,8 @@ class Student < ApplicationRecord
   has_many :test_historials, dependent: :destroy
   has_many :courses, through: :course_students
 
+  has_many :answers, dependent: :destroy
+
   validates :name, presence: true
   validates :description, length: { maximum: 500 }
   validates :phone, presence: true, uniqueness: true, length: { is: 11 }
