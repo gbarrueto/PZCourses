@@ -22,6 +22,11 @@ class TestsController < ApplicationController
   def show
     @test = Test.find(params[:id])
     @questions = @test.questions.includes(:alternatives)
+
+    # Si hay un estudiante conectado, verificar si está inscrito en el curso
+    if current_student
+      @test_historials = TestHistorial.where(test_id: @test.id, student_id: current_student.id)
+    end
   end
 
 end

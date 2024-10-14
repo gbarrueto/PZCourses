@@ -150,23 +150,31 @@ end
 questions_data = [
   {
     test_id: tests.first&.id,
-    body: "¿Cuál es el arma más efectiva contra grandes hordas de zombies?"
+    body: "¿Cuál es el arma más efectiva contra grandes hordas de zombies?",
+    feedback: "Recuerda que mientras más daño en área mejor."
   },
   {
     test_id: tests.first&.id,
-    body: "¿Cuál es el mejor tipo de munición para un rifle de francotirador?"
+    body: "¿Cuál es el mejor tipo de munición para un rifle de francotirador?",
+    feedback: "El rifle de francotirador utiliza una munición algo peculiar."
   },
   {
     test_id: tests.second&.id,
-    body: "¿Qué materiales son necesarios para construir una barricada resistente?"
+    body: "¿Qué materiales son necesarios para construir una barricada resistente?",
+    feedback: "Recuerda que la barricada debe ser resistente a los ataques de los zombies, \ 
+    por lo que debes utilizar materiales resistentes."
   },
   {
     test_id: tests.second&.id,
-    body: "¿Cuál es la mejor ubicación para establecer un refugio en Project Zomboid?"
+    body: "¿Cuál es la mejor ubicación para establecer un refugio en Project Zomboid?",
+    feedback: "La ubicación del refugio es crucial para la supervivencia, \ 
+    por lo que debes elegir un lugar seguro y accesible."
   },
   {
     test_id: tests.third&.id,
-    body: "¿Cuál es el mejor reptiliano?"
+    body: "¿Cuál es el mejor reptiliano?",
+    feedback: "El reptiliano es un ser mitológico, \ 
+    por lo que no hay una respuesta correcta."
   }
 ]
 
