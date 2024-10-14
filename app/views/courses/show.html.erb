@@ -40,19 +40,35 @@
         </td>
       <tr>
     </table>
+
     <% if student_signed_in? %>
+
       <div style="display:flex;">
+
+          <!-- Request exists -->
           <% if Request.where(student_id: current_student.id, requested_course_id: @course.id).exists? %>
             <button id="request-join-button-<%= @course.id %>" type="button" disabled=true onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
+          
+          <!-- Student is not in the course -->
           <% elsif !CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?%>
             <button id="request-join-button-<%= @course.id %>" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
+          
+          <!-- Student in the course -->
           <% else %>
             <% course_student = CourseStudent.find_by(student_id: current_student.id, course_id: @course.id) %>
             <button id="abandon-button-<%= course_student.id %>" class="abandon-button" type="button" onClick="abandon_course(<%= course_student.id %>)">Abandonar Curso</button>
+            
+            <!-- Link_to if student didn't made a review -->
+            <%= link_to_if !Review.where(student_id: current_student.id, course_id: @course.id).exists?, 
+              'Añadir Review', new_review_path(:course_id => @course.id), class: 'button' %>
+              
           <% end %>
+
       </div>
       <p id="request_notice"></p>
+
     <% end %>
+
   </div>
 <div style = "margin: 0 10px; flex: 1;">
   <h2>Reviews</h2>
