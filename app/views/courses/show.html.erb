@@ -2,11 +2,11 @@
 
 <div>
   <% if professor_signed_in? %>
-    <%= link_to "Editar este curso", edit_course_path(@course) %> |
+    <%= link_to "Editar este curso", edit_course_path(@course), class: "button" %> |
   <% end %>
-  <%= link_to "Volver a los cursos", courses_path %>
+  <%= link_to "Volver a los cursos", courses_path, class: "button" %>
   <% if student_signed_in? %>
-    | <%= link_to "Back to MyCourses", course_students_path %>
+    | <%= link_to "Back to MyCourses", course_students_path, class: "button" %>
   <% end %>
 </div>
 
@@ -36,7 +36,7 @@
       <!-- BOTÓN QUE NOS ENVIA A LAS EVALUACIONES O TESTS.  -->
       <tr>
         <td colspan="2">
-          <%= link_to "Ver evaluaciones del curso", course_tests_path(@course), class: "button" %>
+          <%= link_to "Ver evaluaciones del curso", course_tests_path(@course), class: "btn btn-primary" %>
         </td>
       <tr>
     </table>
@@ -47,16 +47,16 @@
 
           <!-- Request exists -->
           <% if Request.where(student_id: current_student.id, requested_course_id: @course.id).exists? %>
-            <button id="request-join-button-<%= @course.id %>" type="button" disabled=true onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
+            <button id="request-join-button-<%= @course.id %>" class="button" type="button" disabled=true onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
           
           <!-- Student is not in the course -->
           <% elsif !CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?%>
-            <button id="request-join-button-<%= @course.id %>" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
+            <button id="request-join-button-<%= @course.id %>" class="button" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
           
           <!-- Student in the course -->
           <% else %>
             <% course_student = CourseStudent.find_by(student_id: current_student.id, course_id: @course.id) %>
-            <button id="abandon-button-<%= course_student.id %>" class="abandon-button" type="button" onClick="abandon_course(<%= course_student.id %>)">Abandonar Curso</button>
+            <button id="abandon-button-<%= course_student.id %>" class="button" type="button" onClick="abandon_course(<%= course_student.id %>)">Abandonar Curso</button>
             
             <!-- Link_to if student didn't made a review -->
             <%= link_to_if !Review.where(student_id: current_student.id, course_id: @course.id).exists?, 

@@ -7,8 +7,11 @@ class Student < ApplicationRecord
   has_many :requests, dependent: :destroy
   has_many :messagges, dependent: :destroy
   has_many :course_students, dependent: :destroy
+  has_many :test_historials, dependent: :destroy
   has_many :courses, through: :course_students
   has_one_attached :profile_image
+
+  has_many :answers, dependent: :destroy
 
   validates :name, presence: true
   validates :description, length: { maximum: 500 }
