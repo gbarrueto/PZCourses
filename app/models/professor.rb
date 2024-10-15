@@ -5,6 +5,7 @@ class Professor < ApplicationRecord
          :recoverable, :rememberable, :validatable
   has_many :courses, dependent: :destroy
   has_many :requests, dependent: :destroy
+  has_many :messages, as: :user, dependent: :destroy
   has_one_attached :profile_image
 
   validates :name, presence: true
