@@ -11,7 +11,7 @@ students_data = [
   {
     name: "Juanito",
     description: "Estudiante genérico. Pobre Juanito.",
-    profile_image: "juanito.jpg",
+    # profile_image: "juanito.jpg",
     phone: "56912345678",
     email: "juanito@pz71.com",
     password: "generico1"
@@ -19,7 +19,7 @@ students_data = [
   {
     name: "Pablito",
     description: "Estudiante genérico. Pobre Pablito.",
-    profile_image: "pablito.jpg",
+    # profile_image: "pablito.jpg",
     phone: "56912345679",
     email: "pablito@pz71.com",
     password: "generico2"
@@ -30,7 +30,7 @@ students = students_data.map do |student|
   created_student = Student.find_or_create_by(email: student[:email]) do |s|
     s.name = student[:name]
     s.description = student[:description]
-    s.profile_image = student[:profile_image]
+    # s.profile_image = student[:profile_image]
     s.phone = student[:phone]
     s.password = student[:password]
   end
@@ -43,7 +43,7 @@ professors_data = [
   {
     name: "Eduardo Bustos",
     description: "Experto en supervivencia en zonas urbanas y en el uso de armas de fuego para la defensa contra zombies.",
-    profile_image: "eduardo_bustos.jpg",
+    # profile_image: "eduardo_bustos.jpg",
     phone: "56923457436",
     email: "eduardo.bustos@pz71.com",
     password: "123456"
@@ -51,7 +51,7 @@ professors_data = [
   {
     name: "Felipe Sepulveda",
     description: "Apasionado por la recolección y la creación de refugios seguros en escenarios postapocalípticos.",
-    profile_image: "felipe_sepulveda.jpg",
+    # profile_image: "felipe_sepulveda.jpg",
     phone: "56934572348",
     email: "felipe.sepulveda@pz71.com",
     password: "animalito1231"
@@ -59,7 +59,7 @@ professors_data = [
   {
     name: "Maximiliano",
     description: "Un reptiliano",
-    profile_image: "Maximiliano.jpg",
+    # profile_image: "Maximiliano.jpg",
     phone: "56987456123",
     email: "correa.maxi30@gmail.com",
     password: "maximiliano"
@@ -70,7 +70,7 @@ professors = professors_data.map do |professor|
   created_professor = Professor.find_or_create_by(email: professor[:email]) do |p|
     p.name = professor[:name]
     p.description = professor[:description]
-    p.profile_image = professor[:profile_image]
+    # p.profile_image = professor[:profile_image]
     p.phone = professor[:phone]
     p.password = professor[:password]
   end
