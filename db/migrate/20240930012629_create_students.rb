@@ -3,7 +3,7 @@ class CreateStudents < ActiveRecord::Migration[7.0]
     create_table :students do |t|
       t.string :name
       t.string :description
-      t.attachment :profile_image
+      # t.string :profile_image
       t.string :phone
       # t.string :email
       # t.string :password
