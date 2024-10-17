@@ -10,6 +10,14 @@ class ProfessorsController < ApplicationController
     end
   end
 
+  def courses
+    if professor_signed_in?
+      @courses = Course.where(professor_id: current_professor.id).all
+    else
+      redirect_to '/professors/sign_in'
+    end
+  end
+
   def edit
     @user = Professor.find(current_professor.id)
   end
