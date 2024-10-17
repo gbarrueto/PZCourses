@@ -37,6 +37,7 @@ Rails.application.routes.draw do
 
   get 'professor/profile', to: 'professors#profile', as: 'professor_profile'
   get 'professor/edit', to: 'professors#edit', as: 'edit_professor_profile'
+  get 'professor/courses', to: 'professors#courses', as: 'professor_courses'
   patch 'professor/update', to: 'professors#update', as: 'update_professor_profile'
   
   # devise

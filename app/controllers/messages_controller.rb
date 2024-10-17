@@ -1,5 +1,7 @@
 class MessagesController < ApplicationController
 
+  before_action :authenticate_professor!, only: [:new, :create]
+
   # GET /messages/new
   def new 
     @message = Message.new
