@@ -14,6 +14,7 @@ class ReviewsController < ApplicationController
 
   def new
     @review = Review.new
+    @course = Course.find(params[:course_id])
   end
 
   # POST /reviews
