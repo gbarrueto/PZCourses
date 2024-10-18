@@ -1,0 +1,22 @@
+
+.profile_div {
+  text-align: center;
+}
+
+.profile_card {
+  display: flex;
+  border: 1px solid black;
+}
+
+.profile_image {
+  width: 20em;
+}
+
+.user_details {
+  text-align: center;
+  height: 100%;
+}
+
+.user_details ul {
+  list-style-type: none;
+}
