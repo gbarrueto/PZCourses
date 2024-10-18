@@ -5,6 +5,7 @@ class MessagesController < ApplicationController
   # GET /messages/new
   def new 
     @message = Message.new
+    @mailbox = Mailbox.find(params[:mailbox_id])
   end
 
   # POST /messages
