@@ -71,6 +71,13 @@ group :test do
   
 end
 
+gem "dotenv-rails", groups: [:development, :production]
+
 # Instalar Devise.
 
 gem "devise"
+
+# Instalar Cloudinary
+
+gem "cloudinary"
+gem 'activestorage-cloudinary-service'
