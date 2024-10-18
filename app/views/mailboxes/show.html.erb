@@ -34,4 +34,5 @@
   <% if professor_signed_in? %>
     <%= link_to 'Crear anuncio', new_message_path(:mailbox_id => @mailbox.id), class: 'button' %>
   <% end %>
+  <%= link_to 'Volver al curso', course_path(@course), class: 'button' %>
 </div>
