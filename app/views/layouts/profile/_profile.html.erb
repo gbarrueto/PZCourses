@@ -1,47 +1,54 @@
+
 <head>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </head>
 
-<%= render 'navbar/navbar', navbar_id: 'mainNav' %>
+    <%= render 'navbar/navbar', navbar_id: 'profileNav' %>
 
-<p style="color: green"><%= notice %></p>
+    <div class="profile_div">
 
-<div>
-  <% if student_signed_in? %>
-    <% user_str = 'Estudiante' %>
-    <% edit_path = edit_student_profile_path(@user) %>
-  <% else %>
-    <% user_str = 'Profesor' %>
-    <% edit_path = edit_professor_profile_path(@user) %>
-  <% end %>
+      <% if student_signed_in? %>
+        <% user_str = 'Estudiante' %>
+        <% edit_path = edit_student_profile_path(@user) %>
+      <% else %>
+        <% user_str = 'Profesor' %>
+        <% edit_path = edit_professor_profile_path(@user) %>
+      <% end %>
 
-  <h1>Mi Perfil de <%= user_str %></h1>
+      <h1>Mi Perfil de <%= user_str %></h1>
 
-  <% if @user.profile_image.representable? %>
-    <%= image_tag @user.profile_image.representation(resize_to_fit: [100, 100]) %>
-  <% else %>
-    <!-- Load default image -->
-    <% default_pimg_path = Rails.root.join("public/images/default_profile_image.png") %>
-    <% @user.profile_image.attach(io: File.open(default_pimg_path), filename: "default_profile_image.png", content_type: "image/png") %>
-    <%= image_tag @user.profile_image.representation(resize_to_fit: [100, 100]) %>
-  <% end %>
+      <div class="profile_card">
 
-  <ul>
-    <li>
-      <h3>Nombre: <%= @user.name %> </h3>
-    </li>
-    <li>
-      <h3>Descripción: <%= @user.description %> </h3>
-    </li>
-    <li>
-      <h3>Teléfono: <%= @user.phone %> </h3>
-    </li>
-    <li>
-      <h3>Email: <%= @user.email %> </h3>
-    </li>
-  </ul>
+        <% if @user.profile_image.representable? %>
+          <%= image_tag @user.profile_image.representation(resize_to_fit: [512, 512]), class: "profile_image" %>
+        <% else %>
+          <!-- Load default image -->
+          <% default_pimg_path = Rails.root.join("public/images/default_profile_image.png") %>
+          <% @user.profile_image.attach(io: File.open(default_pimg_path), filename: "default_profile_image.png", content_type: "image/png") %>
+          <%= image_tag @user.profile_image.representation(resize_to_fit: [512, 512]), class: "profile_image" %>
+        <% end %>
 
-  <%= link_to "Editar perfil", edit_path %>
+        <div class="user_details">
+          <ul>
+            <li>
+              <h3>Nombre: <%= @user.name %> </h3>
+            </li>
+            <li>
+              <h3>Descripción: <%= @user.description %> </h3>
+            </li>
+            <li>
+              <h3>Teléfono: <%= @user.phone %> </h3>
+            </li>
+            <li>
+              <h3>Email: <%= @user.email %> </h3>
+            </li>
+          </ul>
+        </div>
 
-</div>
+      </div>
+
+      <%= link_to "Editar perfil", edit_path %>
+
+    </div>
+

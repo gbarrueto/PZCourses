@@ -15,6 +15,7 @@
 /* Navbar items */
 .nav-item {
   transition: .3s;
+  align-content: center;
 }
 
 .nav-item:hover {
