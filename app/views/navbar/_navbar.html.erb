@@ -40,11 +40,6 @@
               <a class="nav-link" style="text-align: center;" href="<%= student_profile_path %>">
                 <% if current_student.profile_image.representable? %>
                   <%= image_tag current_student.profile_image.representation(resize_to_fit: [30, 30]) %>
-                <% else %>
-                  <!-- Load default image -->
-                  <% default_pimg_path = Rails.root.join("public/images/default_profile_image.png") %>
-                  <% current_student.profile_image.attach(io: File.open(default_pimg_path), filename: "default_profile_image.png", content_type: "image/png") %>
-                  <%= image_tag current_student.profile_image.representation(resize_to_fit: [30, 30]) %>
                 <% end %>
                 <p>Mi perfil</p>
               </a>

@@ -3,6 +3,7 @@ import "@hotwired/turbo-rails"
 import "controllers"
 //import Rails from "@rails/ujs";
 //Rails.start();
+//= require activestorage
 
 document.addEventListener("turbo:load", function() {
     var loginBtn = document.getElementById('loginBtn');

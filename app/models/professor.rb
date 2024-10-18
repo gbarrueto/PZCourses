@@ -1,3 +1,5 @@
+require 'open-uri'
+
 class Professor < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
@@ -20,8 +22,13 @@ class Professor < ApplicationRecord
   
   def set_default_profile_image
     unless self.profile_image.attached?
-      default_pimg_path = Rails.root.join("public/images/default_profile_image.png")
-      self.profile_image.attach(io: File.open(default_pimg_path), filename: "default_profile_image.png", content_type: "image/png")
+      # default_pimg_path = Rails.root.join("public/images/default_profile_image.png")
+      # self.profile_image.attach(io: File.open(default_pimg_path), filename: "default_profile_image.png", content_type: "image/png")
+      self.profile_image.attach(
+        io: URI.open("https://res.cloudinary.com/dwmphsbyd/image/upload/v1729282831/default_profile_image_godtxc.png"),
+        filename: "default_profile_image_godtxc.png",
+        content_type: "image/png"
+      )
     end
   end
 end
