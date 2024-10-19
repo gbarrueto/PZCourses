@@ -1,0 +1,15 @@
+
+.mailbox {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.messages {
+    align-self: center;
+    width: 70%;
+}
+
+.message {
+    border-top: 1px solid black;
+}

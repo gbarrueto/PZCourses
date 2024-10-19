@@ -5,34 +5,28 @@
 
 <%= render 'navbar/navbar', navbar_id: 'mainNav' %>
 
-<div>
-  <h1>Anuncios</h1>
+<div class="mailbox">
+  <h1>Anuncios curso <%= @course.title%></h1>
 
-  <table class="styled-table">
+  <div class="buttons">
+    <% if professor_signed_in? %>
+      <%= link_to 'Crear anuncio', new_message_path(:mailbox_id => @mailbox.id), class: 'button' %>
+    <% end %>
+    <%= link_to 'Volver al curso', course_path(@course), class: 'button' %>
+  </div>
 
-    <thead>
-      <tr>
-        <th>Mensaje</th>
-        <th>Fecha</th>
-        <th>Profesor</th>
-      </tr>
-    </thead>
+  <div class="messages">
 
-    <tbody>
-      <% Message.where(mailbox_id: @mailbox.id).each do |message| %>
+    <% Message.where(mailbox_id: @mailbox.id).reverse.each do |message| %>
+      <div class="message">
+        <div class="message_head">
+          <h3><%= message.user.name %></h3>
+          <h6><%= l message.created_at.in_time_zone('Santiago'), format: :short %></h6>
+        </div>
+        <p><%= message.body %></p>
+      </div>
+    <% end %>
 
-        <tr>
-          <td><%= message.body %></td>
-          <td><%= message.date %></td>
-          <td><%= message.user.name %></td>
-        </tr>
-      <% end %>
-    </tbody>
+  </div>
 
-  </table>
-
-  <% if professor_signed_in? %>
-    <%= link_to 'Crear anuncio', new_message_path(:mailbox_id => @mailbox.id), class: 'button' %>
-  <% end %>
-  <%= link_to 'Volver al curso', course_path(@course), class: 'button' %>
 </div>
