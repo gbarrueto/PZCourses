@@ -7,30 +7,18 @@
 
 <div id="courses">
   <h1> Cursos </h1>
-  <table class="styled-table">
-    <thead>
-      <tr>
-      <th>Título</th>
-      <th>Descripción</th>
-      <th>Alumnos</th>
-      <th>Fecha</th>
-      <th>Modalidad</th>
-      <th>Profesor</th>
-      </tr>
-    </thead>
-    <tbody>
-  <% @courses.each do |course| %>
 
-    <% @course_professor = Professor.find(course.professor_id) %>
-    <% @professor_name = @course_professor.name %>
-
-    <tr>
-    <td><%= course.title %></td>
-    <td><%= course.description %></td>
-    <td><%= course.people_amount %></td>
-    <td><%= course.date %></td>
-    <td><%= course.class_type %></td>
-    <td><%= @professor_name %></td>
-    <td><%= link_to "Ver curso", course, class: "btn btn-primary" %></td>
-
-  <% end %>
+  <div class="courses">
+    <% @courses.each do |course| %>
+      <div>
+        <%= link_to course, class: "text-decoration-none" do %>
+          <div class="course-card">
+            <h2> <%= course.title %> </h2>
+            <p><strong>Profesor:</strong> <%= course.professor.name %> <p>
+            <p><strong>Alumnos:</strong> <%= course.people_amount %> <p>
+            <p><strong>Tipo:</strong> <%= course.class_type %> <p>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>  
