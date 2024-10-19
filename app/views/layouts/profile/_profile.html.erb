@@ -29,23 +29,29 @@
         <div class="user_details">
           <ul>
             <li>
-              <h3>Nombre: <%= @user.name %> </h3>
+              <p><strong>Nombre</strong></p>
+              <p><%= @user.name %> </p>
             </li>
             <li>
-              <h3>Descripción: <%= @user.description %> </h3>
+              <p><strong>Descripción</strong></p>
+              <p><%= @user.description %> </p>
             </li>
             <li>
-              <h3>Teléfono: <%= @user.phone %> </h3>
+              <p><strong>Teléfono</strong></p>
+              <p><%= @user.phone %> </p>
             </li>
             <li>
-              <h3>Email: <%= @user.email %> </h3>
+              <p><strong>Email</strong></p>
+              <p><%= @user.email %> </p>
             </li>
           </ul>
         </div>
 
       </div>
 
-      <%= link_to "Editar perfil", edit_path %>
+      <div class="button_div">
+        <%= link_to "Editar perfil", edit_path, class: "button" %>
+      </div>
 
     </div>
 
