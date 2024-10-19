@@ -31,14 +31,14 @@ Rails.application.routes.draw do
   resources :mailboxes
   resources :messages
 
-  get 'student/profile', to: 'students#profile', as: 'student_profile'
-  get 'student/edit', to: 'students#edit', as: 'edit_student_profile'
-  patch 'student/update', to: 'students#update', as: 'update_student_profile'
+  get 'students/profile', to: 'students#profile', as: 'student_profile'
+  get 'students/edit', to: 'students#edit', as: 'edit_student_profile'
+  patch 'students/update', to: 'students#update', as: 'update_student_profile'
 
-  get 'professor/profile', to: 'professors#profile', as: 'professor_profile'
-  get 'professor/edit', to: 'professors#edit', as: 'edit_professor_profile'
-  get 'professor/courses', to: 'professors#courses', as: 'professor_courses'
-  patch 'professor/update', to: 'professors#update', as: 'update_professor_profile'
+  get 'professors/profile', to: 'professors#profile', as: 'professor_profile'
+  get 'professors/edit', to: 'professors#edit', as: 'edit_professor_profile'
+  get 'professors/courses', to: 'professors#courses', as: 'professor_courses'
+  patch 'professors/update', to: 'professors#update', as: 'update_professor_profile'
   
   # devise
   
