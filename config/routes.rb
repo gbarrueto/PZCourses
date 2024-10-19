@@ -6,7 +6,6 @@ Rails.application.routes.draw do
   # root "articles#index"
   root "home#index"
 
-
   # --------- KAEL CHANGES ----------------
   # RUTAS CURSO Y TESTS.
   resources :courses do
@@ -60,4 +59,6 @@ Rails.application.routes.draw do
 
   # resources :students
  
+  devise_for :administrators, skip: [:registrations :mailer :confirmations]
+
 end

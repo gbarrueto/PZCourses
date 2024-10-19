@@ -293,3 +293,14 @@ reviews_data.map do |review|
   puts created_review.errors.full_messages unless created_review.persisted?
   created_review
 end
+
+
+# Creación de administrador
+
+Administrator.create([name: "Admin_1", 
+                      description: "El mejor administrador de todos",
+                      profile_image: "GatoEnojado.jpg",
+                      phone: "56966612355"
+                      email: "bestAdmin@pzcourses71.com", 
+                      password: "nomegustanloszombies",
+                      ])

@@ -2,8 +2,8 @@ require 'date'
 
 class CoursesController < ApplicationController
 
-  before_action :authenticate_professor!, only: [:new, :create, :edit, :update, :destroy]
-  before_action :authorize_professor, only: [:edit, :update, :destroy]
+  before_action :authenticate_professor_or_administrator! , only: [:new, :create, :edit, :update, :destroy]
+  before_action :authorize_professor_or_administrator, only: [:edit, :update, :destroy]
   # GET /courses
   def index
     @courses = Course.all
@@ -61,13 +61,16 @@ class CoursesController < ApplicationController
     redirect_to course_url, notice: "Course was successfully destroyed."
   end
 
-  def authorize_professor
+  def authorize_professor_or_administrator
     @course = Course.find(params[:id])
-    unless current_professor == @course.professor
+    unless current_professor == @course.professor || administrator_signed_in?
       redirect_to course_url(@course), notice: "You are not authorized to perform this action."
     end
   end
   
+  def authenticate_professor_or_administrator!
+    unless professor_signed_in? || administrator_signed_in?
+      redirect_to root_url, notice: "You are not authorized to perform this action."
 
   private
   def course_params
