@@ -46,6 +46,7 @@ header, footer, article, nav, div {
   /* Navbar items */
   .course_body #mainNav .nav-item {
     transition: .3s;
+    align-content: center;
   }
   .course_body #mainNav .nav-item:hover {
     transform: scale(1.1);
