@@ -1,3 +1,20 @@
+<style>
+  .form_div {
+    width: 60vw;
+  }
+
+  .field {
+    display: grid;
+    row-gap: 1vh;
+    border-bottom: 1px solid white;
+    padding-top: 5vh;
+  }
+
+  .field label {
+    color: white;
+  }
+</style>
+
 
 <% if student_signed_in? %>
   <% update_path = update_student_profile_path %>
@@ -5,6 +22,7 @@
   <% update_path = update_professor_profile_path %>
 <% end %>
 
+<div class="form_div">
   <%= form_with(model: @user, url: update_path, method: :patch, local: true) do |f| %>
 
   <div class="field">
@@ -14,7 +32,7 @@
   
   <div class="field">
     <%= f.label :description, "Descripción" %><br/>
-    <%= f.text_field :description %>
+    <%= f.text_area :description %>
   </div>
 
   <div class="field">
@@ -33,6 +51,7 @@
   </div>
 
   <div class="actions">
-    <%= f.submit "Guardar" %>
+    <%= f.submit "Guardar", class: 'button' %>
   </div>
 <% end %>
+</div>
