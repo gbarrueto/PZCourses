@@ -78,6 +78,12 @@
     <% end %>
 
   </div>
+
+<div id="chat" data-course-id="<%= @course.id %>">
+  <div id="messages" style="border: 1px solid black; overflow-y: auto; height: 60vh;"></div>
+  <input id="chat-input" type="text" placeholder="Type your message..." autocomplete="off" />
+</div>
+
 <div style = "margin: 0 10px; flex: 1;">
   <h2>Reviews</h2>
   <!-- Check if course has any reviews-->
