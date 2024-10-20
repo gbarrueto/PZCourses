@@ -23,7 +23,6 @@
     abandon_button.disabled = true;
 
     const card = document.getElementById(`course_card_${course_student_id}`);
-    const notice_element = document.getElementById(`course_notice_${course_student_id}`);
 
     await fetch(`/course_students/${course_student_id}`, {
       method: 'DELETE',
