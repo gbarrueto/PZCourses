@@ -7,14 +7,16 @@
 
 <p style="color: green"><%= notice %></p>
 
-<div class="requests-body">
+<div class="requests-body" style=" display: flex; flex-direction: column; text-align: center; ">
   <h1> Solicitudes </h1>
   <table class="styled-table">
     <thead>
-      <tr>
+      <tr style="text-align: center;">
         <th>Alumno</th>
         <th>Curso</th>
         <th>Solicita</th>
+        <th></th>
+        <th></th>
       </tr>
     </thead>
     <tbody>
@@ -23,8 +25,8 @@
       <td><%= Student.find(request.student_id).name %></td>
       <td><%= Course.find(request.requested_course_id).title %></td>
       <td><%= request.request_type %></td>
-      <td><button id="accept-request-button-<%= request.id %>" type="button" onClick="accept_request(<%= request.id %>, <%= request.student_id %>, <%= request.requested_course_id %>)">Aceptar</button></td>
-      <td><button id="deny-request-button-<%= request.id %>" type="button" onClick="deny_request(<%= request.id %>)">Rechazar</button></td>
+      <td style="width: 10%;"><button style="width: 100%;" id="accept-request-button-<%= request.id %>" type="button" onClick="accept_request(<%= request.id %>, <%= request.student_id %>, <%= request.requested_course_id %>)">Aceptar</button></td>
+      <td style="width: 10%;"><button style="width: 100%;" id="deny-request-button-<%= request.id %>" type="button" onClick="deny_request(<%= request.id %>)">Rechazar</button></td>
     </tr>
   <% end %>
     </tbody>
