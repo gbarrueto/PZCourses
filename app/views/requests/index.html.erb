@@ -19,13 +19,12 @@
     </thead>
     <tbody>
   <% @requests.all.each do |request| %>
-    <tr>
+    <tr id="request_<%= request.id %>" style="transition: 1s;">
       <td><%= Student.find(request.student_id).name %></td>
       <td><%= Course.find(request.requested_course_id).title %></td>
       <td><%= request.request_type %></td>
       <td><button id="accept-request-button-<%= request.id %>" type="button" onClick="accept_request(<%= request.id %>, <%= request.student_id %>, <%= request.requested_course_id %>)">Aceptar</button></td>
       <td><button id="deny-request-button-<%= request.id %>" type="button" onClick="deny_request(<%= request.id %>)">Rechazar</button></td>
-      <td><p id="request_notice_<%= request.id %>"></p></td>
     </tr>
   <% end %>
     </tbody>
@@ -36,7 +35,8 @@
 <script>
 
   function destroy_request(request_id) {
-    const notice_element = document.getElementById(`request_notice_${request_id}`);
+
+    const request = document.getElementById(`request_${request_id}`);
     
     fetch(`/requests/${request_id}`, {
       method: 'DELETE',
@@ -48,6 +48,9 @@
     .then(response => {
       if (!response.ok) {
         alert("Couldn't delete request");
+      }
+      else {
+        request.style.display = 'none';
       }
     })
     .catch(error => {
@@ -61,7 +64,7 @@
     accept_button.disabled = true;
     deny_button.disabled = true;
 
-    const notice_element = document.getElementById(`request_notice_${request_id}`);
+    const request = document.getElementById(`request_${request_id}`);
 
     fetch(`/requests/${request_id}`, {
       method: 'PATCH',
@@ -95,20 +98,18 @@
     .then(response => response.json())
     .then(data => {
       if (data.id) {
-        notice_element.textContent = 'Solicitud aceptada correctamente.';
-        notice_element.style.color = 'green';
+        // Aceptada
+        request.style.backgroundColor = 'rgba(69, 245, 39, 0.2)';
         destroy_request(request_id);
       }
       else {
-        notice_element.textContent = 'No se pudo aceptar la solicitud.';
-        notice_element.style.color = 'red';
+        request.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
         accept_button.disabled = false;
         deny_button.disabled = false;
       }
     })
     .catch(error => {
-      notice_element.textContent = 'Ocurrió un error al procesar la solicitud.';
-      notice_element.style.color = 'red';
+      request.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
       console.error('Error:', error)
       accept_button.disabled = false;
       deny_button.disabled = false;
@@ -121,7 +122,7 @@
     accept_button.disabled = true;
     deny_button.disabled = true;
 
-    const notice_element = document.getElementById(`request_notice_${request_id}`);
+    const request = document.getElementById(`request_${request_id}`);
 
     fetch(`/requests/${request_id}`, {
       method: 'PATCH',
@@ -136,20 +137,18 @@
     .then(response => response.json())
     .then(data => {
       if (data.id) {
-        notice_element.textContent = 'Solicitud rechazada correctamente.';
-        notice_element.style.color = 'green';
+        // Aceptada
+        request.style.backgroundColor = 'rgba(69, 245, 39, 0.2)';
         destroy_request(request_id);
       }
       else {
-        notice_element.textContent = 'No se pudo rechazar la solicitud.';
-        notice_element.style.color = 'red';
+        request.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
         accept_button.disabled = false;
         deny_button.disabled = false;
       }
     })
     .catch(error => {
-      notice_element.textContent = 'Ocurrió un error al procesar la solicitud.';
-      notice_element.style.color = 'red';
+      request.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
       console.error('Error:', error)
       accept_button.disabled = false;
       deny_button.disabled = false;

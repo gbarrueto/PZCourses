@@ -24,7 +24,7 @@
     <% @course_professor = Professor.find(course.professor_id) %>
     <% @professor_name = @course_professor.name %>
 
-    <tr>
+    <tr id="course_<%= course.id %>" style="transition: 1s;">
     <td><%= course.title %></td>
     <td><%= course.description %></td>
     <td><%= course.people_amount %></td>
@@ -42,7 +42,6 @@
           <button id="request-join-button-<%= course.id %>" class= "btn btn-primary" type="button" onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
         <% end %>
       </td>
-      <td><p id="request_notice_<%= course.id %>"></p></td>
     <% end %>
     </tr>
   <% end %>
@@ -58,7 +57,7 @@
     const request_button = document.getElementById(`request-join-button-${course_id}`);
     request_button.disabled = true;
 
-    const notice_element = document.getElementById(`request_notice_${course_id}`);
+    const course_div = document.getElementById(`course_${course_id}`);
 
     const request_data = {
       request: {
@@ -83,18 +82,16 @@
     .then(response => response.json())
     .then(data => {
       if (data.id) {
-        notice_element.textContent = 'Solicitud enviada correctamente.';
-        notice_element.style.color = 'green';
+        // Enviada
+        course_div.style.backgroundColor = 'rgba(69, 245, 39, 0.2)';
       }
       else {
-        notice_element.textContent = 'No se pudo enviar la solicitud.';
-        notice_element.style.color = 'red';
-        request_button.disabled = false;
+        course_div.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
+        course_div.disabled = false;
       }
     })
     .catch(error => {
-      notice_element.textContent = 'Ocurrió un error al enviar la solicitud.';
-      notice_element.style.color = 'red';
+      course_div.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
       console.error('Error:', error)
       request_button.disabled = false;
     });
