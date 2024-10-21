@@ -1,21 +1,13 @@
 class ProfessorsController < ApplicationController
 
-  before_action :authenticate_professor!, only: [:show]
-
+  before_action :authenticate_professor!, only: [:profile, :courses, :edit, :update]
+  
   def profile
-    if professor_signed_in?
       @user = Professor.find(current_professor.id)
-    else
-      redirect_to '/professors/sign_in'
-    end
   end
 
   def courses
-    if professor_signed_in?
       @courses = Course.where(professor_id: current_professor.id).all
-    else
-      redirect_to '/professors/sign_in'
-    end
   end
 
   def edit

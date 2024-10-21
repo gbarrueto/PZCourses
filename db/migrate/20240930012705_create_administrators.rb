@@ -3,10 +3,10 @@ class CreateAdministrators < ActiveRecord::Migration[7.0]
     create_table :administrators do |t|
       t.string :name
       t.string :description
-      t.string :profile_image
+      #t.string :profile_image
       t.string :phone
-      t.string :email
-      t.string :password
+      #t.string :email
+      #t.string :password
 
       t.timestamps
     end

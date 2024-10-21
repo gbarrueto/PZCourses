@@ -10,23 +10,36 @@
       <img src="<%= asset_path 'zomboidIcon64.png' %>" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
       PZCourses
     </a>
+    <div class= "navbar-messages">
+      <p class="notice"><%= notice %></p>
+      <p class="alert"><%= alert %></p>
+    </div>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
-        <li class="nav-item">
-          <a class="nav-link" href="#">Acerca de</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="#">Contacto</a>
-        </li>
+        <!-- Si el admin no esta logueado, mostrar todo en la navbar -->
+        <% if administrator_signed_in? %>
+          <li class="nav-item">
+            <a class="nav-link" href="<%= administrator_panel_path %>">Panel de Administración</a>
+          </li>
+          <li class="nav-item">
+            <%= button_to 'Desconectarse', destroy_administrator_session_path, method: :delete, class: 'btn btn-link nav-link' %>
+          </li>
+        <%else%>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Acerca de</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#">Contacto</a>
+          </li>
 
-        <li class="nav-item">
-          <a class="nav-link" href="<%= courses_path %>">Cursos</a>
-        </li>
+          <li class="nav-item">
+            <a class="nav-link" href="<%= courses_path %>">Cursos</a>
+          </li>
 
-        <% if student_signed_in? or professor_signed_in? %>
+          <% if student_signed_in? or professor_signed_in? %>
           <li class="nav-item">
             <a class="nav-link" href="#">Notificaciones</a>
           </li>
@@ -68,7 +81,7 @@
           </li>
           <% end %>
 
-        <% else %>
+          <% else %>
           <li class="nav-item">
             <button id="loginBtn" class="session_button">Iniciar Sesión</button>
           </li>
@@ -83,6 +96,7 @@
             </div>
           <% end %>
 
+          <% end %>
         <% end %>
 
       </ul>

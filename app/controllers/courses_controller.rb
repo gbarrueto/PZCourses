@@ -2,8 +2,8 @@ require 'date'
 
 class CoursesController < ApplicationController
 
-  before_action :authenticate_professor!, only: [:new, :create, :edit, :update, :destroy]
-  before_action :authorize_professor, only: [:edit, :update, :destroy]
+  before_action :authenticate_professor! , only: [:new, :create, :edit, :update]
+  before_action :authorize_professor, only: [:edit, :update]
   # GET /courses
   def index
     @courses = Course.all
@@ -51,7 +51,7 @@ class CoursesController < ApplicationController
   def update
     @course = Course.find(params[:id])
     if @course.update(course_params)
-      redirect_to course_url(@course), notice: "Course was successfully updated."
+      redirect_to course_url(@course), notice: "El curso fue actualizado satisfactoriamente."
     else
       render :edit, status: :unprocessable_entity 
     end
@@ -61,17 +61,15 @@ class CoursesController < ApplicationController
   def destroy
     @course = Course.find(params[:id])
     @course.destroy
-    redirect_to course_url, notice: "Course was successfully destroyed."
   end
 
   def authorize_professor
     @course = Course.find(params[:id])
     unless current_professor == @course.professor
-      redirect_to course_url(@course), notice: "You are not authorized to perform this action."
+      redirect_to course_url(@course), notice: "Sólo puedes editar tus propios cursos."
     end
   end
   
-
   private
   def course_params
     params.require(:course).permit(:professor_id, :description, :title, :people_amount, :date, :class_type, :questions_quizz, 

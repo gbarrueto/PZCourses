@@ -7,7 +7,7 @@ class Student < ApplicationRecord
          :recoverable, :rememberable, :validatable
   has_many :reviews, dependent: :destroy
   has_many :requests, dependent: :destroy
-  has_many :messagges, as: :user, dependent: :destroy
+  has_many :messages, as: :user, dependent: :destroy
   has_many :course_students, dependent: :destroy
   has_many :test_historials, dependent: :destroy
   has_many :courses, through: :course_students
