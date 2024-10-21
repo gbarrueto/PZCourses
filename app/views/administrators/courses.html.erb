@@ -1,0 +1,40 @@
+<p style="color: green"><%= notice %></p>
+
+
+<div id="courses">
+  <h1> Cursos </h1>
+  <%= link_to 'Volver' , administrator_panel_path, class: "btn btn-primary" %>
+  <table class="styled-table">
+    <thead>
+      <tr>
+      <th>Título</th>
+      <th>Descripción</th>
+      <th>Alumnos</th>
+      <th>Fecha</th>
+      <th>Modalidad</th>
+      <th>Profesor</th>
+      <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+  <% @courses.each do |course| %>
+
+    <% @course_professor = Professor.find(course.professor_id) %>
+    <% @professor_name = @course_professor.name %>
+
+    <tr>
+    <td><%= course.title %></td>
+    <td><%= course.description %></td>
+    <td><%= course.people_amount %></td>
+    <td><%= course.date %></td>
+    <td><%= course.class_type %></td>
+    <td><%= @professor_name %></td>
+    <td><%= link_to 'Eliminar curso', destroy_student_path(course), class: "btn btn-danger", data: {turbo_method: :delete, turbo_confirm: "¿Estás seguro que deseas eliminar el curso #{course.title}?" } %>
+    </td>
+
+    </tr>
+  <% end %>
+    </tbody>
+  </table>  
+</div>
+
