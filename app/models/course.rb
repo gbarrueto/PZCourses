@@ -4,7 +4,8 @@ class Course < ApplicationRecord
 
   CLASS_TYPES = ['Presencial','Semi-presencial','Virtual'].freeze
 
-  has_one    :mailbox
+  has_one    :mailbox, dependent: :destroy
+  has_one    :chat, dependent: :destroy
   belongs_to :professor
 
   has_many :reviews, dependent: :destroy
