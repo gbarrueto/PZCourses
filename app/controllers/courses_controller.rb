@@ -13,6 +13,7 @@ class CoursesController < ApplicationController
   def show
     @course = Course.find(params[:id])
     @chat = Chat.find_by(course_id: params[:id])
+    @messages = Message.where(chat_id: @chat.id)
   end
 
   # GET /courses/new
