@@ -79,10 +79,12 @@
 
   </div>
 
-<div id="chat" data-course-id="<%= @course.id %>">
-  <div id="messages" style="border: 1px solid black; overflow-y: auto; height: 60vh;"></div>
-  <input id="chat-input" type="text" placeholder="Type your message..." autocomplete="off" />
-</div>
+<% if (student_signed_in? && CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?) or (professor_signed_in? && @course.professor == current_professor) %>
+  <div id="chat" data-course-id="<%= @course.id %>" data-user-name="<%= student_signed_in? ? current_student.name : current_professor.name %>">
+    <div id="messages" style="border: 1px solid black; overflow-y: auto; height: 60vh;"></div>
+    <input id="chat-input" type="text" placeholder="Type your message..." autocomplete="off" />
+  </div>
+<% end %>
 
 <div style = "margin: 0 10px; flex: 1;">
   <h2>Reviews</h2>

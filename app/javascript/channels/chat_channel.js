@@ -2,13 +2,14 @@ import consumer from "channels/consumer"
 
 document.addEventListener('turbo:load', () => {
   const courseId = document.getElementById('chat').dataset.courseId;
+  const userName = document.getElementById('chat').dataset.userName;
   const messages = document.getElementById('messages');
 
-  if (courseId) {
-    consumer.subscriptions.create({ channel: "ChatChannel", course_id: courseId }, {
+  if (courseId && userName) {
+    consumer.subscriptions.create({ channel: "ChatChannel", course_id: courseId, user_name: userName }, {
       received(data) {
         const messageElement = document.createElement('div');
-        messageElement.innerHTML = `<strong>${data.body}</strong>`;
+        messageElement.innerHTML = `<strong>${data.user}:</strong> ${data.body}`;
         messages.appendChild(messageElement);
       },
 

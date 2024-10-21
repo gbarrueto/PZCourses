@@ -9,6 +9,6 @@ class ChatChannel < ApplicationCable::Channel
 
   def speak(data)
     # Broadcast the received message to all subscribers
-    ActionCable.server.broadcast("chat_#{params[:course_id]}", { body: data['message'] })
+    ActionCable.server.broadcast("chat_#{params[:course_id]}", { body: data['message'], user: params[:user_name] })
   end
 end
