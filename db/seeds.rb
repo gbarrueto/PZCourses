@@ -299,8 +299,7 @@ end
 
 Administrator.create([name: "Admin_1", 
                       description: "El mejor administrador de todos",
-                      profile_image: "GatoEnojado.jpg",
-                      phone: "56966612355"
+                      phone: "56966612355",
                       email: "bestAdmin@pzcourses71.com", 
                       password: "nomegustanloszombies",
                       ])

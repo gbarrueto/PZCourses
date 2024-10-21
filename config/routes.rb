@@ -30,14 +30,32 @@ Rails.application.routes.draw do
   resources :mailboxes
   resources :messages
 
+  # RUTAS STUDENT
+
   get 'students/profile', to: 'students#profile', as: 'student_profile'
   get 'students/edit', to: 'students#edit', as: 'edit_student_profile'
   patch 'students/update', to: 'students#update', as: 'update_student_profile'
+
+  # RUTAS PROFESSOR
 
   get 'professors/profile', to: 'professors#profile', as: 'professor_profile'
   get 'professors/edit', to: 'professors#edit', as: 'edit_professor_profile'
   get 'professors/courses', to: 'professors#courses', as: 'professor_courses'
   patch 'professors/update', to: 'professors#update', as: 'update_professor_profile'
+  
+  # RUTAS ADMIN
+
+  get 'administrators/panel', to: 'administrators#panel', as: 'administrator_panel'
+
+  get 'administrators/panel/students', to: 'administrators#students', as: 'administrator_students'
+  get 'administrators/panel/professors', to: 'administrators#professors', as: 'administrator_professors'
+  get 'administrators/panel/courses', to: 'administrators#courses', as: 'administrator_courses'
+  get 'administrators/panel/reviews', to: 'administrators#reviews', as: 'administrator_reviews'
+
+  delete 'administrators/panel/students/:id', to: 'administrators#destroy_student', as: 'destroy_student'
+  delete 'administrators/panel/professors/:id', to: 'administrators#destroy_professor', as: 'destroy_professor'
+  delete 'administrators/panel/courses/:id', to: 'administrators#destroy_course', as: 'destroy_course'
+  delete 'administrators/panel/reviews/:id', to: 'administrators#destroy_review', as: 'destroy_review'
   
   # devise
   
@@ -59,6 +77,8 @@ Rails.application.routes.draw do
 
   # resources :students
  
-  devise_for :administrators, skip: [:registrations :mailer :confirmations]
+  devise_for :administrators, skip: [:mailer, :confirmations], controllers: {
+    sessions: 'administrators/sessions'
+  }
 
 end

@@ -1,7 +1,6 @@
 class StudentsController < ApplicationController
 
-  before_action :authenticate_student!, only: [:show]
-  before_action :authorize_student, only: [:show]
+  before_action :authenticate_student!, only: [:profile, :edit, :update]
 
   def profile
     if student_signed_in?
