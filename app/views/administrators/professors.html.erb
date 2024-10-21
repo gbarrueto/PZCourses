@@ -1,0 +1,30 @@
+<p style="color: green"><%= notice %></p>
+
+<div id="profesors">
+  <h1> Profesores </h1>
+  <%= link_to 'Volver' , administrator_panel_path, class: "btn btn-primary" %>
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Description</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @professors.each do |professor| %>
+        <tr>
+          <td><%= professor.name %></td>
+          <td><%= professor.description %></td>
+          <td><%= professor.phone %></td>
+          <td><%= professor.email %></td>
+          <td>
+            <%= link_to 'Eliminar', destroy_professor_path(professor), class: "btn btn-danger", data: {turbo_method: :delete, turbo_confirm: "¿Estás seguro que deseas eliminar a #{professor.name}?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>  
+</div>
