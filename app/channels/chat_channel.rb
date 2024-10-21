@@ -12,7 +12,7 @@ class ChatChannel < ApplicationCable::Channel
 
     user = params[:user_type].constantize.find(params[:user_id])
 
-    message = chat.messages.create!(user: user, body: data['message'])
+    chat.messages.create!(user: user, body: data['message'])
 
     # Broadcast the received message to all subscribers
     ActionCable.server.broadcast("chat_#{params[:course_id]}", { body: data['message'], user: params[:user_name] })
