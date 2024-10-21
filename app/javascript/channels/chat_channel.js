@@ -7,12 +7,20 @@ document.addEventListener('turbo:load', () => {
   const userType = document.getElementById('chat').dataset.userType;
   const messages = document.getElementById('messages');
 
+  function updateScroll() {
+    const element = document.getElementById('messages');
+    element.scrollTop = element.scrollHeight;
+  }
+
+  updateScroll();
+
   if (courseId && userName && userId && userType) {
     consumer.subscriptions.create({ channel: "ChatChannel", course_id: courseId, user_name: userName, user_id: userId, user_type: userType }, {
       received(data) {
         const messageElement = document.createElement('div');
         messageElement.innerHTML = `<strong>${data.user}:</strong> ${data.body}`;
         messages.appendChild(messageElement);
+        updateScroll();
       },
 
       speak(message) {
@@ -26,6 +34,7 @@ document.addEventListener('turbo:load', () => {
         if (messageContent !== '') {
           consumer.subscriptions.subscriptions[0].speak(messageContent);
           event.target.value = '';  // Clear input
+          // updateScroll();
         }
       }
     });
