@@ -7,18 +7,22 @@
 
 <div id="courses">
   <h1> Cursos </h1>
-
-  <div class="courses">
-    <% @courses.each do |course| %>
-      <div>
-        <%= link_to course, class: "text-decoration-none" do %>
-          <div class="course-card">
-            <h2> <%= course.title %> </h2>
-            <p><strong>Profesor:</strong> <%= course.professor.name %> <p>
-            <p><strong>Alumnos:</strong> <%= course.people_amount %> <p>
-            <p><strong>Tipo:</strong> <%= course.class_type %> <p>
-          </div>
-        <% end %>
-      </div>
-    <% end %>
-  </div>  
+  <% if @courses.any? %>
+    <div class="courses">
+      <% @courses.each do |course| %>
+        <div>
+          <%= link_to course, class: "text-decoration-none" do %>
+            <div class="course-card">
+              <h2> <%= course.title %> </h2>
+              <p><strong>Profesor:</strong> <%= course.professor.name %> <p>
+              <p><strong>Alumnos:</strong> <%= course.people_amount %> <p>
+              <p><strong>Tipo:</strong> <%= course.class_type %> <p>
+            </div>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <p> Aún no has creado ningun curso </p>
+    <%= link_to "Crear curso", new_course_path, class: 'btn btn-primary' %>
+  <% end %>

@@ -29,7 +29,7 @@
     <td><%= course.date %></td>
     <td><%= course.class_type %></td>
     <td><%= @professor_name %></td>
-    <td><%= link_to 'Eliminar curso', destroy_student_path(course), class: "btn btn-danger", data: {turbo_method: :delete, turbo_confirm: "¿Estás seguro que deseas eliminar el curso #{course.title}?" } %>
+    <td><%= link_to 'Eliminar curso', destroy_course_path(course), class: "btn btn-danger", data: {turbo_method: :delete, turbo_confirm: "¿Estás seguro que deseas eliminar el curso #{course.title}?" } %>
     </td>
 
     </tr>

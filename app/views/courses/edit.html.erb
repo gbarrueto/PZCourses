@@ -1,9 +1,9 @@
-<h1>Editing Course</h1>
+<h1>Editando curso</h1>
 
 <div>
-  <%= link_to "Ver este curso", @course %> |
-  <%= link_to "Volver a Cursos", courses_path %> |
-  <%= link_to "Añadir / Modificar contenido", "#" %>
+  <%= link_to "Ver este curso", @course, class: "btn btn-primary" %> |
+  <%= link_to "Volver a Cursos", courses_path, class: "btn btn-primary" %> |
+  <%= link_to "Añadir / Modificar contenido", "#", class: "btn btn-primary" %>
 </div>
 <br>
 <%= render "form", course: @course %>

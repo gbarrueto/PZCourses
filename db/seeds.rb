@@ -286,6 +286,7 @@ reviews_data = [
     calification: 5,
     body: "Review genérica de Pablito. El mejor curso dice Pablito."
   },
+  
 ]
 
 reviews_data.map do |review|

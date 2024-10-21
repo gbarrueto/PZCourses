@@ -48,7 +48,6 @@
         </td>
       <tr>
     </table>
-
     <% if student_signed_in? %>
 
       <div style="display:flex;">
@@ -76,28 +75,7 @@
       <p id="request_notice"></p>
 
     <% end %>
-
-  </div>
-
-<% if (student_signed_in? && CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?) or (professor_signed_in? && @course.professor == current_professor) %>
-  
-  <div id="chat" data-course-id="<%= @course.id %>" data-user-name="<%= student_signed_in? ? current_student.name : current_professor.name %>" data-user-id="<%= student_signed_in? ? current_student.id : current_professor.id %>" data-user-type="<%= student_signed_in? ? current_student.class.name : current_professor.class.name %>">
-    <div id="messages" style="border: 1px solid black; overflow-y: auto; height: 60vh;">
-      <% if @messages %>
-        <% @messages.each do |message| %>
-          <div>
-            <strong><%= message.user.name %>:</strong>
-            <%= message.body %>
-          </div>
-        <% end %>
-      <% end %>
-    </div>
-    <input id="chat-input" type="text" placeholder="Type your message..." autocomplete="off" />
-  </div>
-  
-<% end %>
-
-<div style = "margin: 0 10px; flex: 1;">
+  <div style = "margin: 0 10px; flex: 1;">
   <h2>Reviews</h2>
   <!-- Check if course has any reviews-->
 
@@ -126,6 +104,27 @@
     <p>No reviews yet</p>
   <% end %>
 </div>
+  </div>
+
+<% if (student_signed_in? && CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?) or (professor_signed_in? && @course.professor == current_professor) %>
+  
+  <div id="chat" data-course-id="<%= @course.id %>" data-user-name="<%= student_signed_in? ? current_student.name : current_professor.name %>" data-user-id="<%= student_signed_in? ? current_student.id : current_professor.id %>" data-user-type="<%= student_signed_in? ? current_student.class.name : current_professor.class.name %>">
+    <div id="messages" style="border: 1px solid black; overflow-y: auto; height: 60vh; width: 80vh">
+      <% if @messages %>
+        <% @messages.each do |message| %>
+          <div>
+            <strong><%= message.user.name %>:</strong>
+            <%= message.body %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+    <input id="chat-input" type="text" placeholder="Type your message..." autocomplete="off" style="width: 100%;">
+  </div>
+  
+<% end %>
+
+
 
 
 <script>
