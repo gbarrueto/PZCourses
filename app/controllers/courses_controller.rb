@@ -63,14 +63,18 @@ class CoursesController < ApplicationController
     @course.destroy
   end
 
+
+  private
+
   def authorize_professor
     @course = Course.find(params[:id])
     unless current_professor == @course.professor
       redirect_to course_url(@course), alert: "Sólo puedes editar tus propios cursos."
     end
   end
-  
-  private
+
+
+
   def course_params
     params.require(:course).permit(:professor_id, :description, :title, :people_amount, :date, :class_type, :questions_quizz, 
                                    tests_attributes: [:id, :name, :questions_amount, :_destroy, 

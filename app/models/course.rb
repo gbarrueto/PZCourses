@@ -5,7 +5,7 @@ class Course < ApplicationRecord
   CLASS_TYPES = ['Presencial','Semi-presencial','Virtual'].freeze
 
   after_create :create_mailbox_and_chat
-
+  
   has_one    :mailbox, dependent: :destroy
   has_one    :chat, dependent: :destroy
   belongs_to :professor
@@ -15,8 +15,9 @@ class Course < ApplicationRecord
   has_many :students, through: :course_students
   has_many :tests, dependent: :destroy
   has_many :requests, foreign_key: "requested_course_id", dependent: :destroy
+  has_many :sections, dependent: :destroy
 
-  has_many_attached :materials
+  
 
   # Para que el formulario de curso pueda aceptar también atributos para los tests.
   accepts_nested_attributes_for :tests, allow_destroy: true

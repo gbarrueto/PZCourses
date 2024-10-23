@@ -81,3 +81,7 @@ gem "devise"
 
 gem "cloudinary"
 gem 'activestorage-cloudinary-service'
+
+# Instalar active_storage_validations
+
+gem "active_storage_validations"

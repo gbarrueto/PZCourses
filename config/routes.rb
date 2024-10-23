@@ -7,9 +7,14 @@ Rails.application.routes.draw do
   root "home#index"
 
   # --------- KAEL CHANGES ----------------
-  # RUTAS CURSO Y TESTS.
+  # RUTAS CURSO, TESTS Y SECCIONES
   resources :courses do
     resources :tests, only: [:index, :show]
+    resources :sections do
+      member do
+        delete 'destroy_file/:file_id', to: 'sections#destroy_file', as: 'destroy_file'
+      end
+    end
   end
 
   # RUTAS COURSESTUDENT
@@ -51,12 +56,13 @@ Rails.application.routes.draw do
   get 'administrators/panel/professors', to: 'administrators#professors', as: 'administrator_professors'
   get 'administrators/panel/courses', to: 'administrators#courses', as: 'administrator_courses'
   get 'administrators/panel/reviews', to: 'administrators#reviews', as: 'administrator_reviews'
-
+  get 'administrators/panel/sections', to: 'administrators#sections', as: 'administrator_sections'
+  
   delete 'administrators/panel/students/:id', to: 'administrators#destroy_student', as: 'destroy_student'
   delete 'administrators/panel/professors/:id', to: 'administrators#destroy_professor', as: 'destroy_professor'
   delete 'administrators/panel/courses/:id', to: 'administrators#destroy_course', as: 'destroy_course'
   delete 'administrators/panel/reviews/:id', to: 'administrators#destroy_review', as: 'destroy_review'
-  
+  delete 'administrators/panel/sections/:id', to: 'administrators#destroy_section', as: 'destroy_section'
   # devise
   
   devise_for :students, controllers: {

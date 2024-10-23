@@ -22,6 +22,9 @@ class AdministratorsController < ApplicationController
     @reviews = Review.all
   end
 
+  def sections
+    @sections = Section.all
+  end
   def destroy_student
     @student = Student.find(params[:id])
 
@@ -63,4 +66,16 @@ class AdministratorsController < ApplicationController
       redirect_to administrator_reviews_path
     end
   end
+
+  def destroy_section
+    @section = Section.find(params[:id])
+    if @section.destroy
+      flash[:notice] = "La sección fue borrada exitosamente."
+      redirect_to administrator_courses_path
+    else
+      flash[:alert] = "Hubo un error al borrar la sección."
+      redirect_to administrator_courses_path
+    end
+  end
+
 end

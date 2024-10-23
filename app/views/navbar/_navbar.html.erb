@@ -12,9 +12,9 @@
     </a>
     <div class= "navbar-messages">
       <% if notice %>
-        <p class="notice" style="color: green"><%= notice %></p>
+        <p class="nav_notice" style="color: green; margin-bottom: 0rem"><%= notice %></p>
       <% else %>
-        <p class="alert" style="color: red"><%= alert %></p>
+        <p class="nav_alert" style="color: red; margin-bottom: 0rem;"><%= alert %></p>
       <% end %>
     </div>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -28,7 +28,7 @@
             <a class="nav-link" href="<%= administrator_panel_path %>">Panel de Administración</a>
           </li>
           <li class="nav-item">
-            <%= button_to 'Desconectarse', destroy_administrator_session_path, method: :delete, class: 'btn btn-link nav-link' %>
+            <%= button_to 'Desconectarse', destroy_administrator_session_path, method: :delete, class: 'btn btn-link nav-link', style: 'color: red;' %>
           </li>
         <%else%>
           <li class="nav-item">
@@ -61,7 +61,7 @@
             </li>
 
             <li class="nav-item">
-              <%= button_to 'Desconectarse', destroy_student_session_path, method: :delete, class: 'btn btn-link nav-link' %>
+              <%= button_to 'Desconectarse', destroy_student_session_path, method: :delete, class: 'btn btn-link nav-link', style: 'color: red;' %>
             </li>
           <% elsif professor_signed_in? %>
           <li class="nav-item">
@@ -78,7 +78,7 @@
             </a>
           </li>
           <li class="nav-item">
-            <%= button_to 'Desconectarse', destroy_professor_session_path, method: :delete, class: 'btn btn-link nav-link' %>
+            <%= button_to 'Desconectarse', destroy_professor_session_path, method: :delete, class: 'btn btn-link nav-link', style: 'color: red;' %>
           </li>
           <% end %>
 
