@@ -66,7 +66,7 @@ class CoursesController < ApplicationController
   def authorize_professor
     @course = Course.find(params[:id])
     unless current_professor == @course.professor
-      redirect_to course_url(@course), notice: "Sólo puedes editar tus propios cursos."
+      redirect_to course_url(@course), alert: "Sólo puedes editar tus propios cursos."
     end
   end
   

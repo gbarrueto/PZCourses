@@ -1,5 +1,5 @@
 <% if navbar_id == "profileNav" %>
-  <% class_name = "navbar navbar-expand-lg" %>
+  <% class_name = "navbar navbar-expand-lg"  %>
 <% else %>
   <% class_name = "navbar navbar-expand-lg navbar-light bg-light" %>
 <% end %>
@@ -7,9 +7,16 @@
 <nav id="<%= navbar_id %>" class="<%= class_name %>">
   <div class="container-fluid">
     <a class="navbar-brand" href="/">
-      <img src="<%= asset_path 'zomboidIcon64.png' %>" alt="Logo" width="40" height="40" class="d-inline-block align-text-top">
+      <img src="<%= asset_path 'zomboidIcon64.png' %>" alt="Logo" width="40" height="40" class="d-inline-block align-text-middle">
       PZCourses
     </a>
+    <div class= "navbar-messages">
+      <% if notice %>
+        <p class="notice" style="color: green"><%= notice %></p>
+      <% else %>
+        <p class="alert" style="color: red"><%= alert %></p>
+      <% end %>
+    </div>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -50,7 +57,6 @@
                 <% if current_student.profile_image.representable? %>
                   <%= image_tag current_student.profile_image.representation(resize_to_fit: [30, 30]) %>
                 <% end %>
-                <p>Mi perfil</p>
               </a>
             </li>
 
@@ -69,7 +75,6 @@
               <% if current_professor.profile_image.representable? %>
                 <%= image_tag current_professor.profile_image.representation(resize_to_fit: [30, 30]) %>
               <% end %>
-              <p>Mi perfil</p>
             </a>
           </li>
           <li class="nav-item">
