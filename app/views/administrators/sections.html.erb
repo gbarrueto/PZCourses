@@ -1,0 +1,24 @@
+<div id="sections">
+  <h1> Secciones </h1>
+  <%= link_to 'Volver' , administrator_panel_path, class: "btn btn-primary" %>
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Titulo</th>
+        <th>Curso</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @sections.each do |section| %>
+        <tr>
+            <td><%= section.name %></td>
+            <td><%= Course.find(section.course_id).name %></td>
+          <td>
+            <%= link_to 'Eliminar', destroy_section_path(section), class: "btn btn-danger", data: {turbo_method: :delete, turbo_confirm: "¿Estás seguro que deseas eliminar esta sección?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>  
+</div>

@@ -1,0 +1,17 @@
+<h2> Crear nueva sección </h2>
+<%= form_with(model: @section, url: course_sections_path(@course), local: true) do |f| %>
+<div class="form_div">
+  <div class="field">
+    <%= f.label :title, "Titulo" %><br/>
+    <%= f.text_field :title %>
+  </div>
+    <div class="field">
+    <%= f.label :files, "Material inicial" %><br/>
+    <%= f.file_field :files, multiple: true %>
+  </div>
+  <div class="actions">
+    <%= f.submit "Guardar", class: 'button' %>
+    <%= link_to "Cancelar", course_sections_path(@course), class: 'button' %>
+  </div>
+  <% end %>
+</div>
