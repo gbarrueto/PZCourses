@@ -8,6 +8,11 @@ class TestsController < ApplicationController
     # Ya que un test pertenece a un curso.
     @course = Course.find(params[:course_id])
     @tests = @course.tests
+    if current_student
+      @is_enrolled = is_enrolled(params[:course_id], current_student.id)
+    elsif current_professor
+      @is_professor = is_professor(@course, current_professor.id)
+    end
   end
 
   # GET /tests/:id
@@ -27,6 +32,9 @@ class TestsController < ApplicationController
     CourseStudent.exists?(student_id: student_id, course_id: course_id)
   end
 
+  def is_professor(course, professor_id)
+    return course.professor_id == professor_id
+  end
   def authorize_student_or_professor
     if current_student
       unless is_enrolled(params[:course_id], current_student.id)
