@@ -15,6 +15,6 @@ class ChatChannel < ApplicationCable::Channel
     chat.messages.create!(user: user, body: data['message'])
 
     # Broadcast the received message to all subscribers
-    ActionCable.server.broadcast("chat_#{params[:course_id]}", { body: data['message'], user: params[:user_name] })
+    ActionCable.server.broadcast("chat_#{params[:course_id]}", { body: data['message'], user: params[:user_name], user_type: params[:user_type] })
   end
 end

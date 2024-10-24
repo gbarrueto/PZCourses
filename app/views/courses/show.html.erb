@@ -1,4 +1,13 @@
 
+<style>
+
+  .professor_chat_message {
+    border-radius: 1vw;
+    background-color: #ffc56a4f;
+  }
+</style>
+
+
 <div>
   <% if professor_signed_in? %>
     <% if @course.professor_id == current_professor.id %>
@@ -136,8 +145,12 @@
     <div id="messages" style="border: 1px solid black; overflow-y: auto; height: 60vh; width: 80vh">
       <% if @messages %>
         <% @messages.each do |message| %>
-          <div>
-            <strong><%= message.user.name %>:</strong>
+          <% if message.user.class.name == 'Professor' %>
+            <div class="professor_chat_message">
+          <% else %>
+            <div>
+          <% end %>
+            <strong><%= message.user.name %> (<%= message.user.class.name %>):</strong>
             <%= message.body %>
           </div>
         <% end %>

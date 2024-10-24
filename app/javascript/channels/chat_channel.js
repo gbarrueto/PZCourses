@@ -18,7 +18,10 @@ document.addEventListener('turbo:load', () => {
     consumer.subscriptions.create({ channel: "ChatChannel", course_id: courseId, user_name: userName, user_id: userId, user_type: userType }, {
       received(data) {
         const messageElement = document.createElement('div');
-        messageElement.innerHTML = `<strong>${data.user}:</strong> ${data.body}`;
+        if (data.user_type === 'Professor') {
+          messageElement.className = 'professor_chat_message';
+        }
+        messageElement.innerHTML = `<strong>${data.user} (${data.user_type}):</strong> ${data.body}`;
         messages.appendChild(messageElement);
         updateScroll();
       },
