@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Administrators::UnlocksController < Devise::UnlocksController
+  include Authorizations
+  before_action :block_total_access
   # GET /resource/unlock/new
   # def new
   #   super
