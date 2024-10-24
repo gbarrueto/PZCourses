@@ -1,4 +1,13 @@
 
+<style>
+
+  .professor_chat_message {
+    border-radius: 1vw;
+    background-color: #ffc56a4f;
+  }
+</style>
+
+
 <div>
   <% if professor_signed_in? %>
     <% if @course.professor_id == current_professor.id %>
@@ -130,14 +139,19 @@
 </div>
   </div>
 
+<!-- CHAT -->
 <% if (student_signed_in? && CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?) or (professor_signed_in? && @course.professor == current_professor) %>
   
   <div id="chat" data-course-id="<%= @course.id %>" data-user-name="<%= student_signed_in? ? current_student.name : current_professor.name %>" data-user-id="<%= student_signed_in? ? current_student.id : current_professor.id %>" data-user-type="<%= student_signed_in? ? current_student.class.name : current_professor.class.name %>">
     <div id="messages" style="border: 1px solid black; overflow-y: auto; height: 60vh; width: 80vh">
       <% if @messages %>
         <% @messages.each do |message| %>
-          <div>
-            <strong><%= message.user.name %>:</strong>
+          <% if message.user.class.name == 'Professor' %>
+            <div class="professor_chat_message">
+          <% else %>
+            <div>
+          <% end %>
+            <strong><%= message.user.name %> (<%= message.user.class.name %>):</strong>
             <%= message.body %>
           </div>
         <% end %>
