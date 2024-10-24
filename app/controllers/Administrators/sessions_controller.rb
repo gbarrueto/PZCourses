@@ -3,7 +3,7 @@
 class Administrators::SessionsController < Devise::SessionsController
   # before_action :configure_sign_in_params, only: [:create]
   include Authorizations
-  before_action :no_one_logged
+  before_action :no_one_logged, only: [:new]
   layout 'reg_session'
 
   # GET /resource/sign_in

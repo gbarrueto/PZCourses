@@ -139,8 +139,7 @@
 </div>
   </div>
 
-<!-- CHAT -->
-<% if (student_signed_in? && CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?) or (professor_signed_in? && @course.professor == current_professor) %>
+<% if (student_signed_in? && CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?) or (professor_signed_in? && @course.professor == current_professor) || administrator_signed_in? %>
   
   <div id="chat" data-course-id="<%= @course.id %>" data-user-name="<%= student_signed_in? ? current_student.name : current_professor.name %>" data-user-id="<%= student_signed_in? ? current_student.id : current_professor.id %>" data-user-type="<%= student_signed_in? ? current_student.class.name : current_professor.class.name %>">
     <div id="messages" style="border: 1px solid black; overflow-y: auto; height: 60vh; width: 80vh">
