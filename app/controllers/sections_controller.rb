@@ -21,12 +21,22 @@ class SectionsController < ApplicationController
   def create
     @course = Course.find(params[:course_id])
     @section = @course.sections.build(section_params)
+    
+    if params[:section][:files]
+      @section.files.attach(params[:section][:files])
+      file_count = @section.files.count
+    else
+      file_count = 0
+      redirect_to new_course_section_url(@course), alert: "Ha ocurrido un error al intentar adjuntar los archivos."
+    end
+
     if @section.save
-      redirect_to course_sections_url(@course), notice: "The section has been successfully created."
+      redirect_to course_sections_url(@course), notice: "La sección se ha creado con #{file_count} archivos adjuntos."
     else
       render :new, status: :unprocessable_entity
     end
   end
+
 
   def edit
     @course = Course.find(params[:course_id])

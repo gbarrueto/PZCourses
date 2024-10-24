@@ -4,7 +4,7 @@ class Section < ApplicationRecord
 
   validates :title, presence: true, length: { maximum: 255 }
   # Accepts only PDF, word, excel, powerpoint,txt, jpg, png, gif, mp3, zip and rar files
-  validates :files, content_type: [ 'application/pdf', 
+  validates :files,  content_type: [ 'application/pdf', 
   'application/msword', #word files
   'application/vnd.ms-excel', #excel files
   'application/vnd.ms-powerpoint', #powerpoint files
