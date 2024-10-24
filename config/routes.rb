@@ -57,12 +57,13 @@ Rails.application.routes.draw do
   get 'administrators/panel/courses', to: 'administrators#courses', as: 'administrator_courses'
   get 'administrators/panel/reviews', to: 'administrators#reviews', as: 'administrator_reviews'
   get 'administrators/panel/sections', to: 'administrators#sections', as: 'administrator_sections'
-  
+  get 'administrators/panel/student_courses', to: 'administrators#student_courses', as: 'administrator_student_courses'
   delete 'administrators/panel/students/:id', to: 'administrators#destroy_student', as: 'destroy_student'
   delete 'administrators/panel/professors/:id', to: 'administrators#destroy_professor', as: 'destroy_professor'
   delete 'administrators/panel/courses/:id', to: 'administrators#destroy_course', as: 'destroy_course'
   delete 'administrators/panel/reviews/:id', to: 'administrators#destroy_review', as: 'destroy_review'
   delete 'administrators/panel/sections/:id', to: 'administrators#destroy_section', as: 'destroy_section'
+  delete 'administrators/panel/student_courses/:id', to: 'administrators#destroy_student_course', as: 'destroy_student_course'
   # devise
   
   devise_for :students, controllers: {
