@@ -1,6 +1,11 @@
 # frozen_string_literal: true
 
 class Professors::PasswordsController < Devise::PasswordsController
+  include Authorizations
+  before_action :no_one_logged, only: [:new, :create]
+
+  layout 'reg_session'
+  
   # GET /resource/password/new
   # def new
   #   super
