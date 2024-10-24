@@ -2,7 +2,8 @@
 
 class Administrators::SessionsController < Devise::SessionsController
   # before_action :configure_sign_in_params, only: [:create]
-
+  include Authorizations
+  before_action :no_one_logged
   layout 'reg_session'
 
   # GET /resource/sign_in
@@ -26,4 +27,6 @@ class Administrators::SessionsController < Devise::SessionsController
   # def configure_sign_in_params
   #   devise_parameter_sanitizer.permit(:sign_in, keys: [:attribute])
   # end
+  private
+
 end

@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Administrators::PasswordsController < Devise::PasswordsController
+  include Authorizations
+  before_action :block_total_access
   # GET /resource/password/new
   # def new
   #   super
