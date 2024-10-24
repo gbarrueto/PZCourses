@@ -39,7 +39,7 @@
 
     <h2 style="margin-top: 40px;">¡Recuerda visualizar la retroalimentación!</h2>
 
-<% elsif current_professor %>
+<% elsif current_professor || current_administrator %>
   <!-- Contenido para Profesor -->
   <h1>Evaluación: <%= @test.name %></h1>
 
