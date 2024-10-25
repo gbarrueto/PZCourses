@@ -3,5 +3,6 @@
   <div class="alternative-header">
     <%= link_to 'Eliminar', '#', class: 'remove_record btn btn-danger' %>
     <%= f.input :body, label: "Alternativa" %>
+    <%= f.input :correct, as: :boolean, label: "¿Es correcta?" %>
   </div>
 </div>

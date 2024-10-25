@@ -3,6 +3,7 @@
   <div class="question-header">
     <%= link_to 'Eliminar', '#', class: 'remove_record btn btn-danger' %>
     <%= f.input :body, label: "Pregunta" %>
+    <%= f.input :feedback, label: "Feedback Pregunta" %>
     <%= link_to_add_alternative 'Agregar Alternativa', f, :alternatives, class: 'btn btn-tertiary' %>
   </div>
 
