@@ -5,6 +5,13 @@
     border-radius: 1vw;
     background-color: #ffc56a4f;
   }
+
+  .admin_chat_message {
+    border-radius: 1vw;
+    background-color: #ff4f4f4f;
+  }
+
+
 </style>
 
 
@@ -69,13 +76,13 @@
               <% is_course_student = CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists? %>
             <% end %>
 
-            <% if is_course_professor or is_course_student or administrator_signed_in? %>
+            <% if is_course_professor || is_course_student || administrator_signed_in? %>
               <%= link_to "Ver evaluaciones del curso", course_tests_path(@course), class: "btn btn-primary" %>
             <% else %>
-              <button id="show-tests-button" class="btn btn-primary" disabled=true>Ver evaluaciones del curso</button>
+              <button id="show-tests-button" class="btn btn-primary" disabled title="Debes pertenecer al curso">Ver evaluaciones del curso</button>
             <% end %>
           <% else %>
-            <button id="show-tests-button" class="btn btn-primary" disabled=true>Ver evaluaciones del curso</button>
+            <button id="show-tests-button" class="btn btn-primary" disabled title="Debes pertenecer al curso">Ver evaluaciones del curso</button>
           <% end %>
         </td>
       <tr>
@@ -86,7 +93,8 @@
 
           <!-- Request exists -->
           <% if Request.where(student_id: current_student.id, requested_course_id: @course.id).exists? %>
-            <button id="request-join-button-<%= @course.id %>" class="button" type="button" disabled=true onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
+            <!-- Disabled button, non-clickable, grey shaded. Solicitud pendiente -->
+            <button id="request-join-button-<%= @course.id %>" class="btn btn-primary" type="button" disabled=true style="background-color: #009879; border-color: #0a6b26">Solicitud Pendiente</button>
           
           <!-- Student is not in the course -->
           <% elsif !CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?%>
@@ -97,7 +105,7 @@
             <% course_student = CourseStudent.find_by(student_id: current_student.id, course_id: @course.id) %>
             <button id="abandon-button-<%= course_student.id %>" class="button" type="button" onClick="abandon_course(<%= course_student.id %>)">Abandonar Curso</button>
             
-            <!-- Link_to if student didn't made a review -->
+            <!-- Link_to if student haven't made a review -->
 
             <% if !Review.where(student_id: current_student.id, course_id: @course.id).exists? %>
               <%= link_to 'Añadir Review', new_review_path(:course_id => @course.id), class: 'button' %>
@@ -141,12 +149,24 @@
 
 <% if (student_signed_in? && CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?) or (professor_signed_in? && @course.professor == current_professor) || administrator_signed_in? %>
   
-  <div id="chat" data-course-id="<%= @course.id %>" data-user-name="<%= student_signed_in? ? current_student.name : current_professor.name %>" data-user-id="<%= student_signed_in? ? current_student.id : current_professor.id %>" data-user-type="<%= student_signed_in? ? current_student.class.name : current_professor.class.name %>">
+  <% if student_signed_in? %>
+    <% current_user = current_student %>
+  <% elsif professor_signed_in? %>
+    <% current_user = current_professor %>
+  <% else %>
+    <% current_user = current_administrator %>
+  <% end %>
+
+  <% username = current_user.name %>
+
+  <div id="chat" data-course-id="<%= @course.id %>" data-user-name="<%=username%>" data-user-id="<%= current_user.id %>" data-user-type="<%= current_user.class.name %>">
     <div id="messages" style="border: 1px solid black; overflow-y: auto; height: 60vh; width: 80vh">
       <% if @messages %>
         <% @messages.each do |message| %>
           <% if message.user.class.name == 'Professor' %>
             <div class="professor_chat_message">
+          <% elsif message.user.class.name == 'Administrator' %>
+            <div class="admin_chat_message">
           <% else %>
             <div>
           <% end %>
