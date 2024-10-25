@@ -1,19 +1,19 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  student_id: MyString
-  requested_course: MyString
-  professor_id: MyString
-  description: MyString
-  date_course_range: MyString
-  status: MyString
-  type: 
+# one:
+#   student_id: MyString
+#   requested_course: MyString
+#   professor_id: MyString
+#   description: MyString
+#   date_course_range: MyString
+#   status: MyString
+#   type: 
 
-two:
-  student_id: MyString
-  requested_course: MyString
-  professor_id: MyString
-  description: MyString
-  date_course_range: MyString
-  status: MyString
-  type: 
+# two:
+#   student_id: MyString
+#   requested_course: MyString
+#   professor_id: MyString
+#   description: MyString
+#   date_course_range: MyString
+#   status: MyString
+#   type: 

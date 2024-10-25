@@ -1,21 +1,17 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  professor_id: MyString
-  mailbox_id: MyString
-  description: MyString
-  title: MyString
-  people_amount: MyString
-  date: MyString
-  class_type: MyString
-  questions_quizz: MyString
+  professor: one
+  description: Default description
+  title: First Course
+  people_amount: 0
+  date: 24-10-24
+  class_type: Presencial
 
 two:
-  professor_id: MyString
-  mailbox_id: MyString
+  professor: one
   description: MyString
   title: MyString
-  people_amount: MyString
-  date: MyString
-  class_type: MyString
-  questions_quizz: MyString
+  people_amount: 0
+  date: 24-01-24
+  class_type: Presencial

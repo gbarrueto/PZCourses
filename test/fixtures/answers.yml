@@ -1,13 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-one:
-  student_id: MyString
-  question_id: MyString
-  alternative_id: MyString
-  test_historial_id: MyString
+# one:
+#   student_id: MyString
+#   question_id: MyString
+#   alternative_id: MyString
+#   test_historial_id: MyString
 
-two:
-  student_id: MyString
-  question_id: MyString
-  alternative_id: MyString
-  test_historial_id: MyString
+# two:
+#   student_id: MyString
+#   question_id: MyString
+#   alternative_id: MyString
+#   test_historial_id: MyString
