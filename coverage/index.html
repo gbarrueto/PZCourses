@@ -13,7 +13,7 @@
       <img src="./assets/0.13.1/loading.gif" alt="loading"/>
     </div>
     <div id="wrapper" class="hide">
-      <div class="timestamp">Generated <abbr class="timeago" title="2024-10-25T00:24:55-03:00">2024-10-25T00:24:55-03:00</abbr></div>
+      <div class="timestamp">Generated <abbr class="timeago" title="2024-10-25T00:51:43-03:00">2024-10-25T00:51:43-03:00</abbr></div>
       <ul class="group_tabs"></ul>
 
       <div id="content">
@@ -22,14 +22,14 @@
     <span class="group_name">All Files</span>
     (<span class="covered_percent">
       <span class="red">
-  76.47%
+  75.47%
 </span>
 
      </span>
      covered at
      <span class="covered_strength">
        <span class="red">
-         0.76
+         0.75
        </span>
     </span> hits/line
     )
@@ -42,11 +42,11 @@
   </div>
 
   <div class="t-line-summary">
-    <b>102</b> relevant lines,
-    <span class="green"><b>78</b> lines covered</span> and
-    <span class="red"><b>24</b> lines missed. </span>
+    <b>106</b> relevant lines,
+    <span class="green"><b>80</b> lines covered</span> and
+    <span class="red"><b>26</b> lines missed. </span>
     (<span class="red">
-  76.47%
+  75.47%
 </span>
 )
   </div>
@@ -423,12 +423,12 @@
         
           <tr class="t-file">
             <td class="strong t-file__name"><a href="#a30ef7bf4959adb719e3fd85e89a7eecbe9c9f29" class="src_link" title="test/models/student_test.rb">test/models/student_test.rb</a></td>
-            <td class="green strong cell--number t-file__coverage">100.00 %</td>
-            <td class="cell--number">7</td>
+            <td class="red strong cell--number t-file__coverage">66.67 %</td>
+            <td class="cell--number">22</td>
+            <td class="cell--number">6</td>
+            <td class="cell--number">4</td>
             <td class="cell--number">2</td>
-            <td class="cell--number">2</td>
-            <td class="cell--number">0</td>
-            <td class="cell--number">1.00</td>
+            <td class="cell--number">0.67</td>
             
           </tr>
         
@@ -524,14 +524,14 @@
     <span class="group_name">TestModels</span>
     (<span class="covered_percent">
       <span class="red">
-  62.5%
+  61.76%
 </span>
 
      </span>
      covered at
      <span class="covered_strength">
        <span class="red">
-         0.63
+         0.62
        </span>
     </span> hits/line
     )
@@ -544,11 +544,11 @@
   </div>
 
   <div class="t-line-summary">
-    <b>64</b> relevant lines,
-    <span class="green"><b>40</b> lines covered</span> and
-    <span class="red"><b>24</b> lines missed. </span>
+    <b>68</b> relevant lines,
+    <span class="green"><b>42</b> lines covered</span> and
+    <span class="red"><b>26</b> lines missed. </span>
     (<span class="red">
-  62.5%
+  61.76%
 </span>
 )
   </div>
@@ -716,12 +716,12 @@
         
           <tr class="t-file">
             <td class="strong t-file__name"><a href="#a30ef7bf4959adb719e3fd85e89a7eecbe9c9f29" class="src_link" title="test/models/student_test.rb">test/models/student_test.rb</a></td>
-            <td class="green strong cell--number t-file__coverage">100.00 %</td>
-            <td class="cell--number">7</td>
+            <td class="red strong cell--number t-file__coverage">66.67 %</td>
+            <td class="cell--number">22</td>
+            <td class="cell--number">6</td>
+            <td class="cell--number">4</td>
             <td class="cell--number">2</td>
-            <td class="cell--number">2</td>
-            <td class="cell--number">0</td>
-            <td class="cell--number">1.00</td>
+            <td class="cell--number">0.67</td>
             
           </tr>
         
@@ -5402,8 +5402,8 @@
   <div class="header">
     <h3>test/models/student_test.rb</h3>
     <h4>
-      <span class="green">
-  100.0%
+      <span class="red">
+  66.67%
 </span>
 
       lines covered
@@ -5412,9 +5412,9 @@
     
 
     <div class="t-line-summary">
-      <b>2</b> relevant lines.
-      <span class="green"><b>2</b> lines covered</span> and
-      <span class="red"><b>0</b> lines missed.</span>
+      <b>6</b> relevant lines.
+      <span class="green"><b>4</b> lines covered</span> and
+      <span class="red"><b>2</b> lines missed.</span>
     </div>
 
     
@@ -5459,22 +5459,24 @@
         </div>
       
         <div>
-          <li class="never" data-hits="" data-linenumber="4">
+          <li class="covered" data-hits="1" data-linenumber="4">
+            
+              <span class="hits">1</span>
             
 
             
 
-            <code class="ruby">  # test &quot;the truth&quot; do</code>
+            <code class="ruby">  def setup</code>
           </li>
         </div>
       
         <div>
-          <li class="never" data-hits="" data-linenumber="5">
+          <li class="missed" data-hits="0" data-linenumber="5">
             
 
             
 
-            <code class="ruby">  #   assert true</code>
+            <code class="ruby">    @student = students(:one) # assumes a valid student fixture named :one</code>
           </li>
         </div>
       
@@ -5484,12 +5486,164 @@
 
             
 
-            <code class="ruby">  # end</code>
+            <code class="ruby">  end</code>
           </li>
         </div>
       
         <div>
           <li class="never" data-hits="" data-linenumber="7">
+            
+
+            
+
+            <code class="ruby"></code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="covered" data-hits="1" data-linenumber="8">
+            
+              <span class="hits">1</span>
+            
+
+            
+
+            <code class="ruby">  test &quot;should be valid with valid attributes&quot; do</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="missed" data-hits="0" data-linenumber="9">
+            
+
+            
+
+            <code class="ruby">    assert @student.valid?</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="10">
+            
+
+            
+
+            <code class="ruby">  end</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="11">
+            
+
+            
+
+            <code class="ruby"></code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="12">
+            
+
+            
+
+            <code class="ruby">  # test &#39;should not be valid without email&#39; do</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="13">
+            
+
+            
+
+            <code class="ruby">  #   user = Student.new(</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="14">
+            
+
+            
+
+            <code class="ruby">  #     name: &#39;Student1&#39;,</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="15">
+            
+
+            
+
+            <code class="ruby">  #     description: &#39;General description&#39;,</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="16">
+            
+
+            
+
+            <code class="ruby">  #     phone: &#39;00000000001&#39;,</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="17">
+            
+
+            
+
+            <code class="ruby">  #     encrypted_password: Devise::Encryptor.digest(Student, &#39;password&#39;)</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="18">
+            
+
+            
+
+            <code class="ruby">  #   )</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="19">
+            
+
+            
+
+            <code class="ruby">  #   assert_not user.valid?</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="20">
+            
+
+            
+
+            <code class="ruby">  #   assert_includes user.errors[:email], &quot;can&#39;t be blank&quot;</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="21">
+            
+
+            
+
+            <code class="ruby">  # end</code>
+          </li>
+        </div>
+      
+        <div>
+          <li class="never" data-hits="" data-linenumber="22">
             
 
             
