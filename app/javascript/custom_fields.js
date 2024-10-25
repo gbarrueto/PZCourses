@@ -8,14 +8,28 @@ $(document).on('turbo:load', function() {
   });
 
   $('form').on('click', '.remove_record_test', function(event) {
-    $(this).prev('input[type=hidden]').val('1');
-    $(this).closest('.test-section').hide();
+    const testCount = $('.test-section').length;
+
+    if (testCount <= 1) {
+      alert("El curso debe tener al menos un test.");
+    } else {
+      $(this).prev('input[type=hidden]').val('1');
+      $(this).closest('.test-section').remove();
+    }
+
     return event.preventDefault();
   });
 
   $('form').on('click', '.remove_record_question', function(event) {
-    $(this).prev('input[type=hidden]').val('1');
-    $(this).closest('.question-section').hide();
+    const questionCount = $('.question-section').length;
+
+    if (questionCount <= 1) {
+      alert("El curso debe tener al menos una pregunta.");
+    } else {
+      $(this).prev('input[type=hidden]').val('1');
+      $(this).closest('.question-section').remove();
+    }
+
     return event.preventDefault();
   });
 

@@ -6,6 +6,7 @@ class Alternative < ApplicationRecord
 
 
   validate :only_one_correct_answer
+  validates :body, presence: true
 
   private
 

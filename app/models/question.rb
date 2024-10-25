@@ -10,6 +10,8 @@ class Question < ApplicationRecord
   after_create :increment_test_questions
   after_destroy :decrement_test_questions
 
+  validates :body, presence: true
+
   private
 
   def increment_test_questions
