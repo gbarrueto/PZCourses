@@ -9,7 +9,7 @@ one:
   class_type: 'Presencial'
 
 two:
-  professor: one
+  professor: two
   description: 'Default'
   title: 'Second Course'
   people_amount: 0
