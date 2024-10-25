@@ -21,6 +21,9 @@ document.addEventListener('turbo:load', () => {
         if (data.user_type === 'Professor') {
           messageElement.className = 'professor_chat_message';
         }
+        else if (data.user_type === 'Administator') {
+          messageElement.className = 'admin_chat_message';
+        }
         messageElement.innerHTML = `<strong>${data.user} (${data.user_type}):</strong> ${data.body}`;
         messages.appendChild(messageElement);
         updateScroll();
