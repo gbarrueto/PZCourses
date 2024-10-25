@@ -85,3 +85,6 @@ gem 'activestorage-cloudinary-service'
 # Instalar active_storage_validations
 
 gem "active_storage_validations"
+
+gem "jquery-rails"
+gem "simple_form"

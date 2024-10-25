@@ -29,7 +29,7 @@ class Course < ApplicationRecord
   # --------------------------------------------------------
 
   validates :title, presence: true, uniqueness: true
-  validates :description, length: { maximum: 500 }
+  validates :description, presence: true, length: { maximum: 500 }
   validates :title, length: { maximum: 64 }
   validates :class_type, presence: true, inclusion: { in: CLASS_TYPES }
 

@@ -5,6 +5,29 @@ import "controllers"
 //= Rails.start();
 //= require activestorage
 
+//= require jquery
+//= require jquery_ujs
+//= require_tree .
+
+$(document).on('turbo:load', function() {
+  
+  $('form').on('click', '.remove_record', function(event) {
+    $(this).prev('input[type=hidden]').val('1');
+    $(this).closest('tr').hide();
+    return event.preventDefault();
+  });
+
+  $('form').on('click', '.add_fields', function(event) {
+    var regexp, time;
+    time = new Date().getTime();
+    regexp = new RegExp($(this).data('id'), 'g');
+    $('.fields').append($(this).data('fields').replace(regexp, time));
+    return event.preventDefault();
+  });
+
+});
+
+
 document.addEventListener("turbo:load", function() {
     var loginBtn = document.getElementById('loginBtn');
     var registerBtn = document.getElementById('registerBtn');
