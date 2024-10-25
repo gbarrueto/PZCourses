@@ -1,10 +1,10 @@
 <!-- Question Partial -->
 <div class="question-section">
   <div class="question-header">
-    <%= link_to 'Eliminar', '#', class: 'remove_record btn btn-danger' %>
+    <%= link_to 'Eliminar', '#', class: 'remove_record_question btn btn-danger' %>
     <%= f.input :body, label: "Pregunta" %>
     <%= f.input :feedback, label: "Feedback Pregunta" %>
-    <%= link_to_add_alternative 'Agregar Alternativa', f, :alternatives, class: 'btn btn-tertiary' %>
+    <%= link_to_add_alternative 'Agregar Alternativa', f, :alternatives, class: 'btn btn-secondary' %>
   </div>
 
   <div class="alternative-fields">

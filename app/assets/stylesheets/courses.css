@@ -275,7 +275,7 @@ header, footer, article, nav div {
 
 .course-inputs, .test-section, .question-section, .alternative-section {
   padding: 20px;
-  border: 1px solid #ddd;
+  border: 1px solid #dddddd;
   margin-bottom: 15px;
   border-radius: 8px;
 }
@@ -305,7 +305,7 @@ header, footer, article, nav div {
   gap: 10px;
   /* justify-content: space-between; */
   padding-bottom: 10px;
-  border-bottom: 1px solid #ccc;
+  border-bottom: 1px solid #000;
 }
 
 /* Input Styling */
