@@ -10,6 +10,7 @@ class Test < ApplicationRecord
   after_create :increment_course_tests
   after_destroy :decrement_course_tests
 
+  validates :name, presence: true, uniqueness: true
   
   # Método para contar las respuestas correctas
   def correct_count(answers)
