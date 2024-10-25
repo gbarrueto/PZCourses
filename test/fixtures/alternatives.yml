@@ -1,9 +1,11 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-# one:
-#   body: MyString
-#   correct: false
+correct:
+  question: one
+  body: 'Correct alternative'
+  correct: true
 
-# two:
-#   body: MyString
-#   correct: false
+incorrect:
+  question: one
+  body: 'Incorrect alternative'
+  correct: false
