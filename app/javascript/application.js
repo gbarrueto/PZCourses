@@ -5,6 +5,11 @@ import "controllers"
 //= Rails.start();
 //= require activestorage
 
+//= require jquery
+//= require jquery_ujs
+//= require_tree .
+
+
 document.addEventListener("turbo:load", function() {
     var loginBtn = document.getElementById('loginBtn');
     var registerBtn = document.getElementById('registerBtn');

@@ -11,7 +11,7 @@
     height: 100vh;
     margin: 0;
 }  
-header, footer, article, nav, div {
+header, footer, article, nav div {
     padding: 1.2em;
 }
 
@@ -266,3 +266,98 @@ header, footer, article, nav, div {
   .feedback {
     color: #6c757d;
   }
+
+/* General Styles */
+.form-actions, .centered-button {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.course-inputs, .test-section, .question-section, .alternative-section {
+  padding: 20px;
+  border: 1px solid #dddddd;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.course-inputs {
+  background-color: #f9f9f9;
+  width: 60vw;
+}
+
+.test-section {
+  /* background-color: #f0f8ff; */
+  width: 60vw;
+}
+
+.question-section {
+  /* background-color: #f5f5f5; */
+}
+
+.alternative-section {
+  /* background-color: #e6f7ff; */
+}
+
+/* Header Styling */
+.test-header, .question-header, .alternative {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* justify-content: space-between; */
+  padding-bottom: 10px;
+  border-bottom: 1px solid #000;
+}
+
+textarea[name="course[description]"] {
+  height: 200px; 
+  width: 525px; 
+  resize: vertical;
+}
+
+/* Input Styling */
+#title-input, #description-input, #classtype-input {
+  margin-bottom: 15px;
+}
+
+.submit-button {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.submit-button:hover {
+  background-color: #45a049;
+}
+
+/* Button Styles */
+.btn {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+}
+
+.btn-tertiary {
+  background-color: #17a2b8;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+}
