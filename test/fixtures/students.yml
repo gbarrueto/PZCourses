@@ -1,17 +1,17 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
-  description: MyString
-  profile_image: MyString
-  phone: MyString
-  email: MyString
-  password: MyString
+  name: user1
+  description: General description
+  profile_image: ''
+  phone: '00000000001'
+  email: user1@example.com
+  encrypted_password: <%= Device::Encryptor.digest(Student, 'password') %>
 
 two:
-  name: MyString
-  description: MyString
-  profile_image: MyString
-  phone: MyString
-  email: MyString
-  password: MyString
+  name: user2
+  description: General description
+  profile_image: ''
+  phone: '00000000002'
+  email: user2@example.com
+  encrypted_password: <%= Device::Encryptor.digest(Student, 'password') %>
