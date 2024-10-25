@@ -2,16 +2,16 @@
 
 one:
   professor: one
-  description: Default description
-  title: First Course
+  description: 'Default description'
+  title: 'First Course'
   people_amount: 0
   date: 24-10-24
-  class_type: Presencial
+  class_type: 'Presencial'
 
 two:
   professor: one
-  description: MyString
-  title: MyString
+  description: 'Default'
+  title: 'Second Course'
   people_amount: 0
   date: 24-01-24
-  class_type: Presencial
+  class_type: 'Presencial'

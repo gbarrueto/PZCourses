@@ -1,11 +1,9 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
-# one:
-#   course_id: MyString
-#   name: MyString
-#   questions_amount: MyString
+one:
+  course: one
+  name: 'TestOne'
 
-# two:
-#   course_id: MyString
-#   name: MyString
-#   questions_amount: MyString
+two:
+  course: two
+  name: 'TestTwo'
