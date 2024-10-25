@@ -68,6 +68,7 @@ group :test do
   # Use system testing [https://guides.rubyonrails.org/testing.html#system-testing]
   gem "capybara"
   gem "selenium-webdriver"
+  gem 'simplecov', require: false
   
 end
 
@@ -85,5 +86,3 @@ gem 'activestorage-cloudinary-service'
 # Instalar active_storage_validations
 
 gem "active_storage_validations"
-
-gem 'simplecov', require: false, group: :test
