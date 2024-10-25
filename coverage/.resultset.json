@@ -559,6 +559,40 @@
           null
         ]
       },
+      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/controllers/professors_controller.rb": {
+        "lines": [
+          1,
+          null,
+          1,
+          null,
+          1,
+          2,
+          null,
+          null,
+          1,
+          1,
+          null,
+          null,
+          1,
+          1,
+          null,
+          null,
+          1,
+          2,
+          2,
+          1,
+          null,
+          1,
+          null,
+          null,
+          null,
+          1,
+          1,
+          2,
+          null,
+          null
+        ]
+      },
       "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/channels/application_cable/channel.rb": {
         "lines": [
           0,
@@ -1560,42 +1594,6 @@
         "branches": {
         }
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/controllers/professors_controller.rb": {
-        "lines": [
-          0,
-          null,
-          0,
-          null,
-          0,
-          0,
-          0,
-          null,
-          0,
-          0,
-          0,
-          null,
-          0,
-          0,
-          0,
-          null,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          0,
-          null,
-          0,
-          0,
-          0,
-          0,
-          0
-        ],
-        "branches": {
-        }
-      },
       "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/controllers/questions_controller.rb": {
         "lines": [
           0,
@@ -2368,6 +2366,6 @@
         }
       }
     },
-    "timestamp": 1729862851
+    "timestamp": 1729863371
   }
 }
