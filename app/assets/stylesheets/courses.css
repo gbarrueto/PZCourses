@@ -11,7 +11,7 @@
     height: 100vh;
     margin: 0;
 }  
-header, footer, article, nav, div {
+header, footer, article, nav div {
     padding: 1.2em;
 }
 
@@ -270,6 +270,16 @@ header, footer, article, nav, div {
 .form-container {
   display: flex;
   flex-direction: column;
+  max-width: 600px;            /* Máxima anchura del formulario */
+  padding: 20px;               /* Espaciado interno */
+  border: 1px solid #ddd;    /* Bordes */
+  border-radius: 5px;          /* Bordes redondeados */
+  background-color: #f9f9f9; /* Color de fondo */
+  margin: 0 auto;              /* Centrado horizontalmente */
+}
+
+.form-container h1 {
+  text-align: center;
 }
 
 .course-inputs {
@@ -277,10 +287,15 @@ header, footer, article, nav, div {
   flex-direction: column;
 }
 
+.course-inputs #btn-Test {
+  margin-top: 5px;
+  text-align: center;
+}
+
+
 .course-inputs div {
   padding: 1vh;
 }
-
 
 textarea[name="course[description]"] {
   height: 150px; 

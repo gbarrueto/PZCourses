@@ -21,19 +21,12 @@
 
   </div>
 
-  <table class="table">
-    <thead>
-      <tr>
-        <th></th>
-        <th>Nombre de Evaluación</th>
-      </tr>
-    </thead>
-    <tbody class="fields">
-      <%= f.simple_fields_for :tests do |builder| %>
-        <%= render 'test', f: builder %>
-      <% end %>
-    </tbody>
-  </table>
+
+  <div class="fields">
+    <%= f.simple_fields_for :tests do |builder| %>
+      <%= render 'test', f: builder %>
+    <% end %>
+  </div>
 
   <div class="form-actions">
     <%= f.button :submit %>

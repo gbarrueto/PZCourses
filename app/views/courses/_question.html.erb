@@ -1,14 +1,14 @@
-<tr>
-  <td><%= link_to 'Eliminar', '#', class: 'remove_record' %></td>
-  <td>
+<div>
+  <div><%= link_to 'Eliminar', '#', class: 'remove_record' %></div>
+  <div>
     <%= f.input :body, label: "Pregunta" %>
-  </td>
-  <td>
+  </div>
+  <div>
     <div class="alternatives">
       <%= link_to_add_alternative 'Agregar Alternativa', f, :alternatives, class: 'btn btn-tertiary' %>
       <%= f.simple_fields_for :alternatives do |alternative_builder| %>
         <%= render 'alternative', f: alternative_builder %>
       <% end %>
     </div>
-  </td>
-</tr>
+  </div>
+</div>
