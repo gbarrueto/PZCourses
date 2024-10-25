@@ -20,18 +20,15 @@
     <thead>
       <tr>
         <th></th>
-        <th>Nombre de la Evaluación</th>
+        <th>Nombre del Test</th>
         <th>Preguntas</th>
       </tr>
     </thead>
     <tbody class="fields">
       <%= f.simple_fields_for :tests do |builder| %>
         <%= render 'test', f: builder %>
-        <div class="questions">
-          <%= link_to_add_question 'Agregar Pregunta', builder, :questions, class: 'btn btn-secondary' %>
-          <%= builder.simple_fields_for :questions do |question_builder| %>
-            <%= render 'question', f: question_builder %>
-          <% end %>
+        <div class="tests">
+          <%= link_to_add_test 'Agregar Test', f, :tests, class: 'btn btn-primary' %>
         </div>
       <% end %>
     </tbody>
@@ -39,6 +36,5 @@
 
   <div class="form-actions">
     <%= f.button :submit %>
-    <%= link_to_add_row 'Agregar Test', f, :tests, class: 'btn btn-primary' %>
   </div>
 <% end %>

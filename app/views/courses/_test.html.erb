@@ -1,7 +1,14 @@
 <tr>
-    <td>
-        <%= f.input_field :_destroy, as: :hidden %>
-        <%= link_to "Delete", "#", class: "remove_record" %>
-    </td>
-    <td> <%= f.input :name, label: false %> </td>
+  <td><%= link_to 'Eliminar', '#', class: 'remove_record' %></td>
+  <td>
+    <%= f.input :name, label: "Nombre del Test" %>
+  </td>
+  <td>
+    <div class="questions">
+      <%= f.simple_fields_for :questions do |question_builder| %>
+        <%= render 'question', f: question_builder %>
+      <% end %>
+      <%= link_to_add_question 'Agregar Pregunta', f, :questions, class: 'btn btn-secondary' %>
+    </div>
+  </td>
 </tr>
