@@ -266,3 +266,24 @@ header, footer, article, nav, div {
   .feedback {
     color: #6c757d;
   }
+
+.form-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.course-inputs {
+  display: flex;
+  flex-direction: column;
+}
+
+.course-inputs div {
+  padding: 1vh;
+}
+
+
+textarea[name="course[description]"] {
+  height: 150px; 
+  width: 525px;
+  resize: vertical; /* Permite que el usuario ajuste la altura */
+}

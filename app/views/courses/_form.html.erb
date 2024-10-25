@@ -1,35 +1,36 @@
 <%= simple_form_for(@course) do |f| %>
   <%= f.error_notification %>
 
-  <!-- Título del curso -->
-  <div class='form-inputs'>
-    <%= f.input :title %>
-  </div>
+  <div class='course-inputs'>
 
-  <!-- Descripción del curso -->
-  <div>
-    <%= f.input :description, as: :text, label: "Descripción" %>
-  </div>
+    <div id='title-input'>
+      <%= f.input :title %>
+    </div>
 
-  <!-- Selección de modalidad -->
-  <div>
-    <%= f.input :class_type, collection: Course::CLASS_TYPES, label: "Formato", prompt: "Seleccione una modalidad" %>
+    <div id='description-input'>
+      <%= f.input :description, as: :text, label: "Descripción" %>
+    </div>
+
+    <div id='classtype-input'>
+      <%= f.input :class_type, collection: Course::CLASS_TYPES, label: "Formato", prompt: "Seleccione una modalidad" %>
+    </div>
+
+    <div id='btn-Test'>
+    <%= link_to_add_test 'Agregar Test', f, :tests, class: 'btn btn-primary' %>
+    </div>
+
   </div>
 
   <table class="table">
     <thead>
       <tr>
         <th></th>
-        <th>Nombre del Test</th>
-        <th>Preguntas</th>
+        <th>Nombre de Evaluación</th>
       </tr>
     </thead>
     <tbody class="fields">
       <%= f.simple_fields_for :tests do |builder| %>
         <%= render 'test', f: builder %>
-        <div class="tests">
-          <%= link_to_add_test 'Agregar Test', f, :tests, class: 'btn btn-primary' %>
-        </div>
       <% end %>
     </tbody>
   </table>
