@@ -3,4 +3,12 @@
   <td>
     <%= f.input :body, label: "Pregunta" %>
   </td>
+  <td>
+    <div class="alternatives">
+      <%= link_to_add_alternative 'Agregar Alternativa', f, :alternatives, class: 'btn btn-tertiary' %>
+      <%= f.simple_fields_for :alternatives do |alternative_builder| %>
+        <%= render 'alternative', f: alternative_builder %>
+      <% end %>
+    </div>
+  </td>
 </tr>
