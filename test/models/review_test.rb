@@ -15,4 +15,14 @@ class ReviewTest < ActiveSupport::TestCase
     assert_not review.valid?
   end
 
+  test 'should not be valid without calification' do
+    review = Review.new(
+      course: courses(:one),
+      student: students(:one),
+      body: 'Default body'
+    )
+    assert_not review.valid?
+    assert_includes review.errors[:calification], "can't be blank"
+  end
+
 end
