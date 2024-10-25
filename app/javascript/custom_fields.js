@@ -20,7 +20,7 @@ $(document).on('turbo:load', function() {
     // var regexp, time;
     time = new Date().getTime();
     regexp = new RegExp($(this).data('id'), 'g');
-    $(this).closest('.test-fields').find('.question-fields').append($(this).data('fields').replace(regexp, time));
+    $(this).closest('.test-section').find('.question-fields').append($(this).data('fields').replace(regexp, time));
     return event.preventDefault();
   });
 
@@ -29,7 +29,7 @@ $(document).on('turbo:load', function() {
     // var regexp, time;
     time = new Date().getTime();
     regexp = new RegExp($(this).data('id'), 'g');
-    $(this).closest('.question-fields').find('.alternative-fields').append($(this).data('fields').replace(regexp, time));
+    $(this).closest('.question-section').find('.alternative-fields').append($(this).data('fields').replace(regexp, time));
     return event.preventDefault();
   });
 
