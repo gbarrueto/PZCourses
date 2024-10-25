@@ -14,4 +14,14 @@ $(document).on('turbo:load', function() {
     return event.preventDefault();
   });
 
+  $('form').on('click', '.add_fields_question', function(event) {
+    console.log("BOTON DE AGREGAR PREGUNTA");
+    var regexp, time;
+    time = new Date().getTime();
+    regexp = new RegExp($(this).data('id'), 'g');
+    $('.question-fields').append($(this).data('fields').replace(regexp, time));
+    return event.preventDefault();
+  });
+
+
 });

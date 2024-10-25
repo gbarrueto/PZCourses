@@ -15,12 +15,11 @@
       <%= f.input :class_type, collection: Course::CLASS_TYPES, label: "Formato", prompt: "Seleccione una modalidad" %>
     </div>
 
-    <div id='btn-Test'>
-    <%= link_to_add_test 'Agregar Test', f, :tests, class: 'btn btn-primary' %>
+    <div id='btn-Test' class="centered-button">
+      <%= link_to_add_test 'Agregar Test', f, :tests, class: 'btn btn-primary' %>
     </div>
 
   </div>
-
 
   <div class="fields">
     <%= f.simple_fields_for :tests do |builder| %>
@@ -28,10 +27,9 @@
     <% end %>
   </div>
 
-  <div class="form-actions">
-    <%= f.button :submit %>
+  <div class="form-actions centered-button">
+    <%= f.button :submit, class: 'submit-button' %>
   </div>
 <% end %>
-
 <%= javascript_include_tag 'custom_fields', defer: true %>
 

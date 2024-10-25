@@ -39,7 +39,7 @@ module ApplicationHelper
       end
     end
 
-    link_to(name, '#', class: "add_fields " + args[:class], data: { id: id, fields: fields.gsub("\n", "") })
+    link_to(name, '#', class: "add_fields_question " + args[:class], data: { id: id, fields: fields.gsub("\n", "") })
   end
 
   def link_to_add_alternative(name, f, association, **args)

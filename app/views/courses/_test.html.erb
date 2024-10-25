@@ -1,16 +1,14 @@
-<div>
-  <div><%= link_to 'Eliminar', '#', class: 'remove_record' %></td>
-  <div>
+<!-- Test Partial -->
+<div class="test-section">
+  <div class="test-header">
+    <%= link_to 'Eliminar', '#', class: 'remove_record btn btn-danger' %>
     <%= f.input :name, label: "Nombre Evaluación" %>
-  </div>
-  <div>
     <%= link_to_add_question 'Agregar Pregunta', f, :questions, class: 'btn btn-secondary' %>
   </div>
-  <div>
-    <div class="questions">
-      <%= f.simple_fields_for :questions do |question_builder| %>
-        <%= render 'question', f: question_builder %>
-      <% end %>
-    </div>
+  
+  <div class="question-fields">
+    <%= f.simple_fields_for :questions do |question_builder| %>
+      <%= render 'question', f: question_builder %>
+    <% end %>
   </div>
 </div>
