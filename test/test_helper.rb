@@ -1,18 +1,15 @@
 ENV["RAILS_ENV"] ||= "test"
 require 'simplecov'
-SimpleCov.start 'rails'
+# SimpleCov.start 'rails'
+SimpleCov.start do
+  add_filter '/test/'
+
+  add_group 'Models', 'app/models'
+  add_group 'Controllers', 'app/controllers'
+  add_group 'Helpers', 'app/helpers'
+end
 require_relative "../config/environment"
 require "rails/test_help"
-# SimpleCov.start do
-  # add_filter '/test/'
-
-#   add_group 'AppModels', 'app/models'
-#   add_group 'TestModels', 'test/models'
-#   add_group 'AppControllers', 'app/controllers'
-#   add_group 'TestControllers', 'test/controllers'
-#   add_group 'AppHelpers', 'app/helpers'
-#   add_group 'TestHelpers', 'test/helpers'
-# end
 
 class ActiveSupport::TestCase
   # Run tests in parallel with specified workers
