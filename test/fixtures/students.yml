@@ -1,17 +1,15 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: user1
+  name: Student1
   description: General description
-  profile_image: ''
-  phone: '00000000001'
+  phone: 00000000001
   email: user1@example.com
-  encrypted_password: <%= Device::Encryptor.digest(Student, 'password') %>
+  encrypted_password: <%= Devise::Encryptor.digest(Student, 'password') %>
 
 two:
-  name: user2
+  name: Student2
   description: General description
-  profile_image: ''
-  phone: '00000000002'
+  phone: 00000000002
   email: user2@example.com
-  encrypted_password: <%= Device::Encryptor.digest(Student, 'password') %>
+  encrypted_password: <%= Devise::Encryptor.digest(Student, 'password') %>
