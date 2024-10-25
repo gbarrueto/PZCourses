@@ -359,9 +359,16 @@
           null,
           1,
           0,
+          null,
+          null,
+          null,
+          null,
+          null,
+          0,
           0,
           null,
           1,
+          0,
           0,
           0,
           null,
@@ -456,6 +463,6 @@
         ]
       }
     },
-    "timestamp": 1729825979
+    "timestamp": 1729826694
   }
 }

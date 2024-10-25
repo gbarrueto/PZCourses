@@ -21,12 +21,19 @@ class ReviewTest < ActiveSupport::TestCase
   # Invalid attributes
 
   test 'should not be valid with calification > 5' do
-    review = reviews(:invalid_calification_1)
+    review = Review.new(
+      course: courses(:one),
+      student: students(:one),
+      calification: 6,
+      body: 'Default body'
+    )
     assert_not review.valid?
+    assert_includes review.errors[:calification], "must be less than or equal to 5"
   end
   test 'should not be valid with calification < 0' do
     review = reviews(:invalid_calification_2)
     assert_not review.valid?
+    assert_includes review.errors[:calification], "must be greater than or equal to 0"
   end
 
   test 'should not be valid without calification' do
