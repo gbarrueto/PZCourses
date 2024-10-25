@@ -1,8 +1,8 @@
 require "test_helper"
 
 class StudentTest < ActiveSupport::TestCase
-  def setup
-    @student = students(:one) # assumes a valid student fixture named :one
+  setup do
+    @student = students(:one)
   end
 
   test "should be valid with valid attributes" do
@@ -102,6 +102,10 @@ class StudentTest < ActiveSupport::TestCase
 
     assert student_without_image.profile_image.attached?
     assert_equal "default_profile_image_godtxc.png", student_without_image.profile_image.filename.to_s
+  end
+
+  teardown do
+    Rails.cache.clear
   end
 
 end

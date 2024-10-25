@@ -78,4 +78,8 @@ class ReviewTest < ActiveSupport::TestCase
     assert_includes review.errors[:body], "is too long (maximum is 500 characters)"
   end
 
+  teardown do
+    Rails.cache.clear
+  end
+
 end
