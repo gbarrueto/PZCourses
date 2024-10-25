@@ -1,6 +1,7 @@
 <!-- Question Partial -->
 <div class="question-section">
   <div class="question-header">
+    <%= f.input_field :_destroy, as: :hidden %>
     <%= link_to 'Eliminar', '#', class: 'remove_record_question btn btn-danger' %>
     <%= f.input :body, label: "Pregunta" %>
     <%= f.input :feedback, label: "Feedback Pregunta" %>

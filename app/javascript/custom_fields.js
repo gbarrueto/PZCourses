@@ -40,9 +40,21 @@ $(document).on('turbo:load', function() {
   });
 
   $('form').on('click', '.add_fields_alternative', function(event) {
+    
+    // Contar cuántas alternativas ya existen
+    var questionContainer = $(this).closest('.question-section'); // Asegúrate de que este selector apunte al contenedor de preguntas
+    var alternativeCount = questionContainer.find('.alternative-fields .alternative-section .alternative').length;
+
+    console.log(`CANTIDAD DE ALTERNATIVAS: ${alternativeCount}`);
+
+    if (alternativeCount >= 4) {
+      alert("Solo se permiten un máximo de 4 alternativas por pregunta.");
+      return event.preventDefault();
+    }
+
     time = new Date().getTime();
     regexp = new RegExp($(this).data('id'), 'g');
-    $(this).closest('.question-section').find('.alternative-fields').append($(this).data('fields').replace(regexp, time));
+    questionContainer.find('.alternative-fields').append($(this).data('fields').replace(regexp, time));
     return event.preventDefault();
   });
 

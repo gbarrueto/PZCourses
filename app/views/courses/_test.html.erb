@@ -1,6 +1,7 @@
 <!-- Test Partial -->
 <div class="test-section">
   <div class="test-header">
+    <%= f.input_field :_destroy, as: :hidden %>
     <%= link_to 'Eliminar', '#', class: 'remove_record_test btn btn-danger' %>
     <%= f.input :name, label: "Nombre Evaluación" %>
     <%= link_to_add_question 'Agregar Pregunta', f, :questions, class: 'btn btn-secondary' %>
