@@ -20,18 +20,31 @@
     <thead>
       <tr>
         <th></th>
-        <th>Evaluation Name</th>
+        <th>Nombre de la Evaluación</th>
+        <th>Preguntas</th>
       </tr>
     </thead>
     <tbody class="fields">
       <%= f.simple_fields_for :tests do |builder| %>
         <%= render 'test', f: builder %>
+        <div class="questions">
+          <%= link_to_add_question 'Agregar Pregunta', builder, :questions, class: 'btn btn-secondary' %>
+          <%= builder.simple_fields_for :questions do |question_builder| %>
+            <%= render 'question', f: question_builder %>
+            <div class="alternatives">
+              <%= link_to_add_alternative 'Agregar Alternativa', question_builder, :alternatives, class: 'btn btn-tertiary' %>
+              <%= question_builder.simple_fields_for :alternatives do |alternative_builder| %>
+                <%= render 'alternative', f: alternative_builder %>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
       <% end %>
     </tbody>
   </table>
 
   <div class="form-actions">
     <%= f.button :submit %>
-    <%= link_to_add_row 'Add Test', f, :tests, class: 'btn btn-primary' %>
+    <%= link_to_add_row 'Agregar Test', f, :tests, class: 'btn btn-primary' %>
   </div>
 <% end %>
