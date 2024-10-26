@@ -93,7 +93,7 @@
           <% section.files.each do |file| %>
             <tr>
             <td class = "files-filename"><%= file.filename %></td>
-            <td class = "files-download"><%= link_to "Descargar", rails_blob_path(file, disposition: "attachment"), class: "btn btn-primary" %></td>
+            <td class = "files-download"><%= link_to "Descargar", rails_blob_path(file.blob, disposition: "attachment"), class: "btn btn-primary" %></td>
             <% if current_professor %>
             <td class = "delete-file"><%= link_to "Eliminar", destroy_file_course_section_path(@course, section, file.id) , data: { turbo_method: :delete, turbo_confirm: "¿Estás seguro que deseas eliminar este archivo?" }, class: "btn btn-danger" %></td>
             <% end %>
