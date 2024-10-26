@@ -23,14 +23,24 @@ class TestTest < ActiveSupport::TestCase
   # Callbacks
   test "should increment course tests count after create" do
     initial_count = @course.tests.count
-    new_test = Test.create(course: @course)
-    assert_equal initial_count + 1, @course.reload.questions_quizz.to_i
+    expected_count = initial_count + 1
+    new_test = Test.create(course: @course, name: "New test")
+    if !new_test.valid?
+      raise new_test.errors.full_messages.to_sentence
+    end
+    assert_equal expected_count, @course.reload.questions_quizz.to_i
   end
 
   test "should decrement course tests count after destroy" do
     initial_count = @course.tests.count
-    @test.destroy
-    assert_equal initial_count - 1, @course.reload.questions_quizz.to_i
+    expected_count = initial_count - 1
+    if expected_count < 0
+      expected_count = 0
+    end
+    if !@test.destroy
+      raise @test.errors.full_messages.to_sentence
+    end
+    assert_equal expected_count, @course.reload.questions_quizz.to_i
   end
 
 

@@ -1,7 +1,7 @@
 {
   "Minitest": {
     "coverage": {
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/config/environment.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/config/environment.rb": {
         "lines": [
           null,
           1,
@@ -10,7 +10,7 @@
           1
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/config/application.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/config/application.rb": {
         "lines": [
           1,
           null,
@@ -36,7 +36,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/config/environments/test.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/config/environments/test.rb": {
         "lines": [
           1,
           null,
@@ -101,7 +101,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/config/initializers/assets.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/config/initializers/assets.rb": {
         "lines": [
           null,
           null,
@@ -117,7 +117,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/config/initializers/cloudinary.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/config/initializers/cloudinary.rb": {
         "lines": [
           1,
           1,
@@ -126,7 +126,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/config/initializers/content_security_policy.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/config/initializers/content_security_policy.rb": {
         "lines": [
           null,
           null,
@@ -137,359 +137,6 @@
           null,
           null,
           null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/config/initializers/devise.rb": {
-        "lines": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          1,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/config/initializers/filter_parameter_logging.rb": {
-        "lines": [
-          null,
-          null,
-          null,
-          null,
-          null,
-          1,
-          null,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/config/initializers/inflections.rb": {
-        "lines": [
           null,
           null,
           null,
@@ -508,7 +155,360 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/config/initializers/permissions_policy.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/config/initializers/devise.rb": {
+        "lines": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/config/initializers/filter_parameter_logging.rb": {
+        "lines": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/config/initializers/inflections.rb": {
+        "lines": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/config/initializers/permissions_policy.rb": {
         "lines": [
           null,
           null,
@@ -523,7 +523,187 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/config/routes.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/config/initializers/simple_form.rb": {
+        "lines": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          1,
+          null,
+          null,
+          1,
+          null,
+          null,
+          1,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          1,
+          1,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/config/routes.rb": {
         "lines": [
           1,
           1,
@@ -618,7 +798,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/student.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/student.rb": {
         "lines": [
           1,
           null,
@@ -648,10 +828,10 @@
           1,
           null,
           1,
-          1,
+          3,
           null,
           null,
-          1,
+          3,
           null,
           null,
           null,
@@ -661,14 +841,14 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/application_record.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/application_record.rb": {
         "lines": [
           1,
           1,
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/professor.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/professor.rb": {
         "lines": [
           1,
           null,
@@ -693,10 +873,10 @@
           1,
           null,
           1,
-          1,
+          3,
           null,
           null,
-          1,
+          3,
           null,
           null,
           null,
@@ -706,7 +886,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/administrator.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/administrator.rb": {
         "lines": [
           1,
           null,
@@ -741,7 +921,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/alternative.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/alternative.rb": {
         "lines": [
           1,
           null,
@@ -749,10 +929,22 @@
           null,
           1,
           null,
+          null,
+          1,
+          1,
+          null,
+          1,
+          null,
+          1,
+          4,
+          0,
+          null,
+          null,
+          null,
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/answer.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/answer.rb": {
         "lines": [
           1,
           null,
@@ -764,7 +956,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/chat.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/chat.rb": {
         "lines": [
           1,
           1,
@@ -772,7 +964,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/course_student.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/course_student.rb": {
         "lines": [
           1,
           1,
@@ -796,7 +988,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/course.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/course.rb": {
         "lines": [
           1,
           null,
@@ -842,7 +1034,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/mailbox.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/mailbox.rb": {
         "lines": [
           1,
           1,
@@ -850,7 +1042,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/message.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/message.rb": {
         "lines": [
           1,
           1,
@@ -861,7 +1053,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/question.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/question.rb": {
         "lines": [
           1,
           null,
@@ -878,6 +1070,8 @@
           1,
           null,
           1,
+          null,
+          1,
           1,
           null,
           null,
@@ -888,7 +1082,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/request.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/request.rb": {
         "lines": [
           1,
           1,
@@ -905,7 +1099,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/review.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/review.rb": {
         "lines": [
           1,
           1,
@@ -916,7 +1110,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/section.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/section.rb": {
         "lines": [
           1,
           1,
@@ -941,7 +1135,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/test_historial.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/test_historial.rb": {
         "lines": [
           1,
           null,
@@ -962,7 +1156,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/models/test.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/models/test.rb": {
         "lines": [
           1,
           null,
@@ -976,6 +1170,7 @@
           1,
           1,
           null,
+          1,
           null,
           null,
           1,
@@ -1007,7 +1202,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/controllers/courses_controller.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/controllers/courses_controller.rb": {
         "lines": [
           1,
           null,
@@ -1099,7 +1294,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/controllers/application_controller.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/controllers/application_controller.rb": {
         "lines": [
           1,
           null,
@@ -1109,132 +1304,419 @@
           null,
           1,
           null,
+          4,
+          null,
+          null,
+          4,
+          null,
+          null,
+          1,
+          2,
+          0,
+          null,
+          2,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/application_helper.rb": {
+        "lines": [
+          1,
+          1,
+          4,
+          4,
+          null,
+          null,
+          4,
+          null,
+          4,
+          null,
+          null,
+          4,
+          4,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          4,
+          null,
+          null,
+          null,
+          1,
+          7,
+          7,
+          null,
+          null,
+          7,
+          null,
+          null,
+          7,
+          7,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          7,
+          null,
+          null,
+          1,
+          14,
+          14,
+          14,
+          14,
+          null,
+          14,
+          null,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/administrator_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/alternatives_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/course_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/course_student_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/home_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/mailbox_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/message_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/professor_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/professors_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/question_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/request_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/review_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/sections_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/student_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/students_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/test_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/helpers/test_historials_helper.rb": {
+        "lines": [
+          1,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/controllers/professors/registrations_controller.rb": {
+        "lines": [
+          null,
+          null,
+          1,
+          null,
+          null,
+          1,
+          1,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/controllers/concerns/authorizations.rb": {
+        "lines": [
+          1,
+          1,
           0,
           null,
           null,
-          0,
-          null,
-          null,
           1,
-          0,
-          0,
-          null,
-          0,
-          null,
+          4,
+          2,
           null,
           null,
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/application_helper.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/controllers/home_controller.rb": {
         "lines": [
           1,
+          1,
+          null,
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/administrator_helper.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/controllers/students/registrations_controller.rb": {
         "lines": [
+          null,
+          null,
           1,
+          null,
+          null,
+          null,
+          1,
+          1,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/alternatives_helper.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/controllers/professors/sessions_controller.rb": {
         "lines": [
+          null,
+          null,
           1,
+          null,
+          1,
+          1,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/course_helper.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/controllers/students/sessions_controller.rb": {
         "lines": [
+          null,
+          null,
           1,
+          null,
+          null,
+          1,
+          1,
+          null,
+          1,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/course_student_helper.rb": {
-        "lines": [
-          1,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/home_helper.rb": {
-        "lines": [
-          1,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/mailbox_helper.rb": {
-        "lines": [
-          1,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/message_helper.rb": {
-        "lines": [
-          1,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/professor_helper.rb": {
-        "lines": [
-          1,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/professors_helper.rb": {
-        "lines": [
-          1,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/question_helper.rb": {
-        "lines": [
-          1,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/request_helper.rb": {
-        "lines": [
-          1,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/review_helper.rb": {
-        "lines": [
-          1,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/sections_helper.rb": {
-        "lines": [
-          1,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/student_helper.rb": {
-        "lines": [
-          1,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/students_helper.rb": {
-        "lines": [
-          1,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/test_helper.rb": {
-        "lines": [
-          1,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/helpers/test_historials_helper.rb": {
-        "lines": [
-          1,
-          null
-        ]
-      },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/controllers/students_controller.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/controllers/students_controller.rb": {
         "lines": [
           1,
           null,
@@ -1268,7 +1750,7 @@
           null
         ]
       },
-      "/mnt/c/Users/ejsc4/OneDrive/Escritorio/Software/Proyecto/2024-2-grupo-71/app/controllers/professors_controller.rb": {
+      "/home/gonza/CODE/Tareas/IngSoftware/2024-2-grupo-71/app/controllers/professors_controller.rb": {
         "lines": [
           1,
           null,
@@ -1303,7 +1785,7 @@
         ]
       }
     },
-    "timestamp": 1729865469
+    "timestamp": 1729901781
   },
   "Unit Tests": {
     "coverage": {
