@@ -10,4 +10,4 @@ Contraseña: nomegustanloszombies
 
 Se redirigirá a:
 
-pzcourses.onrender.com/administrators/panel
+https://pzcourses.onrender.com/administrators/panel
