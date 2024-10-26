@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Administrators::ConfirmationsController < Devise::ConfirmationsController
+  include Authorizations
+  before_action :block_total_access
   # GET /resource/confirmation/new
   # def new
   #   super
