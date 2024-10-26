@@ -1,0 +1,8 @@
+
+.edit_div {
+  display: grid;
+  text-align: center;
+  justify-content: center;
+  background: linear-gradient(green, red);
+  padding-top: 10vh;
+}

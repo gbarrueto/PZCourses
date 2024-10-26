@@ -1,0 +1,28 @@
+<div id="student_courses">
+  <h1> Estudiantes pertenecientes a cursos </h1>
+  <%= link_to 'Volver' , administrator_panel_path, class: "btn btn-primary" %>
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Curso</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @student_courses.each do |sc| %>
+        <% student = Student.find(sc.student_id) %>
+        <% course = Course.find(sc.course_id) %>
+        <tr>
+            <td><%= sc.id %></td>
+            <td><%= student.name %></td>
+            <td><%= course.title %></td>
+          <td>
+            <%= link_to 'Eliminar', destroy_student_course_path(sc), class: "btn btn-danger", data: {turbo_method: :delete, turbo_confirm: "¿Estás seguro que deseas eliminar a #{student.name} del curso?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>  
+</div>

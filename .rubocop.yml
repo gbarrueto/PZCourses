@@ -53,7 +53,7 @@ Naming/AsciiIdentifiers:
   Enabled: true
 Naming/BlockParameterName:
   Enabled: true
-  MinNameLength: 2
+  MinNameLength: 1
 Naming/VariableName:
   Enabled: true
 

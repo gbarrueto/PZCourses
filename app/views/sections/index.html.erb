@@ -1,0 +1,108 @@
+
+<style>
+
+.title-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.section-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.section-container {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.section-files {
+  margin-top: 10px;
+  align-self: center;
+  min-width: 40vw;
+  max-width: 80vw;
+}
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.styled-table th {
+  background-color: #009879;
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.styled-table .files-filename {
+  padding: 10px;
+  border-bottom: 1px solid #f2f2f2;
+  text-align: left;
+}
+
+.styled-table .files-download {
+  padding: 10px;
+  border-bottom: 1px solid #f2f2f2;
+  text-align: right;
+}
+
+</style>
+<div class = "title-container">
+  <h2>Material de estudio para el curso</h2>
+  <div class = "title-buttons">
+    <%= link_to "Volver", @course, class: "btn btn-primary" %>
+    <%if current_professor %>
+      <%= link_to "Agregar sección", new_course_section_path(@course), class: "btn btn-primary" %>
+    <% end %>
+  </div>
+</div>
+
+<% if @sections.empty? %>
+  <p>Aún no hay secciones en este curso. Comúnicate con <%= @course.professor.name %> para que suba material de estudio.</p>
+<% end %>
+
+<% @sections.each do |section| %>
+  <div class="section-container">
+    <div class="section-header">
+      <h3><%= section.title %></h3>
+      <% if current_professor %>
+        <div class="section-actions">
+          <!-- Edit section -->
+          <%= link_to "Subir material", edit_course_section_path(@course, section), class: "btn btn-primary" %>
+          <%= link_to "Eliminar", course_section_path(@course, section), data: { turbo_method: :delete, turbo_confirm: "¿Estás seguro que deseas eliminar esta sección?" }, class: "btn btn-danger" %>
+        </div>
+      <% end %>
+    </div>
+    <div class="section-files">
+    <%if section.files.empty? %>
+      <p>Aún no hay archivos en esta sección</p>
+    <%else%>  
+      <table class="styled-table">
+        <tbody>
+          <% section.files.each do |file| %>
+            <tr>
+            <td class = "files-filename"><%= file.filename %></td>
+            <td class = "files-download"><%= link_to "Descargar", url_for(file), class: "btn btn-primary", download: true %></td>
+            <% if current_professor %>
+            <td class = "delete-file"><%= link_to "Eliminar", destroy_file_course_section_path(@course, section, file.id) , data: { turbo_method: :delete, turbo_confirm: "¿Estás seguro que deseas eliminar este archivo?" }, class: "btn btn-danger" %></td>
+            <% end %>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+  </div>
+<% end %>
+    

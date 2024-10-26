@@ -1,12 +1,13 @@
 class CourseStudentsController < ApplicationController
   # Este controlador es para estudiantes que pertenecen a un curso
 
-  # El estudiante debe estar autenticado para ver sus cursos
-  before_action :authenticate_student!, only: [:index, :destroy]
+  # El estudiante debe estar autenticado para ver sus cursos o abandonar un curso
+  before_action :authenticate_student!, only: [:index , :destroy]
 
-  # Solo el profesor puede aceptar o rechazar a un estudiante, asi como eliminarlo
+  # Solo el profesor puede aceptar o rechazar a un estudiante
 
   before_action :authenticate_professor!, only: [:create]
+
 
   # GET /course_students
   def index
@@ -48,7 +49,6 @@ class CourseStudentsController < ApplicationController
       @course_student.destroy
     end
   end
-
   
   private
   def course_student_params

@@ -1,0 +1,57 @@
+<style>
+  .form_div {
+    width: 60vw;
+  }
+
+  .field {
+    display: grid;
+    row-gap: 1vh;
+    border-bottom: 1px solid white;
+    padding-top: 5vh;
+  }
+
+  .field label {
+    color: white;
+  }
+</style>
+
+
+<% if student_signed_in? %>
+  <% update_path = update_student_profile_path %>
+<% else %>
+  <% update_path = update_professor_profile_path %>
+<% end %>
+
+<div class="form_div">
+  <%= form_with(model: @user, url: update_path, method: :patch, local: true) do |f| %>
+
+  <div class="field">
+    <%= f.label :name, "Nombre" %><br/>
+    <%= f.text_field :name %>
+  </div>
+  
+  <div class="field">
+    <%= f.label :description, "Descripción" %><br/>
+    <%= f.text_area :description %>
+  </div>
+
+  <div class="field">
+    <%= f.label :profile_image, "Imagen de perfil" %><br/>
+    <%= f.file_field :profile_image %>
+  </div>
+  
+  <div class="field">
+    <%= f.label :phone, "Teléfono" %><br/>
+    <%= f.text_field :phone %>
+  </div>
+
+  <div class="field">
+    <%= f.label :email, "Email" %><br/>
+    <%= f.text_field :email %>
+  </div>
+
+  <div class="actions">
+    <%= f.submit "Guardar", class: 'button' %>
+  </div>
+<% end %>
+</div>

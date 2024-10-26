@@ -1,0 +1,30 @@
+<div id="profesors">
+  <h1> Reviews </h1>
+  <%= link_to 'Volver' , administrator_panel_path, class: "btn btn-primary" %>
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>Autor</th>
+        <th>Curso</th>
+        <th>Calificacion</th>
+        <th>Comentario</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @reviews.each do |review| %>
+        <% student = Student.find(review.student_id) %>
+        <%course = Course.find(review.course_id)%>
+        <tr>
+            <td><%= student.name %></td>
+            <td><%= course.title %></td>
+            <td><%= review.calification %></td>
+            <td><%= review.body %></td>
+        <td>
+            <%= link_to 'Eliminar', destroy_review_path(review), class: "btn btn-danger", data: {turbo_method: :delete, turbo_confirm: "¿Estás seguro que deseas eliminar esta review?" } %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>  
+</div>

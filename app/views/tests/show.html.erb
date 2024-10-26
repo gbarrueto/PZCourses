@@ -1,33 +1,78 @@
-<h1>Evaluación: <%= @test.name %></h1>
+<% if current_student %>
+  <!-- Contenido para Estudiante -->
+  <h1>Evaluación: <%= @test.name %></h1>
 
-<div style="margin-top: 20px;">
-  <h2>Detalles de la evaluacion:</h2>
-  <table class="styled-table">
-    <tr>
-      <td><b>Título:</b></td>
-      <td><%= @test.name %></td>
-    </tr>
-    <tr>
-      <td><b>Cantidad de preguntas:</b></td>
-      <td><%= @test.questions_amount %></td>
-    </tr>
-  </table>
+  <div style="margin-top: 20px;">
+    <h2>Detalles de la evaluación:</h2>
+    <table class="styled-table">
+      <tr>
+        <td><b>Título:</b></td>
+        <td><%= @test.name %></td>
+      </tr>
+      <tr>
+        <td><b>Cantidad de preguntas:</b></td>
+        <td><%= @test.questions_amount %></td>
+      </tr>
+    </table>
 
-  <h2 style="margin-top: 40px;">Preguntas</h2>
-
-  <% @questions.each do |question| %>
-    <div class="question" style="margin-top: 20px;">
-      <h3><%= question.body %></h3>
-      <ul>
-        <% question.alternatives.each do |alternative| %>
-          <li>
-            <%= alternative.body %>
-            <% if alternative.correct? %>
-              <span style="color: green;">(Correcta)</span>
-            <% end %>
-          </li>
+    <h2 style="margin-top: 40px;">Intentos realizados:</h2>
+    <table class="styled-table">
+      <thead>
+        <tr>
+          <th>Número de Intento</th>
+          <th>Preguntas Correctas</th>
+          <th>Preguntas Incorrectas</th>
+          <th>Detalles</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @test_historials.each_with_index do |historial, index| %>
+          <tr>
+            <td><%= index + 1 %></td>
+            <td><%= historial.correct_questions %></td>
+            <td><%= historial.total_questions - historial.correct_questions %></td>
+            <td><%= link_to 'Ver Detalles', test_historial_path(historial), class: "btn btn-primary" %></td>
+          </tr>
         <% end %>
-      </ul>
-    </div>
-  <% end %>
-</div>
+      </tbody>
+    </table>
+
+    <h2 style="margin-top: 40px;">¡Recuerda visualizar la retroalimentación!</h2>
+
+<% elsif current_professor || current_administrator %>
+  <!-- Contenido para Profesor -->
+  <h1>Evaluación: <%= @test.name %></h1>
+
+  <div style="margin-top: 20px;">
+    <h2>Detalles de la evaluación:</h2>
+    <table class="styled-table">
+      <tr>
+        <td><b>Título:</b></td>
+        <td><%= @test.name %></td>
+      </tr>
+      <tr>
+        <td><b>Cantidad de preguntas:</b></td>
+        <td><%= @test.questions_amount %></td>
+      </tr>
+    </table>
+
+    <h2 style="margin-top: 40px;">Preguntas</h2>
+
+    <% @questions.each do |question| %>
+      <div class="question" style="margin-top: 20px;">
+        <h3><%= question.body %></h3>
+        <ul>
+          <% question.alternatives.each do |alternative| %>
+            <li>
+              <%= alternative.body %>
+              <% if alternative.correct? %>
+                <span style="color: green;">(Correcta)</span>
+              <% end %>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+  </div>
+
+<% end %>

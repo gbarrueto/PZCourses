@@ -5,20 +5,20 @@
         "header article article"
         "footer footer footer";
     grid-template-rows: 80px 1fr 70px;  
-    grid-template-columns: 20% 1fr 15%;
+    grid-template-columns: 10% 1fr;
     grid-row-gap: 10px;
     grid-column-gap: 10px;
     height: 100vh;
     margin: 0;
 }  
-header, footer, article, nav, div {
+header, footer, article, nav div {
     padding: 1.2em;
 }
 
 .course_body #pageHeader {
     grid-area: header;
     background-color: blue;
-    width: 50%;
+    width: 100%;
 }
 .course_body #pageFooter {
     grid-area: footer;
@@ -46,6 +46,7 @@ header, footer, article, nav, div {
   /* Navbar items */
   .course_body #mainNav .nav-item {
     transition: .3s;
+    align-content: center;
   }
   .course_body #mainNav .nav-item:hover {
     transform: scale(1.1);
@@ -64,7 +65,7 @@ header, footer, article, nav, div {
         "nav"
         "footer";
       grid-template-rows: 80px 1fr 70px 1fr 70px;  
-      grid-template-columns: 1fr;
+      grid-template-columns: 10% 1fr 15%;
    }
   }
   .course_body .styled-table {
@@ -158,7 +159,7 @@ header, footer, article, nav, div {
 
   .course_body form {
 	width: 100%;
-	max-width: 28rem;
+	max-width: 40rem;    /* acota el texto */
 }
 
 
@@ -231,3 +232,141 @@ header, footer, article, nav, div {
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
     z-index: 100;
   }
+
+  .result-summary {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+  }
+  
+  .feedback-list {
+    margin-top: 20px;
+  }
+  
+  .question-feedback {
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #ffffff;
+  }
+  
+  .correct {
+    color: green;
+    font-weight: bold;
+  }
+  
+  .incorrect {
+    color: red;
+    font-weight: bold;
+  }
+  
+  .feedback {
+    color: #6c757d;
+  }
+
+/* General Styles */
+.form-actions, .centered-button {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.course-inputs, .test-section, .question-section, .alternative-section {
+  padding: 20px;
+  border: 1px solid #dddddd;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.course-inputs {
+  background-color: #f9f9f9;
+  width: 60vw;
+}
+
+#title-input {
+  width: 30vw;
+}
+
+#classtype-input {
+  width: 30vw;
+}
+
+
+.test-section {
+  /* background-color: #f0f8ff; */
+  width: 60vw;
+}
+
+.question-section {
+  /* background-color: #f5f5f5; */
+}
+
+.alternative-section {
+  /* background-color: #e6f7ff; */
+}
+
+/* Header Styling */
+.test-header, .question-header, .alternative {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  /* justify-content: space-between; */
+  padding-bottom: 10px;
+  border-bottom: 1px solid #000;
+}
+
+textarea[name="course[description]"] {
+  height: 200px; 
+  width: 525px; 
+  resize: vertical;
+}
+
+/* Input Styling */
+#title-input, #description-input, #classtype-input {
+  margin-bottom: 15px;
+}
+
+.submit-button {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.submit-button:hover {
+  background-color: #45a049;
+}
+
+/* Button Styles */
+.btn {
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+}
+
+.btn-tertiary {
+  background-color: #17a2b8;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+}

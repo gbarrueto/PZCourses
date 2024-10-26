@@ -2,8 +2,8 @@ require 'date'
 
 class CoursesController < ApplicationController
 
-  before_action :authenticate_professor!, only: [:new, :create, :edit, :update, :destroy]
-  before_action :authorize_professor, only: [:edit, :update, :destroy]
+  before_action :authenticate_professor! , only: [:new, :create, :edit, :update]
+  before_action :authorize_professor, only: [:edit, :update]
   # GET /courses
   def index
     @courses = Course.all
@@ -12,6 +12,8 @@ class CoursesController < ApplicationController
   # GET /courses/1
   def show
     @course = Course.find(params[:id])
+    @chat = Chat.find_by(course: @course)
+    @messages = Message.where(chat: @chat)
   end
 
   # GET /courses/new
@@ -30,6 +32,8 @@ class CoursesController < ApplicationController
     @course.people_amount = 0
     logger.info "Course Parameters: #{course_params.inspect}"
     if @course.save
+      Mailbox.new(course_id: @course.id).save
+      Chat.new(course_id: @course.id).save
       logger.info "redirect"
 
       redirect_to course_url(@course), notice: "The course and the test have been successfully created."
@@ -47,7 +51,7 @@ class CoursesController < ApplicationController
   def update
     @course = Course.find(params[:id])
     if @course.update(course_params)
-      redirect_to course_url(@course), notice: "Course was successfully updated."
+      redirect_to course_url(@course), notice: "El curso fue actualizado satisfactoriamente."
     else
       render :edit, status: :unprocessable_entity 
     end
@@ -57,18 +61,20 @@ class CoursesController < ApplicationController
   def destroy
     @course = Course.find(params[:id])
     @course.destroy
-    redirect_to course_url, notice: "Course was successfully destroyed."
   end
+
+
+  private
 
   def authorize_professor
     @course = Course.find(params[:id])
     unless current_professor == @course.professor
-      redirect_to course_url(@course), notice: "You are not authorized to perform this action."
+      redirect_to course_url(@course), alert: "Sólo puedes editar tus propios cursos."
     end
   end
-  
 
-  private
+
+
   def course_params
     params.require(:course).permit(:professor_id, :description, :title, :people_amount, :date, :class_type, :questions_quizz, 
                                    tests_attributes: [:id, :name, :questions_amount, :_destroy, 

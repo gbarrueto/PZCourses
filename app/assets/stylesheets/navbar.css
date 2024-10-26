@@ -2,6 +2,7 @@
 /* Logo */
 .navbar-brand {
   transition: 0.3s;
+  display: flex;
 }
 
 .navbar-brand:hover {
@@ -12,9 +13,16 @@
   transition: .3s;
 }
 
+/* Navbar messages */
+
+.navbar-messages {
+  width: 25%;
+}
+
 /* Navbar items */
 .nav-item {
   transition: .3s;
+  align-content: center;
 }
 
 .nav-item:hover {

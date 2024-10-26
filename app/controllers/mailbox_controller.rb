@@ -1,2 +1,0 @@
-class MailboxController < ApplicationController
-end

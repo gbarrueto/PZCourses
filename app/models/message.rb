@@ -1,6 +1,7 @@
 class Message < ApplicationRecord
-  belongs_to :mailbox
-  belongs_to :student
+  belongs_to :mailbox, optional: true
+  belongs_to :chat, optional: true
+  belongs_to :user, polymorphic: true
 
-  validates :body, length: { maximum: 500 }
+  validates :body, length: { maximum: 1000 }
 end

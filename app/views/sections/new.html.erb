@@ -1,0 +1,29 @@
+<h2> Crear nueva sección </h2>
+<%= form_with(model: @section, url: course_sections_path(@course), local: true) do |f| %>
+<div class="form_div">
+
+  <% if @section.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@section.errors.count, "error") %> impidió que la sección se guardara:</h2>
+      <ul>
+        <% @section.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :title, "Titulo" %><br/>
+    <%= f.text_field :title %>
+  </div>
+    <div class="field">
+    <%= f.label :files, "Material inicial" %><br/>
+    <%= f.file_field :files, multiple: true %>
+  </div>
+  <div class="actions">
+    <%= f.submit "Guardar", class: 'button' %>
+    <%= link_to "Cancelar", course_sections_path(@course), class: 'button' %>
+  </div>
+  <% end %>
+</div>

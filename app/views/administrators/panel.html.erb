@@ -1,0 +1,25 @@
+<h1>Panel de Administración</h1>
+<h2>Bienvenido <%= current_administrator.name %></h2>
+<!-- Botones para navegar a las secciones de Cursos, Alumnos y Profesores -->
+<div class="admin-buttons">
+  <%= link_to 'Cursos', administrator_courses_path, class: "btn btn-primary" %>
+  <%= link_to 'Alumnos', administrator_students_path, class: "btn btn-primary" %>
+  <%= link_to 'Profesores', administrator_professors_path, class: "btn btn-primary" %>
+  <%= link_to 'Reviews', administrator_reviews_path, class: "btn btn-primary"%>
+  <%= link_to 'Secciones', administrator_sections_path, class: "btn btn-primary" %>
+  <%= link_to 'Alumnos en cursos', administrator_student_courses_path, class: "btn btn-primary" %>
+</div>
+
+<style>
+  .admin-buttons {
+    margin-top: 20px;
+  }
+
+  .admin-buttons .btn {
+    display: block;
+    width: 200px;
+    margin-bottom: 10px;
+    padding: 10px;
+    text-align: center;
+  }
+</style>

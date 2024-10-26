@@ -1,78 +1,37 @@
-<script>
-  if (!window.location.hash) {
-    window.location = window.location + '#loaded';
-    window.location.reload();
-  }
-</script>
+<%= simple_form_for(@course) do |f| %>
+  <%= f.error_notification %>
 
-<%= form_with(model: @course, local: true) do |f| %>
 
-  <h4>Curso</h4>
-  
-  <!-- Campos para Course -->
-  <div>
-    <%= f.label :title, "Título" %>
-    <%= f.text_field :title %>
+  <div class='course-inputs'>
+    <h1>Curso</h1>
+
+    <div id='title-input'>
+      <%= f.input :title %>
+    </div>
+
+    <div id='description-input'>
+      <%= f.input :description, as: :text, label: "Descripción" %>
+    </div>
+
+    <div id='classtype-input'>
+      <%= f.input :class_type, collection: Course::CLASS_TYPES, label: "Formato", prompt: "Seleccione una modalidad" %>
+    </div>
+
+    <div id='btn-Test' class="centered-button">
+      <%= link_to_add_test 'Agregar Evaluación', f, :tests, class: 'btn btn-primary' %>
+    </div>
+
   </div>
 
-  <!-- Descripcion del curso -->
-
-  <div>
-    <%= f.label :description, "Descripción" %>
-    <%= f.text_area :description %>
-
-  <!-- Seleccion de modalidad -->
-  <div>
-    <%= f.label :class_type, "Formato" %>
-    <%= f.select :class_type, Course::CLASS_TYPES %>
-  
-  <!-- Tests -->
-  <div id="tests">
-    <%= f.fields_for :tests do |test_fields| %>
-      <div class="test-fields">
-        <h4>Evaluación</h4>
-        <%= test_fields.label :name, "Nombre" %>
-        <%= test_fields.text_field :name %>
-
-        <!-- Preguntas -->
-        <div class="questions">
-          <%= test_fields.fields_for :questions do |question_fields| %>
-            <div class="question-fields">
-              <%= question_fields.label :body, "Pregunta" %>
-              <%= question_fields.text_field :body %>
-
-              <!-- Alternativas -->
-              <div class="alternatives">
-                <%= question_fields.fields_for :alternatives do |alternative_fields| %>
-                  <div class="alternative-fields">
-                    <%= alternative_fields.label :body, "Alternativa" %>
-                    <%= alternative_fields.text_field :body %>
-                    <div style= "display: flex; align-items: center;">
-                      <%= alternative_fields.label :correct, "¿Es correcta?", style: "margin-left: 5px;" %>
-                      <%= alternative_fields.check_box :correct, {}, true, false %>
-
-                      <button type="button" class="remove-alternative">Remover alternativa</button>
-                    </div>
-                  </div>
-                <% end %>
-              </div>
-
-              <button type="button" class="add-alternative">Añadir alternativa</button>
-              <button type="button" class="remove-question">Remover pregunta</button>
-            </div>
-          <% end %>
-        </div>
-
-        <button type="button" class="add-question">Añadir pregunta</button>
-        <button type="button" class="remove-test">Remover evaluación</button>
-      </div>
+  <div class="fields">
+    <%= f.simple_fields_for :tests do |builder| %>
+      <%= render 'test', f: builder %>
     <% end %>
   </div>
 
-  <button type="button" id="add-test">Añadir evaluación</button>
-
-  <%= f.submit "Guardar curso" %>
-
+  <div class="form-actions centered-button">
+    <%= f.button :submit, class: 'submit-button' %>
+  </div>
 <% end %>
+<%= javascript_include_tag 'custom_fields', defer: true %>
 
-<%= javascript_include_tag "dynamic_fields" %>

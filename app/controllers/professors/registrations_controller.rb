@@ -3,18 +3,10 @@
 class Professors::RegistrationsController < Devise::RegistrationsController
   # before_action :configure_sign_up_params, only: [:create]
   # before_action :configure_account_update_params, only: [:update]
+  include Authorizations
+  before_action :no_one_logged, only: [:new, :create]
 
   layout 'reg_session'
-
-  before_action :check_student_signed_in, only: [:new, :create]
-
-  private
-
-  def check_student_signed_in
-    if student_signed_in?
-      redirect_to root_path, alert: "Ya estás registrado como Alumno. Cierra sesión primero para registrarte como Profesor."
-    end
-  end
 
   # GET /resource/sign_up
   # def new

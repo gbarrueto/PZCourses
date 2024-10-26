@@ -39,3 +39,11 @@ bin/render-build.sh
 # Ignore schema
 
 db/schema.rb
+
+# Ignore coverage files
+
+coverage/.last_run.json
+coverage/.resultset.json
+coverage/.resultset.json.lock
+coverage/index.html
+
