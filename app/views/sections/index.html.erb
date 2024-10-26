@@ -68,6 +68,10 @@
   </div>
 </div>
 
+<% if @sections.empty? %>
+  <p>Aún no hay secciones en este curso. Comúnicate con <%= @course.professor.name %> para que suba material de estudio.</p>
+<% end %>
+
 <% @sections.each do |section| %>
   <div class="section-container">
     <div class="section-header">
