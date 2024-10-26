@@ -4,13 +4,13 @@ class Administrators::RegistrationsController < Devise::RegistrationsController
   # before_action :configure_sign_up_params, only: [:create]
   # before_action :configure_account_update_params, only: [:update]
   include Authorizations
-  before_action :block_total_access
+  before_action :block_total_access, only: [:new]
   layout 'reg_session'
 
   # GET /resource/sign_up
-  # def new
-  #   super
-  # end
+  #def new
+  #  super
+  #end
 
   # POST /resource
   # def create

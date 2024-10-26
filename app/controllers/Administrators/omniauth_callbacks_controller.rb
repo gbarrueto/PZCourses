@@ -1,6 +1,11 @@
 # frozen_string_literal: true
 
 class Administrators::OmniauthCallbacksController < Devise::OmniauthCallbacksController
+  include Authorizations
+  before_action :block_total_access
+
+  # More info at:
+  
   # You should configure your model like this:
   # devise :omniauthable, omniauth_providers: [:twitter]
 

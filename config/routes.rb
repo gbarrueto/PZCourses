@@ -85,7 +85,11 @@ Rails.application.routes.draw do
   # resources :students
  
   devise_for :administrators, skip: [:mailer, :confirmations], controllers: {
-    sessions: 'administrators/sessions'
+    sessions: 'administrators/sessions',
+    registrations: 'administrators/registrations',
+    passwords: 'administrators/passwords',
+    confirmations: 'administrators/confirmations',
+    unlocks: 'administrators/unlocks'
   }
 
 end
