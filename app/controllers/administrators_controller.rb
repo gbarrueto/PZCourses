@@ -58,7 +58,7 @@ class AdministratorsController < ApplicationController
     @course = Course.find(params[:id])
     @course.destroy
     redirect_to administrator_courses_path
-    notice = "Course was successfully deleted."
+    "Course was successfully deleted."
   end
 
   def destroy_review

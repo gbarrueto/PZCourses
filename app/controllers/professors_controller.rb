@@ -3,11 +3,11 @@ class ProfessorsController < ApplicationController
   before_action :authenticate_professor!, only: [:profile, :courses, :edit, :update]
   
   def profile
-      @user = Professor.find(current_professor.id)
+    @user = Professor.find(current_professor.id)
   end
 
   def courses
-      @courses = Course.where(professor_id: current_professor.id).all
+    @courses = Course.where(professor_id: current_professor.id).all
   end
 
   def edit

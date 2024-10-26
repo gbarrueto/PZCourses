@@ -8,7 +8,6 @@ class SectionsController < ApplicationController
 
 
   def index
-
     @course = Course.find(params[:course_id])
     @sections = Section.where(course_id: @course.id).all
   end

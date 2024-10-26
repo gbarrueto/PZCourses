@@ -13,17 +13,14 @@ class MailboxesController < ApplicationController
 
 
   def authenticate_user
-
     if professor_signed_in? or student_signed_in?
       return true
     else
       return false
     end
-
   end
 
   def authorize_user
-
     if authenticate_user
       @course = Course.find(Mailbox.find(params[:id]).course_id)
   

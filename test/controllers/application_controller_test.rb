@@ -11,7 +11,8 @@ class ApplicationControllerTest < ActionDispatch::IntegrationTest
   end
   
   test "should permit name and phone parameters for professor sign up" do
-    post professor_registration_path, params: { professor: { email: "professor_test@example.com", password: "password", name: "Professor_test", phone: "56923456788" } }
+    post professor_registration_path, 
+         params: { professor: { email: "professor_test@example.com", password: "password", name: "Professor_test", phone: "56923456788" } }
     assert_response :redirect
     follow_redirect!
     assert_equal root_path, path

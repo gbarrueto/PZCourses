@@ -6,7 +6,7 @@ module ApplicationHelper
     # Crea una nueva pregunta al crear un nuevo test
     new_question = new_object.questions.build
     # Crea una nueva alternativa para la pregunta
-    new_alternative = new_question.alternatives.build
+    new_question.alternatives.build
 
     # Construye los campos para el test, la pregunta y la alternativa
     fields = f.simple_fields_for(association, new_object, child_index: id) do |builder|
@@ -28,7 +28,7 @@ module ApplicationHelper
     id = new_object.object_id
 
     # Crea una nueva alternativa al crear una nueva pregunta
-    new_alternative = new_object.alternatives.build
+    new_object.alternatives.build
 
     # Construye los campos para la pregunta y la alternativa
     fields = f.simple_fields_for(association, new_object, child_index: id) do |builder|
