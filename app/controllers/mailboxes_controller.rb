@@ -26,13 +26,16 @@ class MailboxesController < ApplicationController
   
       if professor_signed_in?
         unless current_professor == @course.professor
-          redirect_to courses_path, notice: "You are not authorized to perform this action."
+          redirect_to courses_path, alert: "Solo puedes ver los anuncios de tu curso."
         end
       elsif student_signed_in?
         unless CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?
-          redirect_to courses_path, notice: "You are not authorized to perform this action."
+          redirect_to courses_path, alert: "Solo puedes ver los anuncios de tu curso."
         end
       end
+
+    else
+      redirect_to root_path, alert: 'No estás autorizado para realizar esta acción.'
     end
     
   end
