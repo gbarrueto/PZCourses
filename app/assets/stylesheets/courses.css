@@ -285,6 +285,15 @@ header, footer, article, nav div {
   width: 60vw;
 }
 
+#title-input {
+  width: 30vw;
+}
+
+#classtype-input {
+  width: 30vw;
+}
+
+
 .test-section {
   /* background-color: #f0f8ff; */
   width: 60vw;
