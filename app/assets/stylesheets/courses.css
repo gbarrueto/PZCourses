@@ -354,7 +354,7 @@ textarea[name="course[description]"] {
 }
 
 .card a {
-  /* min-height: 30vw; */
+  height: 100%;
   overflow: hidden;
 }
 
