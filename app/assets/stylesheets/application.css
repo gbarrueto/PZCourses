@@ -1,14 +1,23 @@
 
 :root {
-  /* General colors */
+  
+
+  /* General parameters */
   --main-background-color: #0d191f;
   --font-general-color: white;
+  --button-background: #91873c;
 
-  /* Navbar colors */
+  /* Navbar parameters */
   --navbar-font-color: white;
   --navbar-hover-font-color: white;
   --navbar-border-color: #400000;
   --navbar-effect-color: #400000;
+  --navbar-hover-backgound-image: url('blood1.png');
+
+  /* Home containers parameters */
+  --welcome-background-image: url('blood2.png');
+  --col-4-backgound-color: #646464;
+  --container-row-height: 15vw;
 }
 
 body {
@@ -19,4 +28,11 @@ body {
 
 h1 {
   font-size: 3.5vw;
+}
+
+/* Overwrite bootsrap parameters */
+.btn-primary {
+  --bs-btn-color: var(--font-general-color);
+  --bs-btn-bg: var(--button-background);
+  --bs-btn-border-color: var(--button-background);
 }

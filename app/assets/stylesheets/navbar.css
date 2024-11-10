@@ -44,7 +44,7 @@
 }
 
 .nav-item:hover {
-  background: url('https://projectzomboid.com/blog/content/themes/rw-project-zomboid/assets/images/blood-large.png');
+  background: var(--navbar-hover-backgound-image);
   background-size: contain;
   background-position: center center;
   background-repeat: no-repeat;
@@ -90,6 +90,13 @@
   text-align: left; /* Alinear texto a la izquierda */
   cursor: pointer; /* Cambiar el cursor a pointer */
   transition: color 0.3s; /* Suavizar la transición del color */
+}
+
+#logout_button {
+  color: red;
+}
+#logout_button:hover {
+  background-image: none;
 }
 
 .bubble_button_1 {
