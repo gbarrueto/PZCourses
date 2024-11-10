@@ -8,6 +8,10 @@
   padding: 3.5vw, 0;
 }
 
+.navbar-nav {
+  --bs-nav-link-hover-color: var(--navbar-font-color);
+}
+
 /* Logo */
 .navbar-brand {
   color: var(--navbar-font-color);
@@ -16,6 +20,7 @@
 }
 
 .navbar-brand:hover {
+  color: var(--navbar-font-color);
   transform: scale(1.1);
 }
 .navbar-brand:active {

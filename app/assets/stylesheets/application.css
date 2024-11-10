@@ -6,6 +6,7 @@
 
   /* Navbar colors */
   --navbar-font-color: white;
+  --navbar-hover-font-color: white;
   --navbar-border-color: #400000;
   --navbar-effect-color: #400000;
 }
