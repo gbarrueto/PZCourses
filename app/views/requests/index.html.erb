@@ -1,4 +1,8 @@
 
+<%= content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'requests', "data-turbo-track": "reload" %>
+<% end %>
+
 <p style="color: green"><%= notice %></p>
 <div class="requests-body" style=" display: flex; flex-direction: column; text-align: center; ">
   <h1> Solicitudes </h1>
