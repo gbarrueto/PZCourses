@@ -1,11 +1,28 @@
 
+.navbar {
+  --bs-navbar-color: var(--navbar-font-color);
+
+  background: linear-gradient(0deg, var(--navbar-effect-color), transparent);
+  border-bottom: 1px solid var(--navbar-border-color);
+  height: 6vw;
+  padding: 3.5vw, 0;
+
+  font-size: 1.2vw;
+}
+
+.navbar-nav {
+  --bs-nav-link-hover-color: var(--navbar-font-color);
+}
+
 /* Logo */
 .navbar-brand {
+  color: var(--navbar-font-color);
   transition: 0.3s;
   display: flex;
 }
 
 .navbar-brand:hover {
+  color: var(--navbar-font-color);
   transform: scale(1.1);
 }
 .navbar-brand:active {
@@ -21,11 +38,16 @@
 
 /* Navbar items */
 .nav-item {
+  color: var(--navbar-font-color);
   transition: .3s;
   align-content: center;
 }
 
 .nav-item:hover {
+  background: var(--navbar-hover-backgound-image);
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
   transform: scale(1.1);
   transition: .3s;
 }
@@ -68,6 +90,13 @@
   text-align: left; /* Alinear texto a la izquierda */
   cursor: pointer; /* Cambiar el cursor a pointer */
   transition: color 0.3s; /* Suavizar la transición del color */
+}
+
+#logout_button {
+  color: red;
+}
+#logout_button:hover {
+  background-image: none;
 }
 
 .bubble_button_1 {

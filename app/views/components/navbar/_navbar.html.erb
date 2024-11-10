@@ -1,7 +1,8 @@
+
 <% if navbar_id == "profileNav" %>
   <% class_name = "navbar navbar-expand-lg"  %>
 <% else %>
-  <% class_name = "navbar navbar-expand-lg navbar-light bg-light" %>
+  <% class_name = "navbar navbar-expand-lg navbar-light" %>
 <% end %>
 
 <nav id="<%= navbar_id %>" class="<%= class_name %>">
@@ -28,7 +29,7 @@
             <a class="nav-link" href="<%= administrator_panel_path %>">Panel de Administración</a>
           </li>
           <li class="nav-item">
-            <%= button_to 'Desconectarse', destroy_administrator_session_path, method: :delete, class: 'btn btn-link nav-link', style: 'color: red;' %>
+            <%= button_to 'Desconectarse', destroy_administrator_session_path, method: :delete, id: 'logout_button', class: 'btn btn-link nav-link' %>
           </li>
         <%else%>
           <li class="nav-item">
@@ -61,7 +62,7 @@
             </li>
 
             <li class="nav-item">
-              <%= button_to 'Desconectarse', destroy_student_session_path, method: :delete, class: 'btn btn-link nav-link', style: 'color: red;' %>
+              <%= button_to 'Desconectarse', destroy_student_session_path, method: :delete, id: 'logout_button', class: 'btn btn-link nav-link' %>
             </li>
           <% elsif professor_signed_in? %>
           <li class="nav-item">
@@ -78,7 +79,7 @@
             </a>
           </li>
           <li class="nav-item">
-            <%= button_to 'Desconectarse', destroy_professor_session_path, method: :delete, class: 'btn btn-link nav-link', style: 'color: red;' %>
+            <%= button_to 'Desconectarse', destroy_professor_session_path, method: :delete, id: 'logout_button', class: 'btn btn-link nav-link' %>
           </li>
           <% end %>
 

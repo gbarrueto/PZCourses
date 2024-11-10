@@ -1,19 +1,38 @@
-/*
- * This is a manifest file that'll be compiled into application.css, which will include all the files
- * listed below.
- *
- * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
- * vendor/assets/stylesheets directory can be referenced here using a relative path.
- *
- * You're free to add application-wide styles to this file and they'll appear at the bottom of the
- * compiled file so the styles you add here take precedence over styles defined in any other CSS
- * files in this directory. Styles in this file should be added after the last require_* statement.
- * It is generally better to create a new file per style scope.
- *
- *= require_tree .
- *= require_self
- */
+
+:root {
+  
+
+  /* General parameters */
+  --main-background-color: #0d191f;
+  --font-general-color: white;
+  --button-background: #91873c;
+
+  /* Navbar parameters */
+  --navbar-font-color: white;
+  --navbar-hover-font-color: white;
+  --navbar-border-color: #400000;
+  --navbar-effect-color: #400000;
+  --navbar-hover-backgound-image: url('blood1.png');
+
+  /* Home containers parameters */
+  --welcome-background-image: url('blood2.png');
+  --col-4-backgound-color: #646464;
+  --container-row-height: 15vw;
+}
+
+body {
+  background-color: var(--main-background-color);
+
+  font-size: 1.5vw;
+}
+
 h1 {
-    color: rgb(52, 146, 222);
-    font-size: 5em;
+  font-size: 3.5vw;
+}
+
+/* Overwrite bootsrap parameters */
+.btn-primary {
+  --bs-btn-color: var(--font-general-color);
+  --bs-btn-bg: var(--button-background);
+  --bs-btn-border-color: var(--button-background);
 }
