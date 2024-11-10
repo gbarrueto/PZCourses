@@ -5,6 +5,8 @@
   <% class_name = "navbar navbar-expand-lg navbar-light" %>
 <% end %>
 
+<% session_modal_class = 'hidden' %>
+
 <nav id="<%= navbar_id %>" class="<%= class_name %>">
   <div class="container-fluid">
     <a class="navbar-brand" href="/">
@@ -33,20 +35,10 @@
           </li>
         <%else%>
           <li class="nav-item">
-            <a class="nav-link" href="#">Acerca de</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Contacto</a>
-          </li>
-
-          <li class="nav-item">
             <a class="nav-link" href="<%= courses_path %>">Cursos</a>
           </li>
 
           <% if student_signed_in? or professor_signed_in? %>
-          <li class="nav-item">
-            <a class="nav-link" href="#">Notificaciones</a>
-          </li>
 
           <% if student_signed_in? %>
             <li class="nav-item">
@@ -56,7 +48,7 @@
             <li class="nav-item">
               <a class="nav-link" style="text-align: center;" href="<%= student_profile_path %>">
                 <% if current_student.profile_image.representable? %>
-                  <%= image_tag current_student.profile_image.representation(resize_to_fit: [30, 30]) %>
+                  <%= image_tag current_student.profile_image.representation(resize_to_fit: [30, 30]), alt: "Mi Perfil" %>
                 <% end %>
               </a>
             </li>
@@ -74,7 +66,7 @@
           <li class="nav-item">
             <a class="nav-link" href="<%= professor_profile_path %>">
               <% if current_professor.profile_image.representable? %>
-                <%= image_tag current_professor.profile_image.representation(resize_to_fit: [30, 30]) %>
+                <%= image_tag current_professor.profile_image.representation(resize_to_fit: [30, 30]), alt: "Mi Perfil" %>
               <% end %>
             </a>
           </li>
@@ -84,17 +76,31 @@
           <% end %>
 
           <% else %>
+          <!-- Activar modal de opciones -->
           <li class="nav-item">
-            <button id="loginBtn" class="session_button">Iniciar Sesión</button>
+            <button id="loginBtn" class="session_button" data-bs-toggle="modal" data-bs-target="#optionsModal">Iniciar Sesión</button>
           </li>
           <li class="nav-item">
-            <button id="registerBtn" class="session_button">Registrarse</button>
+            <button id="registerBtn" class="session_button" data-bs-toggle="modal" data-bs-target="#optionsModal">Registrarse</button>
           </li>
-          <!-- Burbuja de opciones -->
+
+          <!-- Modal de opciones -->
           <% if !(professor_signed_in? or student_signed_in?)%>
-            <div id="optionsBubble" class="hidden">
-              <button id="studentLogin" onclick="window.location.href='/students/sign_in'" class="bubble_button_1">Alumno</button>
-              <button id="professorLogin" onclick="window.location.href='/professors/sign_in'" class="bubble_button_2">Profesor</button>
+            <div id="optionsModal" class="modal fade" tabindex="-1" role="dialog">
+              <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h5 class="modal-title">¿Tipo de usuario?</h5>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <div class="modal-footer">
+                    <button id="studentLogin" type="button" class="btn btn-primary" onclick="window.location.href='/students/sign_in'" data-bs-dismiss="modal">Alumno</button>
+                    <button id="professorLogin" type="button" class="btn btn-secondary" onclick="window.location.href='/professors/sign_in'" data-bs-dismiss="modal">Profesor</button>
+                  </div>
+                </div>
+              </div>
             </div>
           <% end %>
 
