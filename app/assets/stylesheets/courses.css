@@ -14,46 +14,18 @@
   padding: 1.2em;
 }
 
-.course_body #pageHeader {
+#mainCourses #pageHeader {
     grid-area: header;
     background-color: blue;
     width: 100%;
 }
-.course_body #pageFooter {
+#mainCourses #pageFooter {
     grid-area: footer;
     background-color: antiquewhite;
 }
-.course_body #mainArticle { 
+#mainCourses #mainArticle { 
     grid-area: article;      
 }
-/* Navbar */
-.course_body #mainNav { 
-    grid-area: nav; 
-    background-color: beige;
-  }
-  /* Logo */
-  .course_body #mainNav .navbar-brand {
-    transition: 0.3s;
-  }
-  .course_body #mainNav .navbar-brand:hover {
-    transform: scale(1.1);
-  }
-  .course_body #mainNav .navbar-brand:active {
-    transform: scale(0.9);
-    transition: .3s;
-  }
-  /* Navbar items */
-  .course_body #mainNav .nav-item {
-    transition: .3s;
-    align-content: center;
-  }
-  .course_body #mainNav .nav-item:hover {
-    transform: scale(1.1);
-    transition: .3s;
-  }
-  .course_body #mainNav .nav-item:active {
-    transform: scale(0.9);
-  }
 
 /* Stack the layout on small devices/viewports. */
 @media all and (max-width: 575px) {
@@ -67,7 +39,7 @@
       grid-template-columns: 10% 1fr 15%;
    }
   }
-  .course_body .styled-table {
+  #mainCourses .styled-table {
     border-collapse: collapse;
     margin: 25px 0;
     font-size: 0.9em;
@@ -76,37 +48,37 @@
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.15);
 }
 
-.course_body .styled-table thead tr {
+#mainCourses .styled-table thead tr {
     background-color: #009879;
     color: #ffffff;
     text-align: left;
 }
 
-.course_body .styled-table th,
-.course_body .styled-table td {
+#mainCourses .styled-table th,
+#mainCourses .styled-table td {
     padding: 12px 15px;
 }
 
-.course_body .styled-table tbody tr {
+#mainCourses .styled-table tbody tr {
     border-bottom: 1px solid #dddddd;
 }
 
-.course_body .styled-table tbody tr:nth-of-type(even) {
+#mainCourses .styled-table tbody tr:nth-of-type(even) {
     background-color: #f3f3f3;
 }
 
-.course_body .styled-table tbody tr:last-of-type {
+#mainCourses .styled-table tbody tr:last-of-type {
     border-bottom: 2px solid #009879;
 }
 
-.course_body .styled-table tbody tr.active-row {
+#mainCourses .styled-table tbody tr.active-row {
     font-weight: bold;
     color: #009879;
 }
 
 
 
-.course_body .button {
+#mainCourses .button {
   appearance: none;
   background-color: #009879;
   border: 1px solid rgba(27, 31, 35, .15);
@@ -130,7 +102,7 @@
   vertical-align: middle;
   white-space: nowrap;
 }
-.course_body .button-2 {
+#mainCourses .button-2 {
     appearance: none;
     background-color: red;
     border: 1px solid rgba(27, 31, 35, .15);
@@ -156,18 +128,18 @@
   }
 
 
-  .course_body form {
+  #mainCourses form {
 	width: 100%;
 	max-width: 40rem;    /* acota el texto */
 }
 
 
-.course_body label {
+#mainCourses label {
     display: block;
     width: max-content;
 }
 
-.course_body input {
+#mainCourses input {
 	color: inherit;
 	border: 2px solid #666;
 	padding: .5rem;
@@ -176,17 +148,17 @@
 	border-radius: .25rem;
 }
 
-.course_body .hidden {
+#mainCourses .hidden {
 
     display: none;
     
   }
   
- .course_body .btn:hover #optionsBubble {
+ #mainCourses .btn:hover #optionsBubble {
     display: flex; /* Mostramos la burbuja al hacer hover */
   }
   
-.course_body .session_button {
+#mainCourses .session_button {
     margin: 3px 15px;
     padding: 5px;
     font-size: 16px;
@@ -198,7 +170,7 @@
     transition: color 0.3s; /* Suavizar la transición del color */
   }
   
-.course_body .bubble_button_1 {
+#mainCourses .bubble_button_1 {
     border: 1px solid #ccc;
     border-radius: 6px;
     padding: 10px;
@@ -208,7 +180,7 @@
     border-color: #007bff; /* Borde azul */
   }
   
-  .course_body .bubble_button_2 {
+  #mainCourses .bubble_button_2 {
     border: 1px solid #ccc;
     border-radius: 6px;
     padding: 10px;
@@ -218,7 +190,7 @@
     border-color: #6c757d; /* Borde gris */
   }
 
-  .course_body #optionsBubble {
+  #mainCourses #optionsBubble {
     position: absolute;
     top: 50px;
     left: 87%;
