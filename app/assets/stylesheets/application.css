@@ -3,6 +3,7 @@
   
 
   /* General parameters */
+  --main-font: Copperplate, Papyrus, fantasy;
   --main-background-color: #0d191f;
   --font-general-color: white;
   --button-background: #91873c;
@@ -23,6 +24,7 @@
 body {
   background-color: var(--main-background-color);
 
+  font-family: var(--main-font);
   font-size: 1.5vw;
   color: var(--font-general-color);
 }
