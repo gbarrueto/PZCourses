@@ -5,11 +5,12 @@
   <%= link_to course, class: "text-decoration-none" do %>
 
     <div class="card-body card_front">
+      
       <h2 class="card-title"> <%= course.title %> </h2>
 
       <!-- Cargar imagen -->
       <% if course.course_image.representable? %>
-        <%= image_tag course.course_image.representation(resize_to_fit: [256, 256]), class: "course_image", alt: "Course Image" %>
+        <%= image_tag course.course_image, class: "course_image", alt: "Course Image" %>
       <% else %>
         <p><em>- Curso sin imagen -</em></p>
       <% end %>
