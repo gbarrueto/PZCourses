@@ -1,6 +1,16 @@
 
+.navbar {
+  --bs-navbar-color: var(--navbar-font-color);
+
+  background: linear-gradient(0deg, var(--navbar-effect-color), transparent);
+  border-bottom: 1px solid var(--navbar-border-color);
+  height: 6vw;
+  padding: 3.5vw, 0;
+}
+
 /* Logo */
 .navbar-brand {
+  color: var(--navbar-font-color);
   transition: 0.3s;
   display: flex;
 }
@@ -21,6 +31,7 @@
 
 /* Navbar items */
 .nav-item {
+  color: var(--navbar-font-color);
   transition: .3s;
   align-content: center;
 }

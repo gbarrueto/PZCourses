@@ -12,6 +12,7 @@
     
     <%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "navbar" %>
 
     <%= favicon_link_tag 'zombie_icon.png' %>
 
@@ -23,7 +24,7 @@
   </head>
 
   <body>
-    <%= render 'navbar/navbar', navbar_id: '' %>
+    <%= render 'components/navbar/navbar', navbar_id: '' %>
     <%= yield %>
   </body>
 </html>
