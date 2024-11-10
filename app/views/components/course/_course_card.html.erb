@@ -3,8 +3,8 @@
 
 <div class="card">
   <%= link_to course, class: "text-decoration-none" do %>
-    <div class="card-body">
 
+    <div class="card-body card_front">
       <h2 class="card-title"> <%= course.title %> </h2>
 
       <!-- Cargar imagen -->
@@ -15,8 +15,12 @@
       <% end %>
       
       <p class="card-text"><strong>Profesor:</strong> <%= course.professor.name %> <p>
-      <p><strong>Tipo:</strong> <%= course.class_type %> <p>
+      <p><strong>Modalidad:</strong> <%= course.class_type %> <p>
       <p><em><%= course.description %></em><p>
+    </div>
+
+    <div class="card-body card_back">
+      <h1>Ver curso</h1>
     </div>
   <% end %>
 </div>
