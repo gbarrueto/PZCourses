@@ -358,11 +358,35 @@ textarea[name="course[description]"] {
   height: 100%;
   overflow: hidden;
   text-align: center;
+  font-size: smaller;
 }
 
-.card_container img {
-  max-width: 50%;
-  height: auto;
+.card_header {
+  height: 75%;
+  align-content: baseline;
+}
+
+.card-title {
+  margin: 0 0;
+  font-size: larger;
+  height: 15%;
+}
+
+.card_header img {
+  width: auto;
+  height: 70%;
+}
+
+.course_card_header_info {
+  display: flex;
+  justify-content: space-around;
+  height: 15%;
+}
+
+.course_card_description {
+  height: 25%;
+  margin: 0 0;
+  align-content: center;
 }
 
 .card_front, .card_back {
