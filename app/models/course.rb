@@ -17,6 +17,8 @@ class Course < ApplicationRecord
   has_many :requests, foreign_key: "requested_course_id", dependent: :destroy
   has_many :sections, dependent: :destroy
 
+  has_one_attached :course_image
+
   
 
   # Para que el formulario de curso pueda aceptar también atributos para los tests.
@@ -33,10 +35,25 @@ class Course < ApplicationRecord
   validates :title, length: { maximum: 64 }
   validates :class_type, presence: true, inclusion: { in: CLASS_TYPES }
 
+  before_create :set_default_course_image
+
   private
 
   def create_mailbox_and_chat
     Mailbox.create(course: self)
     Chat.create(course: self)
   end
+  
+  def set_default_course_image
+    unless self.course_image.attached?
+      default_img_path = Rails.root.join("app/assets/images/default_course_image.png")
+      self.profile_image.attach(io: File.open(default_img_path), filename: "default_course_image.png", content_type: "image/png")
+      # self.profile_image.attach(
+      #   io: URI.open("https://res.cloudinary.com/dwmphsbyd/image/upload/v1729282831/default_profile_image_godtxc.png"),
+      #   filename: "default_profile_image_godtxc.png",
+      #   content_type: "image/png"
+      # )
+    end
+  end
+
 end
