@@ -47,7 +47,7 @@ class Course < ApplicationRecord
   def set_default_course_image
     unless self.course_image.attached?
       default_img_path = Rails.root.join("app/assets/images/default_course_image.png")
-      self.profile_image.attach(io: File.open(default_img_path), filename: "default_course_image.png", content_type: "image/png")
+      self.course_image.attach(io: File.open(default_img_path), filename: "default_course_image.png", content_type: "image/png")
       # self.profile_image.attach(
       #   io: URI.open("https://res.cloudinary.com/dwmphsbyd/image/upload/v1729282831/default_profile_image_godtxc.png"),
       #   filename: "default_profile_image_godtxc.png",
