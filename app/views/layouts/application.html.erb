@@ -13,6 +13,7 @@
     <%= javascript_include_tag 'application', 'data-turbo-track': 'reload' %>
     <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
     <%= stylesheet_link_tag "navbar" %>
+    <%= yield :stylesheets %>
 
     <%= favicon_link_tag 'zombie_icon.png' %>
 

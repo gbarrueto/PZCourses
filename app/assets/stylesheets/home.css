@@ -1,4 +1,13 @@
 
+#welcome_container {
+  background-color: black;
+  color: white;
+  background-image: url('https://projectzomboid.com/blog/content/themes/rw-project-zomboid/assets/images/bloodsplatter.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
 .col-4 {
     display: flex; 
     flex-direction: column; 

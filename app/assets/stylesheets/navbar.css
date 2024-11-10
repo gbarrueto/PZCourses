@@ -6,6 +6,8 @@
   border-bottom: 1px solid var(--navbar-border-color);
   height: 6vw;
   padding: 3.5vw, 0;
+
+  font-size: 1.2vw;
 }
 
 .navbar-nav {
@@ -42,6 +44,10 @@
 }
 
 .nav-item:hover {
+  background: url('https://projectzomboid.com/blog/content/themes/rw-project-zomboid/assets/images/blood-large.png');
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
   transform: scale(1.1);
   transition: .3s;
 }

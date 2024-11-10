@@ -1,7 +1,9 @@
 
-<body>
+<%= content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'home' %>
+<% end %>
 
-<div class="container" style="background-color: black; color: white;">
+<div id="welcome_container" class="container">
   <div class="row" style="height: 200px;">
     <div class="col-4">
       <h1 class="text-center">Bienvenido a PZCourses</h1>
@@ -40,5 +42,3 @@
     </div>
   </div>
 </div>
-
-</body>
