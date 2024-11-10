@@ -3,9 +3,11 @@
   
 
   /* General parameters */
-  --main-font: Copperplate, Papyrus, fantasy;
   --main-background-color: #0d191f;
   --font-general-color: white;
+  --font-general-size: 1.5vw;
+
+  --main-font: Copperplate, Papyrus, fantasy;
   --button-background: #91873c;
 
   /* Navbar parameters */
@@ -25,7 +27,7 @@ body {
   background-color: var(--main-background-color);
 
   font-family: var(--main-font);
-  font-size: 1.5vw;
+  font-size: var(--font-general-size);
   color: var(--font-general-color);
 }
 
