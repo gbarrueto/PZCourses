@@ -1,6 +1,7 @@
 require 'date'
 
 class CoursesController < ApplicationController
+  layout 'courses'
 
   before_action :authenticate_professor! , only: [:new, :create, :edit, :update]
   before_action :authorize_professor, only: [:edit, :update]
