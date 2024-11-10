@@ -348,17 +348,19 @@ textarea[name="course[description]"] {
   margin-bottom: 5vw;
 }
 
+
 /* Course card */
 .card {
   height: 30vw;
 }
 
-.card a {
+.card_container {
   height: 100%;
   overflow: hidden;
+  text-align: center;
 }
 
-.card img {
+.card_container img {
   max-width: 50%;
   height: auto;
 }
@@ -368,15 +370,9 @@ textarea[name="course[description]"] {
   height: 100%;
 }
 
-.card_front {
-  /* position: relative; */
-  /* display: contents; */
-}
-
 .card_back {
   position: relative;
-  transition: all .8s ease;
-  /* display: none; */
+  transition: all .6s ease;
   overflow: scroll;
   background-color: #007bff;
 }
@@ -384,5 +380,4 @@ textarea[name="course[description]"] {
 .card:hover .card_back {
   display: inherit;
   transform: translateY(-100%);
-  /* visibility: visible; */
 }

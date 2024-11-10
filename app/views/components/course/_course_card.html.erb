@@ -2,22 +2,28 @@
 <!-- Parámetros: { course: Course } -->
 
 <div class="card">
-  <%= link_to course, class: "text-decoration-none" do %>
+  <%= link_to course, class: "card_container text-decoration-none" do %>
 
     <div class="card-body card_front">
       
-      <h2 class="card-title"> <%= course.title %> </h2>
+      <div class="card_header">
+        <h2 class="card-title"> <%= course.title %> </h2>
 
-      <!-- Cargar imagen -->
-      <% if course.course_image.representable? %>
-        <%= image_tag course.course_image, class: "course_image", alt: "Course Image" %>
-      <% else %>
-        <p><em>- Curso sin imagen -</em></p>
-      <% end %>
-      
-      <p class="card-text"><strong>Profesor:</strong> <%= course.professor.name %> <p>
-      <p><strong>Modalidad:</strong> <%= course.class_type %> <p>
-      <p><em><%= course.description %></em><p>
+        <!-- Cargar imagen -->
+        <% if course.course_image.representable? %>
+          <%= image_tag course.course_image, class: "course_image", alt: "Course Image" %>
+        <% else %>
+          <p><em>- Curso sin imagen -</em></p>
+        <% end %>
+        
+        <div class="course_card_header_info">
+          <p class="card-text"><strong>Profesor:</strong> <%= course.professor.name %> <p>
+          <p><strong>Modalidad:</strong> <%= course.class_type %> <p>
+        </div>
+      </div>
+
+      <p class="course_card_description"><em><%= course.description %></em><p>
+
     </div>
 
     <div class="card-body card_back">
