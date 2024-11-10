@@ -1,50 +1,54 @@
 
-    <div class="profile_div">
+<%= content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'profile', "data-turbo-track": "reload" %>
+<% end %>
 
-      <% if student_signed_in? %>
-        <% user_str = 'Estudiante' %>
-        <% edit_path = edit_student_profile_path(@user) %>
-      <% else %>
-        <% user_str = 'Profesor' %>
-        <% edit_path = edit_professor_profile_path(@user) %>
-      <% end %>
+<div class="profile_div">
 
-      <h1>Mi Perfil de <%= user_str %></h1>
+  <% if student_signed_in? %>
+    <% user_str = 'Estudiante' %>
+    <% edit_path = edit_student_profile_path(@user) %>
+  <% else %>
+    <% user_str = 'Profesor' %>
+    <% edit_path = edit_professor_profile_path(@user) %>
+  <% end %>
 
-      <div class="profile_card">
+  <h1>Mi Perfil de <%= user_str %></h1>
 
-        <% if @user.profile_image.representable? %>
-          <%= image_tag @user.profile_image.representation(resize_to_fit: [512, 512]), class: "profile_image", alt: "Profile Image" %>
-        <% else %>
-          <p>Sin Imagen de Perfil</p>
-        <% end %>
+  <div class="profile_card">
 
-        <div class="user_details">
-          <ul>
-            <li>
-              <p><strong>Nombre</strong></p>
-              <p><%= @user.name %> </p>
-            </li>
-            <li>
-              <p><strong>Descripción</strong></p>
-              <p><%= @user.description %> </p>
-            </li>
-            <li>
-              <p><strong>Teléfono</strong></p>
-              <p><%= @user.phone %> </p>
-            </li>
-            <li>
-              <p><strong>Email</strong></p>
-              <p><%= @user.email %> </p>
-            </li>
-          </ul>
-        </div>
+    <% if @user.profile_image.representable? %>
+      <%= image_tag @user.profile_image.representation(resize_to_fit: [512, 512]), class: "profile_image", alt: "Profile Image" %>
+    <% else %>
+      <p>Sin Imagen de Perfil</p>
+    <% end %>
 
-      </div>
-
-      <div class="button_div">
-        <%= link_to "Editar perfil", edit_path, class: "button" %>
-      </div>
-
+    <div class="user_details">
+      <ul>
+        <li>
+          <p><strong>Nombre</strong></p>
+          <p><%= @user.name %> </p>
+        </li>
+        <li>
+          <p><strong>Descripción</strong></p>
+          <p><%= @user.description %> </p>
+        </li>
+        <li>
+          <p><strong>Teléfono</strong></p>
+          <p><%= @user.phone %> </p>
+        </li>
+        <li>
+          <p><strong>Email</strong></p>
+          <p><%= @user.email %> </p>
+        </li>
+      </ul>
     </div>
+
+  </div>
+
+  <div class="button_div">
+    <%= link_to "Editar perfil", edit_path, class: "button" %>
+  </div>
+
+</div>
 

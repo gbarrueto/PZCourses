@@ -1,4 +1,8 @@
 
+<%= content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'profile', "data-turbo-track": "reload" %>
+<% end %>
+
 <% if student_signed_in? %>
   <% user_path = student_profile_path %>
 <% else %>
