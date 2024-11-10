@@ -95,6 +95,22 @@
 }
 
 
-.modal-title {
-  color: black;
+/* Session Modal */
+.modal-content {
+  background-color: var(--main-background-color);
+}
+
+.modal-header {
+  justify-content: center;
+}
+
+.modal-body {
+  display: flex;
+  justify-content: space-around;
+  margin: 1vw 0;
+}
+
+.close {
+  position: absolute;
+  right: 5%;
 }
