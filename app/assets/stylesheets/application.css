@@ -24,6 +24,7 @@ body {
   background-color: var(--main-background-color);
 
   font-size: 1.5vw;
+  color: var(--font-general-color);
 }
 
 h1 {

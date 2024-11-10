@@ -118,3 +118,7 @@
   color: #fff; /* Texto blanco */
   border-color: #6c757d; /* Borde gris */
 }
+
+.modal-title {
+  color: black;
+}

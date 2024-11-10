@@ -1,18 +1,17 @@
-.course_body { 
-    display: grid;
-    grid-template-areas: 
-        "header nav nav"
-        "header article article"
-        "footer footer footer";
-    grid-template-rows: 80px 1fr 70px;  
-    grid-template-columns: 10% 1fr;
-    grid-row-gap: 10px;
-    grid-column-gap: 10px;
-    height: 100vh;
-    margin: 0;
-}  
-header, footer, article, nav div {
-    padding: 1.2em;
+
+#mainCourses {
+  display: grid;
+  grid-template-areas: 
+      "header nav nav"
+      "header article article"
+      "footer footer footer";
+  grid-template-rows: 80px 1fr 70px;  
+  grid-template-columns: 10% 1fr;
+  grid-row-gap: 10px;
+  grid-column-gap: 10px;
+  height: 100vh;
+  margin: 0;
+  padding: 1.2em;
 }
 
 .course_body #pageHeader {
