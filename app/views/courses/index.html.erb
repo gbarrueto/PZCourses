@@ -9,7 +9,7 @@ display_add_review = false
 <div class="index_header">
   <!-- Verificar que sea un procesor el que inició sesión. -->
   <% if professor_signed_in? %>
-    <%= link_to 'Crear curso', new_course_path, id: 'courses_index_create', class: 'button primary_button text-decoration-none' %>
+    <%= link_to 'Crear curso', new_course_path, id: 'courses_index_create', class: 'button text-decoration-none' %>
   <% end %>
     
   <h1> Cursos </h1>

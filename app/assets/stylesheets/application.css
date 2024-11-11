@@ -121,12 +121,12 @@ h2, h3 {
   color: var(--colors-zombie-8);
 }
 
-.seconday_button {
+.secondary_button {
   border-color: var(--colors-night-6);
   background-color: var(--colors-night-6);
   color: var(--colors-zombie-10);
 }
-.seconday_button:hover {
+.secondary_button:hover {
   border-color: var(--colors-night-7);
   background-color: var(--colors-night-7);
   color: var(--colors-zombie-9);
