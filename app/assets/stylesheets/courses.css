@@ -348,6 +348,22 @@ textarea[name="course[description]"] {
   margin-bottom: 5vw;
 }
 
+/* Courses index */
+.index_header {
+  display: flex;
+  height: 10vw;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+#courses_index_create {
+  position: absolute;
+  left: 2%;
+  top: 2%;
+}
+
+
 
 /* Course card */
 .card {
