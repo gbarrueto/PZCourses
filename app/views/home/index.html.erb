@@ -1,6 +1,6 @@
 
 <%= content_for :stylesheets do %>
-  <%= stylesheet_link_tag 'home', "data-turbo-track": "reload" %>
+  <%= stylesheet_link_tag 'home', 'courses', "data-turbo-track": "reload" %>
 <% end %>
 
 <div id="home_container1" class="container">
@@ -38,7 +38,13 @@
 
     </div>
     <div class="col-8">
-      <p style="margin: 250px;">-- Aquí van los cursos disponibles --</p>
+      <div class="row row-cols-2 g-4">
+        <% @best_courses.each do |course| %>
+          <div class="col">
+            <%= render 'components/course/course_card', course: course, display_request: false, display_abandon: false, display_add_review: false %>
+          </div>
+        <% end %>
+      </div>
     </div>
   </div>
 </div>
