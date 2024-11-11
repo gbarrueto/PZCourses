@@ -2,32 +2,53 @@
 <!-- Parámetros: { course: Course } -->
 
 <div class="card">
-  <%= link_to course, class: "card_container text-decoration-none" do %>
+  <div class="card_container">
 
+    <!-- Card front -->
     <div class="card-body card_front">
       
-      <div class="card_header">
-        <h2 class="card-title"> <%= course.title %> </h2>
+      <h2 class="card-title"> <%= course.title %> </h2>
 
-        <!-- Cargar imagen -->
-        <% if course.course_image.representable? %>
-          <%= image_tag course.course_image, class: "course_image", alt: "Course Image" %>
-        <% else %>
-          <p><em>- Curso sin imagen -</em></p>
-        <% end %>
-        
-        <div class="course_card_header_info">
-          <p class="card-text"><strong>Profesor:</strong> <%= course.professor.name %> <p>
-          <p><strong>Modalidad:</strong> <%= course.class_type %> <p>
-        </div>
+      <!-- Cargar imagen -->
+      <% if course.course_image.representable? %>
+        <%= image_tag course.course_image, class: "course_image", alt: "Course Image" %>
+      <% else %>
+        <p><em>- Curso sin imagen -</em></p>
+      <% end %>
+      
+      <div class="course_card_header_info">
+        <p class="card-text"><strong>Profesor:</strong> <%= course.professor.name %> <p>
+        <p><strong>Modalidad:</strong> <%= course.class_type %> <p>
       </div>
 
-      <p class="course_card_description"><em><%= course.description %></em><p>
-
     </div>
 
+    <!-- Card Back -->
     <div class="card-body card_back">
-      <h2>Ver curso</h2>
+
+      <!-- Header -->
+      <div id="back_header_<%= course.id %>" class="card_back_header">
+
+        <%= link_to course, class: "text-decoration-none" do %>
+          <h2>Ver curso</h2>
+        <% end %>
+
+        <!-- Botón de solicitud -->
+        <% if student_signed_in? %>
+          <% if !(Request.where(student_id: current_student.id, requested_course_id: course.id).exists? or CourseStudent.where(student_id: current_student.id, course_id: course.id).exists?) %>
+            <button id="request-join-button-<%= course.id %>" class= "btn btn-primary" type="button" onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
+          <% end %>
+        <% end %>
+
+      </div>
+
+      <div class="card_back_info">
+        <p><strong>Alumnos:</strong> <%= course.people_amount %> <p>
+        <p class="course_card_description"><em><%= course.description %></em><p>
+      </div>
+      
+
     </div>
-  <% end %>
+
+  </div>
 </div>

@@ -372,15 +372,27 @@ textarea[name="course[description]"] {
   align-content: baseline;
 }
 
+.card_back_header {
+  height: 25%;
+  display: flex;
+  justify-content: space-around;
+  border-bottom: 1px solid;
+  align-items: center;
+}
+.card_back_header a {
+  color: var(--font-general-color);
+}
+
 .card-title {
   margin: 0 0;
   font-size: larger;
   height: 15%;
   font-weight: 900;
   border-bottom: 1px solid;
+  align-content: center;
 }
 
-.card_header img {
+.card_front img {
   width: auto;
   height: 70%;
 }
@@ -389,10 +401,15 @@ textarea[name="course[description]"] {
   display: flex;
   justify-content: space-around;
   height: 15%;
+  align-items: center;
 }
 
+.card_back_info {
+  height: 70%;
+  padding: 1vw 0;
+}
 .course_card_description {
-  height: 25%;
+  height: 90%;
   margin: 0 0;
   align-content: center;
 }
