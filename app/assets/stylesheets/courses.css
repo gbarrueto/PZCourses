@@ -370,7 +370,7 @@ textarea[name="course[description]"] {
   --card-bg-front: transparent;
   --card-bg-back: #d2c8a0;
 
-  background-color: var(--card-bg-front);
+  background-color: rgba(from var(--colors-map-less-trees-dk-grass) r g b / .7);
   height: 30vw;
   border: 1px solid #a5a08c;
 }

@@ -1,5 +1,5 @@
 
-<!-- Parámetros: { course: Course } -->
+<!-- Parámetros: { course: Course, bool: { display_request, display_abandon, display_add_review } } -->
 
 <div class="card">
   <div class="card_container">
@@ -33,12 +33,7 @@
           <h2>Ver curso</h2>
         <% end %>
 
-        <!-- Botón de solicitud -->
-        <% if student_signed_in? %>
-          <% if !(Request.where(student_id: current_student.id, requested_course_id: course.id).exists? or CourseStudent.where(student_id: current_student.id, course_id: course.id).exists?) %>
-            <button id="request-join-button-<%= course.id %>" class= "btn btn-primary" type="button" onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
-          <% end %>
-        <% end %>
+        <%= render 'components/course/card_header_extras', course: course, display_request: display_request, display_abandon: display_abandon, display_add_review: display_add_review %>
 
       </div>
 
