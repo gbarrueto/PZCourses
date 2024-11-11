@@ -364,6 +364,7 @@ textarea[name="course[description]"] {
   overflow: hidden;
   text-align: center;
   font-size: smaller;
+  color: var(--font-general-color);
 }
 
 .card_header {
@@ -375,6 +376,8 @@ textarea[name="course[description]"] {
   margin: 0 0;
   font-size: larger;
   height: 15%;
+  font-weight: 900;
+  border-bottom: 1px solid;
 }
 
 .card_header img {
