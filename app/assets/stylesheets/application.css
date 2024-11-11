@@ -4,48 +4,48 @@
   /* Game colors */
 
   /* Night colors */
-  --colors-night-1: #0d191f;
-  --colors-night-2: #1e1e52;
-  --colors-night-3: #193cb0;
-  --colors-night-4: #4c9695;
-  --colors-night-5: #957d7d;
-  --colors-night-6: #9595c9;
-  --colors-night-7: #6b61a8;
-  --colors-night-8: #493165;
-  --colors-night-9: #770abf;
+  --colors-night-1: rgb(13, 25, 31);
+  --colors-night-2: rgb(30, 30, 82);
+  --colors-night-3: rgb(25, 60, 176);
+  --colors-night-4: rgb(76, 150, 149);
+  --colors-night-5: rgb(149, 125, 125);
+  --colors-night-6: rgb(149, 149, 201);
+  --colors-night-7: rgb(107, 97, 168);
+  --colors-night-8: rgb(73, 49, 101);
+  --colors-night-9: rgb(119, 10, 191);
 
   /* Map colors */
-  --colors-map-dark-grass            : #5a6423;
-  --colors-map-medium-grass          : #75762f;
-  --colors-map-light-grass           : #91863d;
-  --colors-map-sand                  : #d2c9a1;
-  --colors-map-dark-asphalt          : #646464;
-  --colors-map-medium-asphalt        : #787878;
-  --colors-map-light-asphalt         : #a5a08b;
-  --colors-map-dirt                  : #794516;
-  --colors-map-water                 : #008bff;
-  --colors-map-dark-pothole          : #6d6466;
-  --colors-map-light-pothole         : #827979;
-  --colors-map-trees                 : #fe0100;
-  --colors-map-trees-dk-grass        : #800000;
-  --colors-map-less-trees-dk-grass   : #3f0000;
-  --colors-map-grass-trees           : #018001;
-  --colors-map-bushes-trees-dk-grass : #ff01ff;
+  --colors-map-dark-grass            : rgb(90, 100, 35);
+  --colors-map-medium-grass          : rgb(117, 118, 47);
+  --colors-map-light-grass           : rgb(145, 134, 61);
+  --colors-map-sand                  : rgb(210, 201, 161);
+  --colors-map-dark-asphalt          : rgb(100, 100, 100);
+  --colors-map-medium-asphalt        : rgb(120, 120, 120);
+  --colors-map-light-asphalt         : rgb(165, 160, 139);
+  --colors-map-dirt                  : rgb(121, 69, 22);
+  --colors-map-water                 : rgb(0, 139, 255);
+  --colors-map-dark-pothole          : rgb(109, 100, 102);
+  --colors-map-light-pothole         : rgb(130, 121, 121);
+  --colors-map-trees                 : rgb(254, 1, 0);
+  --colors-map-trees-dk-grass        : rgb(128, 0, 0);
+  --colors-map-less-trees-dk-grass   : rgb(63, 0, 0);
+  --colors-map-grass-trees           : rgb(1, 128, 1);
+  --colors-map-bushes-trees-dk-grass : rgb(255, 1, 255);
 
   /* Zombie style colors */
-  --colors-zombie-1: #b5b69c;
-  --colors-zombie-2: #7d7e73;
-  --colors-zombie-3: #8c938d;
-  --colors-zombie-4: #6f9374;
-  --colors-zombie-5: #445a47;
-  --colors-zombie-6: #876969;
-  --colors-zombie-7: #6d4141;
-  --colors-zombie-8: #7b1e1e;
-  --colors-zombie-9: #422020;
-  --colors-zombie-10: #3a0909;
+  --colors-zombie-1: rgb(181, 182, 156);
+  --colors-zombie-2: rgb(125, 126, 115);
+  --colors-zombie-3: rgb(140, 147, 141);
+  --colors-zombie-4: rgb(111, 147, 116);
+  --colors-zombie-5: rgb(68, 90, 71);
+  --colors-zombie-6: rgb(135, 105, 105);
+  --colors-zombie-7: rgb(109, 65, 65);
+  --colors-zombie-8: rgb(123, 30, 30);
+  --colors-zombie-9: rgb(66, 32, 32);
+  --colors-zombie-10: rgb(58, 9, 9);
 
   /* Extra colors */
-  --colors-extra-1: #dae0e4;
+  --colors-extra-1: rgb(218, 224, 228);
 
 
   /* General parameters */
@@ -74,6 +74,8 @@ body {
   font-family: var(--main-font);
   font-size: var(--font-general-size);
   color: var(--font-general-color);
+
+  margin-bottom: 5vw;
 }
 
 h1 {
