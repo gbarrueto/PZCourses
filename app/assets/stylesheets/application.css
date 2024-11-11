@@ -28,10 +28,9 @@
   --colors-map-light-pothole         : rgb(130, 121, 121);
   --colors-map-trees                 : rgb(254, 1, 0);
   --colors-map-trees-dk-grass        : rgb(128, 0, 0);
-  --colors-map-less-trees-dk-grass   : rgb(63, 0, 0);
+  --colors-map-less-trees-dk-grass   : rgb(64, 0, 0);
   --colors-map-grass-trees           : rgb(1, 128, 1);
   --colors-map-bushes-trees-dk-grass : rgb(255, 1, 255);
-
   /* Zombie style colors */
   --colors-zombie-1: rgb(181, 182, 156);
   --colors-zombie-2: rgb(125, 126, 115);
@@ -56,10 +55,10 @@
   --main-font: Copperplate, Papyrus, fantasy;
 
   /* Navbar parameters */
-  --navbar-font-color: white;
-  --navbar-hover-font-color: white;
-  --navbar-border-color: #400000;
-  --navbar-effect-color: #400000;
+  --navbar-font-color: var(--colors-extra-1);
+  --navbar-hover-font-color: var(--colors-extra-1);
+  --navbar-border-color: var(--colors-map-less-trees-dk-grass);
+  --navbar-effect-color: var(--colors-map-less-trees-dk-grass);
   --navbar-hover-backgound-image: url('blood1.png');
 
   /* Home containers parameters */
@@ -122,12 +121,12 @@ h2, h3 {
   color: var(--colors-zombie-8);
 }
 
-.seconday_button {
+.secondary_button {
   border-color: var(--colors-night-6);
   background-color: var(--colors-night-6);
   color: var(--colors-zombie-10);
 }
-.seconday_button:hover {
+.secondary_button:hover {
   border-color: var(--colors-night-7);
   background-color: var(--colors-night-7);
   color: var(--colors-zombie-9);

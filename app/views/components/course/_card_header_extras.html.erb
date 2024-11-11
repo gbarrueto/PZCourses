@@ -1,0 +1,15 @@
+
+<!-- Botón de solicitud -->
+<% if display_request %>
+  <% if !(Request.where(student_id: current_student.id, requested_course_id: course.id).exists? or CourseStudent.where(student_id: current_student.id, course_id: course.id).exists?) %>
+    <button id="request-join-button-<%= course.id %>" 
+            class= "button" type="button" 
+            onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">
+      Solicitar Unirse
+    </button>
+  <% end %>
+<% end %>
+
+<!-- Botón de abandonar -->
+
+<!-- Botón de review -->
