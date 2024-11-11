@@ -4,67 +4,56 @@
   /* Game colors */
 
   /* Night colors */
-  --pz-colors-night-1: #0d191f;
-  --pz-colors-night-2: #1e1e52;
-  --pz-colors-night-3: #193cb0;
-  --pz-colors-night-4: #4c9695;
-  --pz-colors-night-5: #957d7d;
-  --pz-colors-night-6: #9595c9;
-  --pz-colors-night-7: #6b61a8;
-  --pz-colors-night-8: #493165;
-  --pz-colors-night-9: #770abf;
+  --colors-night-1: rgb(13, 25, 31);
+  --colors-night-2: rgb(30, 30, 82);
+  --colors-night-3: rgb(25, 60, 176);
+  --colors-night-4: rgb(76, 150, 149);
+  --colors-night-5: rgb(149, 125, 125);
+  --colors-night-6: rgb(149, 149, 201);
+  --colors-night-7: rgb(107, 97, 168);
+  --colors-night-8: rgb(73, 49, 101);
+  --colors-night-9: rgb(119, 10, 191);
 
   /* Map colors */
-  --pz-colors-map-dark-grass            : #5a6423;
-  --pz-colors-map-medium-grass          : #75762f;
-  --pz-colors-map-light-grass           : #91863d;
-  --pz-colors-map-sand                  : #d2c9a1;
-  --pz-colors-map-dark-asphalt          : #646464;
-  --pz-colors-map-medium-asphalt        : #787878;
-  --pz-colors-map-light-asphalt         : #a5a08b;
-  --pz-colors-map-dirt                  : #794516;
-  --pz-colors-map-water                 : #008bff;
-  --pz-colors-map-dark-pothole          : #6d6466;
-  --pz-colors-map-light-pothole         : #827979;
-  --pz-colors-map-trees                 : #fe0100;
-  --pz-colors-map-trees-dk-grass        : #800000;
-  --pz-colors-map-less-trees-dk-grass   : #3f0000;
-  --pz-colors-map-grass-trees           : #018001;
-  --pz-colors-map-bushes-trees-dk-grass : #ff01ff;
+  --colors-map-dark-grass            : rgb(90, 100, 35);
+  --colors-map-medium-grass          : rgb(117, 118, 47);
+  --colors-map-light-grass           : rgb(145, 134, 61);
+  --colors-map-sand                  : rgb(210, 201, 161);
+  --colors-map-dark-asphalt          : rgb(100, 100, 100);
+  --colors-map-medium-asphalt        : rgb(120, 120, 120);
+  --colors-map-light-asphalt         : rgb(165, 160, 139);
+  --colors-map-dirt                  : rgb(121, 69, 22);
+  --colors-map-water                 : rgb(0, 139, 255);
+  --colors-map-dark-pothole          : rgb(109, 100, 102);
+  --colors-map-light-pothole         : rgb(130, 121, 121);
+  --colors-map-trees                 : rgb(254, 1, 0);
+  --colors-map-trees-dk-grass        : rgb(128, 0, 0);
+  --colors-map-less-trees-dk-grass   : rgb(63, 0, 0);
+  --colors-map-grass-trees           : rgb(1, 128, 1);
+  --colors-map-bushes-trees-dk-grass : rgb(255, 1, 255);
 
   /* Zombie style colors */
-  --pz-colors-zombie-1: #b5b69c;
-  --pz-colors-zombie-2: #7d7e73;
-  --pz-colors-zombie-3: #8c938d;
-  --pz-colors-zombie-4: #6f9374;
-  --pz-colors-zombie-5: #445a47;
-  --pz-colors-zombie-6: #876969;
-  --pz-colors-zombie-7: #6d4141;
-  --pz-colors-zombie-8: #7b1e1e;
-  --pz-colors-zombie-9: #422020;
-  --pz-colors-zombie-10: #3a0909;
+  --colors-zombie-1: rgb(181, 182, 156);
+  --colors-zombie-2: rgb(125, 126, 115);
+  --colors-zombie-3: rgb(140, 147, 141);
+  --colors-zombie-4: rgb(111, 147, 116);
+  --colors-zombie-5: rgb(68, 90, 71);
+  --colors-zombie-6: rgb(135, 105, 105);
+  --colors-zombie-7: rgb(109, 65, 65);
+  --colors-zombie-8: rgb(123, 30, 30);
+  --colors-zombie-9: rgb(66, 32, 32);
+  --colors-zombie-10: rgb(58, 9, 9);
 
   /* Extra colors */
-  --colors-extra-1: #dae0e4;
+  --colors-extra-1: rgb(218, 224, 228);
 
 
   /* General parameters */
-  --main-background-color: var(--pz-colors-night-1);
+  --main-background-color: var(--colors-night-1);
   --font-general-color: var(--colors-extra-1);
   --font-general-size: 1.5vw;
 
   --main-font: Copperplate, Papyrus, fantasy;
-  
-  /* Button parameters */
-  --button-color: var(--colors-extra-1);
-  --button-background-color: #787878;
-  --button-border: 1px solid var(--button-background-color);
-  
-  /* Primary button parameters */
-  /* --button-primary-color: #a5a08c; */
-  --button-primary-color: #d2c8a0;
-  --button-primary-background-color: transparent;
-  --button-primary-border: 1px solid var(--button-primary-color);
 
   /* Navbar parameters */
   --navbar-font-color: white;
@@ -85,6 +74,8 @@ body {
   font-family: var(--main-font);
   font-size: var(--font-general-size);
   color: var(--font-general-color);
+
+  margin-bottom: 5vw;
 }
 
 h1 {
@@ -100,33 +91,44 @@ h2, h3 {
 
 /* * * * * * Define own classes * * * * * */
 .button {
-  background-color: var(--button-background-color);
-  color: var(--button-color);
-  border: var(--button-border);
-
-  padding: .5vw 1.5vw;
-  font-size: 1.3vw;
+  border: 1px solid var(--colors-map-dirt);
   border-radius: .9vw;
+  padding: .5vw 1.5vw;
+
+  background-color: var(--colors-map-dirt);
+
+  color: var(--colors-extra-1);
+  font-size: 1.3vw;
+  text-decoration: none;
+
+  transition: .3s;
+}
+.button:hover {
+  border-color: var(--colors-map-less-trees-dk-grass);
+  background-color: var(--colors-map-less-trees-dk-grass);
+}
+.button:active {
+  transform: scale(.9);
 }
 
 .primary_button {
-  background-color: var(--button-primary-background-color);
-  color: var(--button-primary-color);
-  border: var(--button-primary-border);
-  transition: .3s;
+  border-color: var(--colors-zombie-1);
+  background-color: var(--colors-zombie-1);
+  color: var(--colors-zombie-9);
 }
 .primary_button:hover {
-  background-image: url('questionmark.png');
-  background-size: contain;
-  background-position: center center;
-  background-repeat: no-repeat;
+  border-color: var(--colors-zombie-2);
+  background-color: var(--colors-zombie-2);
+  color: var(--colors-zombie-8);
 }
 
-
-
-/* * * * * * Overwrite bootsrap parameters * * * * * */
-.btn-primary {
-  --bs-btn-color: var(--font-general-color);
-  --bs-btn-bg: var(--button-background);
-  --bs-btn-border-color: var(--button-background);
+.seconday_button {
+  border-color: var(--colors-night-6);
+  background-color: var(--colors-night-6);
+  color: var(--colors-zombie-10);
+}
+.seconday_button:hover {
+  border-color: var(--colors-night-7);
+  background-color: var(--colors-night-7);
+  color: var(--colors-zombie-9);
 }

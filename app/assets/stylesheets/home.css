@@ -1,32 +1,41 @@
 
 #home_container1 {
   background-color: black;
-  color: white;
   background-image: var(--welcome-background-image);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+
+  font-weight: bold;
+  font-size: 1.5vw;
+}
+#home_container1 h1 {
+  text-shadow: 2px 2px 5px var(--colors-zombie-1);
+  font-style: italic;
+  color: var(--colors-night-4);
 }
 #home_container1 .row {
   height: var(--container-row-height);
 }
 
 #home_container2 {
-  background: url('https://res.cloudinary.com/dwmphsbyd/image/upload/v1729386091/portada_hyhpjr.jpg');
-  background-size: 100% 100%;
+  background: url('survival_image.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 #home_container2 .row {
   height: calc(3 * var(--container-row-height));
 }
-#home_container2 .col-4 {
-  background-color: var(--col-4-backgound-color);
-}
 
+#home_container3 {
+  background: url('spiffo_map.png');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
 #home_container3 .row {
   height: calc(3 * var(--container-row-height));
-}
-#home_container3 .col-4 {
-  background-color: var(--col-4-backgound-color);
 }
 
 .col-4 {
@@ -34,5 +43,10 @@
   flex-direction: column; 
   justify-content: center; 
   align-items: center; 
+  text-align: center;
   height: 100%; 
+}
+
+.home_side_bar {
+  background: rgb(from var(--colors-night-2) r g b / .5);
 }
