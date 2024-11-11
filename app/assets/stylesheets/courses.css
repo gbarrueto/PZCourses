@@ -395,7 +395,8 @@ textarea[name="course[description]"] {
 
 .card_front img {
   width: auto;
-  height: 70%;
+  height: 65%;
+  margin: 1vw 0;
 }
 
 .course_card_header_info {
