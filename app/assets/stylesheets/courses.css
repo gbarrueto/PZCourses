@@ -378,6 +378,7 @@ textarea[name="course[description]"] {
   justify-content: space-around;
   border-bottom: 1px solid;
   align-items: center;
+  transition: .3s;
 }
 .card_back_header a {
   color: var(--font-general-color);

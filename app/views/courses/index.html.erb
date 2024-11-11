@@ -20,7 +20,7 @@
     const request_button = document.getElementById(`request-join-button-${course_id}`);
     request_button.disabled = true;
 
-    const course_div = document.getElementById(`course_${course_id}`);
+    const course_div = document.getElementById(`back_header_${course_id}`);
 
     const request_data = {
       request: {
@@ -47,10 +47,14 @@
       if (data.id) {
         // Enviada
         course_div.style.backgroundColor = 'rgba(69, 245, 39, 0.2)';
+        setTimeout(() => {
+          course_div.style.background = 'none';
+          request_button.style.display = 'none';
+        }, 1000);
       }
       else {
         course_div.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
-        course_div.disabled = false;
+        request_button.disabled = false;
       }
     })
     .catch(error => {
