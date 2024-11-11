@@ -10,6 +10,16 @@
   --main-font: Copperplate, Papyrus, fantasy;
   --button-background: #91873c;
 
+  /* Button parameters */
+  --button-color: #d2c8a0;
+  --button-background-color: #787878;
+  --button-border: 1px solid var(--button-background-color);
+
+  /* Primary button parameters */
+  --button-primary-color: #a5a08c;
+  --button-primary-background-color: transparent;
+  --button-primary-border: 1px solid var(--button-primary-color);
+
   /* Navbar parameters */
   --navbar-font-color: white;
   --navbar-hover-font-color: white;
@@ -38,6 +48,30 @@ h1 {
 
 h2, h3 {
   font-weight: bold;
+}
+
+/* Define own classes */
+.button {
+  background-color: var(--button-background-color);
+  color: var(--button-color);
+  border: var(--button-border);
+
+  padding: .5vw 1.5vw;
+  font-size: 1.3vw;
+  border-radius: .9vw;
+}
+
+.primary_button {
+  background-color: var(--button-primary-background-color);
+  color: var(--button-primary-color);
+  border: var(--button-primary-border);
+  transition: .3s;
+}
+.primary_button:hover {
+  background-image: url('questionmark.png');
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
 }
 
 /* Overwrite bootsrap parameters */
