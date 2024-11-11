@@ -4,14 +4,15 @@
   /* Game colors */
 
   /* Night colors */
-  --pz-colors-night-1: #1e1e52;
-  --pz-colors-night-2: #193cb0;
-  --pz-colors-night-3: #4c9695;
-  --pz-colors-night-4: #957d7d;
-  --pz-colors-night-5: #9595c9;
-  --pz-colors-night-6: #6b61a8;
-  --pz-colors-night-7: #493165;
-  --pz-colors-night-8: #770abf;
+  --pz-colors-night-1: #0d191f;
+  --pz-colors-night-2: #1e1e52;
+  --pz-colors-night-3: #193cb0;
+  --pz-colors-night-4: #4c9695;
+  --pz-colors-night-5: #957d7d;
+  --pz-colors-night-6: #9595c9;
+  --pz-colors-night-7: #6b61a8;
+  --pz-colors-night-8: #493165;
+  --pz-colors-night-9: #770abf;
 
   /* Map colors */
   --pz-colors-map-dark-grass            : #5a6423;
@@ -43,15 +44,19 @@
   --pz-colors-zombie-9: #422020;
   --pz-colors-zombie-10: #3a0909;
 
+  /* Extra colors */
+  --colors-extra-1: #dae0e4;
+
+
   /* General parameters */
-  --main-background-color: #0d191f;
-  --font-general-color: white;
+  --main-background-color: var(--pz-colors-night-1);
+  --font-general-color: var(--colors-extra-1);
   --font-general-size: 1.5vw;
 
   --main-font: Copperplate, Papyrus, fantasy;
   
   /* Button parameters */
-  --button-color: #d2c8a0;
+  --button-color: var(--colors-extra-1);
   --button-background-color: #787878;
   --button-border: 1px solid var(--button-background-color);
   
