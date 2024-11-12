@@ -379,7 +379,7 @@ textarea[name="course[description]"] {
 
 
 
-/* Course card */
+/* * * * * Course card * * * * */
 .card {
   --card-bg-front: transparent;
   --card-bg-back: #d2c8a0;

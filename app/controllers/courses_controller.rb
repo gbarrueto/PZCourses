@@ -15,6 +15,8 @@ class CoursesController < ApplicationController
     @course = Course.find(params[:id])
     @chat = Chat.find_by(course: @course)
     @messages = Message.where(chat: @chat)
+    @display_edit_button = display_edit?
+    @display_course_buttons = display_buttons?
   end
 
   # GET /courses/new
@@ -72,6 +74,25 @@ class CoursesController < ApplicationController
     unless current_professor == @course.professor
       redirect_to course_url(@course), alert: "Sólo puedes editar tus propios cursos."
     end
+  end
+
+  def display_edit?
+    unless !professor_signed_in?
+      return current_professor == @course.professor
+    end
+    return false
+  end
+
+  def display_buttons?
+    if student_signed_in? or professor_signed_in?
+      if student_signed_in?
+        return CourseStudent.where(student: current_student, course_id: params[:id]).exists?
+      else
+        return @course.professor == current_professor
+      end
+    end
+
+    return false
   end
 
 
