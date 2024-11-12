@@ -8,11 +8,29 @@ class TestsController < ApplicationController
     # Ya que un test pertenece a un curso.
     @course = Course.find(params[:course_id])
     @tests = @course.tests
+    # Limitar a un intento la evaluación
+    if current_student
+      # Tests totales realizados de todos los cursos
+      @completed_tests_total = current_student ? TestHistorial.where(student_id: current_student.id).pluck(:test_id) : []
+      # Tests totales realizados del curso actual
+      @completed_tests = TestHistorial.where(student_id: current_student.id, test_id: @course.tests.pluck(:id)).includes(:test)
+      # Obtener los nombres de los tests realizados
+      @completed_tests_titles = @completed_tests.map { |test_historial| test_historial.test.contents }
+      # Estudiante actual
+      @student = current_student
+
+      # Aquí se llama al método progress_in_course en la vista
+      @progress_percentage = @student.progress_in_course(@course)
+      # Calcular la cantidad de tests realizados y el total de tests
+      @total_tests = @course.tests.count
+      @completed_tests_count = @completed_tests.count
+    end
     if current_student
       @is_enrolled = is_enrolled(params[:course_id], current_student.id)
     elsif current_professor
       @is_professor = is_professor(@course, current_professor.id)
     end
+
   end
 
   # GET /tests/:id

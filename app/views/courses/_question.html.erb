@@ -4,7 +4,7 @@
     <%= f.input_field :_destroy, as: :hidden %>
     <%= link_to 'Eliminar', '#', class: 'remove_record_question btn btn-danger' %>
     <%= f.input :body, label: "Pregunta" %>
-    <%= f.input :feedback, label: "Feedback Pregunta" %>
+    <%= f.input :feedback, label: "Feedback Pregunta", placeholder: "Opcional" %>
     <%= link_to_add_alternative 'Agregar Alternativa', f, :alternatives, class: 'btn btn-secondary' %>
   </div>
 
