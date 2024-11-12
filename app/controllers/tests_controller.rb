@@ -15,7 +15,7 @@ class TestsController < ApplicationController
       # Tests totales realizados del curso actual
       @completed_tests = TestHistorial.where(student_id: current_student.id, test_id: @course.tests.pluck(:id)).includes(:test)
       # Obtener los nombres de los tests realizados
-      @completed_tests_titles = @completed_tests.map { |test_historial| test_historial.test.name }
+      @completed_tests_titles = @completed_tests.map { |test_historial| test_historial.test.contents }
       # Estudiante actual
       @student = current_student
 

@@ -4,18 +4,17 @@
 <% if current_student && @is_enrolled %>
   <p><strong>Progreso en el curso:</strong> <%= @progress_percentage %>%</p>
   <p><strong>Tests realizados:</strong> <%= @completed_tests_count %> de <%= @total_tests %></p>
-<% end %>
 
-<!-- Mostrar los contenidos aprendidos -->
-<% if @completed_tests_titles.any? %>
+  <% if @completed_tests_titles.any? %>
   <h3>Contenidos aprendidos:</h3>
   <ul>
     <% @completed_tests_titles.each do |test_title| %>
       <li><%= test_title %></li>
     <% end %>
   </ul>
-<% else %>
-  <p>Aún no has completado ningún test en este curso.</p>
+  <% else %>
+    <p>Aún no has completado ningún test en este curso.</p>
+  <% end %>
 <% end %>
 
 <table class="styled-table">
