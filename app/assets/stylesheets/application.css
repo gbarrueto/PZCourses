@@ -109,6 +109,12 @@ h2, h3 {
 .button:active {
   transform: scale(.9);
 }
+.button:disabled {
+  cursor: default;
+  background-color: var(--colors-map-dark-asphalt);
+  border-color: var(--colors-map-dark-asphalt);
+  color: var(--colors-map-light-pothole);
+}
 
 .primary_button {
   border-color: var(--colors-zombie-1);
