@@ -1,3 +1,10 @@
+<script>
+  if (!sessionStorage.getItem('page_refreshed')) {
+    sessionStorage.setItem('page_refreshed', 'true');
+    location.reload();
+  }
+</script>
+
 <%= simple_form_for(@course) do |f| %>
   <%= f.error_notification %>
 
