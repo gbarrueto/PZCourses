@@ -109,6 +109,12 @@ h2, h3 {
 .button:active {
   transform: scale(.9);
 }
+.button:disabled {
+  cursor: default;
+  background-color: var(--colors-map-dark-asphalt);
+  border-color: var(--colors-map-dark-asphalt);
+  color: var(--colors-map-light-pothole);
+}
 
 .primary_button {
   border-color: var(--colors-zombie-1);
@@ -130,4 +136,13 @@ h2, h3 {
   border-color: var(--colors-night-7);
   background-color: var(--colors-night-7);
   color: var(--colors-zombie-9);
+}
+
+.dangerous_button {
+  border-color: var(--colors-map-trees);
+  background-color: var(--colors-map-trees);
+}
+.dangerous_button:hover {
+  border-color: var(--colors-map-trees-dk-grass);
+  background-color: var(--colors-map-trees-dk-grass);
 }

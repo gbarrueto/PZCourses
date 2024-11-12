@@ -7,7 +7,12 @@ class ProfessorsController < ApplicationController
   end
 
   def courses
-    @courses = Course.where(professor_id: current_professor.id).all
+    @courses_user = Course.where(professor_id: current_professor.id).all
+    @display_request = false
+    @display_abandon = false
+    @display_add_review = false
+    @display_info = false
+    render 'layouts/my_courses'
   end
 
   def edit

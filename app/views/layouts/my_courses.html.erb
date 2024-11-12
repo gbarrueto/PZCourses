@@ -1,0 +1,61 @@
+
+<%= content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'courses', "data-turbo-track": "reload" %>
+<% end %>
+
+<%= content_for :content do %>
+  <article id="courses_container" class="container">
+
+    <div class="index_header">
+      <h1> Mis Cursos </h1>
+    </div>
+
+    <div class="row row-cols-3 g-4">
+      <% @courses_user.each do |course_user| %>
+        <div id="card_<%= course_user.id %>" class="col">
+          <%= render 'components/course/course_card', 
+                course: course_user.class == Course ? course_user : course_user.course, 
+                display_request: @display_request, 
+                display_abandon: @display_abandon, 
+                display_add_review: @display_add_review,
+                display_info: @display_info,
+                course_student_id: course_user.id
+          %>
+        </div>
+      <% end %>
+    </div>
+
+  </article>
+<% end %>
+
+<%= content_for :scripts do %>
+  async function abandon_course(course_student_id) {
+    const abandon_button = document.getElementById(`abandon-button-${course_student_id}`);
+    abandon_button.disabled = true;
+
+    const card = document.getElementById(`card_${course_student_id}`);
+
+    await fetch(`/course_students/${course_student_id}`, {
+      method: 'DELETE',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+        'Content-Type': 'application/json'
+      }
+    })
+    .then(response => {
+      if (response.ok) {
+        card.style.display = 'none';
+      }
+      else {
+        abandon_button.disabled = false;
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error)
+      abandon_button.disabled = false;
+    });
+  }
+<% end %>
+
+<%= render template: "layouts/application" %>
+

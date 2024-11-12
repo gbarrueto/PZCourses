@@ -28,4 +28,8 @@
     <%= render 'components/navbar/navbar', navbar_id: '' %>
     <%= content_for?(:content) ? yield(:content) : yield %>
   </body>
+
+  <script>
+    <%= yield :scripts %>
+  </script>
 </html>
