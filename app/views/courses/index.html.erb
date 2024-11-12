@@ -16,7 +16,7 @@ display_info = true
   <h1> Cursos </h1>
 </div>
 
-<div class="row row-cols-3 g-4">
+<div id="courses_list" class="row row-cols-3 g-4">
   <% @courses.each do |course| %>
     <div class="col">
       <%= render 'components/course/course_card', course: course, display_request: display_request, display_abandon: display_abandon, display_add_review: display_add_review, display_info: display_info %>

@@ -344,8 +344,14 @@ textarea[name="course[description]"] {
 
 
 #courses_container {
-  margin-top: 5vw;
   margin-bottom: 5vw;
+  
+}
+
+#courses_list {
+  background-image: url('spiffo_teaching.png');
+  background-repeat: no-repeat;
+  background-size: contain;
 }
 
 /* Courses index */
@@ -355,6 +361,8 @@ textarea[name="course[description]"] {
   align-items: center;
   justify-content: center;
   position: relative;
+  margin: 2vw 0;
+
 }
 
 #courses_index_create {
