@@ -77,6 +77,12 @@ body {
   margin-bottom: 5vw;
 }
 
+header {
+  height: 5vw;
+  width: 100%;
+  align-items: center;
+}
+
 h1 {
   font-size: 3.5vw;
   font-weight: 900;
