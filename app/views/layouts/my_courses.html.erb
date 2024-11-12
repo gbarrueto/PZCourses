@@ -1,0 +1,23 @@
+
+<%= content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'courses', "data-turbo-track": "reload" %>
+<% end %>
+
+<%= content_for :content do %>
+  <article id="courses_container" class="container">
+    <div class="row row-cols-3 g-4">
+      <% @courses_user.each do |course_user| %>
+        <div class="col">
+          <%= render 'components/course/course_card', 
+                course: course_user.course, 
+                display_request: @display_request, 
+                display_abandon: @display_abandon, 
+                display_add_review: @display_add_review 
+          %>
+        </div>
+      <% end %>
+    </div>
+  </article>
+<% end %>
+<%= render template: "layouts/application" %>
+
