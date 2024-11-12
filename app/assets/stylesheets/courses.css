@@ -363,12 +363,17 @@ textarea[name="course[description]"] {
   position: relative;
   margin: 2vw 0;
 
+  background: radial-gradient(circle at center, var(--colors-map-dirt) 0, var(--main-background-color) 100%);
+}
+
+#index_header_create {
+  margin: 3vw 0;
 }
 
 #courses_index_create {
-  position: absolute;
-  left: 2%;
-  top: 2%;
+  /* position: absolute; */
+  /* left: 2%; */
+  /* top: 2%; */
 }
 
 
