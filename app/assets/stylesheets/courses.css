@@ -535,3 +535,35 @@ textarea[name="course[description]"] {
   width: 100%;
   margin: 0 2%;
 }
+
+#course_container {
+  display: flex;
+  text-align: center;
+  margin-top: 3vw;
+}
+
+#course_info_container {
+  width: 70%;
+}
+
+#reviews_container {
+  width: auto;
+}
+
+#course_details_container {
+  display: flex;
+  justify-content: space-around;
+}
+
+#course_professor_container {
+  height: 10%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1% 0;
+}
+
+#course_professor_image {
+  height: 80%;
+  width: auto;
+}
