@@ -14,7 +14,7 @@
       <% @courses_user.each do |course_user| %>
         <div id="card_<%= course_user.id %>" class="col">
           <%= render 'components/course/course_card', 
-                course: course_user.course, 
+                course: course_user.class == Course ? course_user : course_user.course, 
                 display_request: @display_request, 
                 display_abandon: @display_abandon, 
                 display_add_review: @display_add_review,
@@ -24,7 +24,7 @@
         </div>
       <% end %>
     </div>
-    
+
   </article>
 <% end %>
 
