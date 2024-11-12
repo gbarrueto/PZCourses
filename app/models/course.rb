@@ -35,7 +35,7 @@ class Course < ApplicationRecord
   validates :title, length: { maximum: 64 }
   validates :class_type, presence: true, inclusion: { in: CLASS_TYPES }
 
-  before_create :set_default_course_image
+  after_create :set_default_course_image
 
   private
 
