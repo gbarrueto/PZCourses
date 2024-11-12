@@ -33,15 +33,29 @@
           <h2>Ver curso</h2>
         <% end %>
 
-        <%= render 'components/course/card_header_extras', course: course, display_request: display_request, display_abandon: display_abandon, display_add_review: display_add_review %>
+        <% if display_request %>
+          <% if !(Request.where(student_id: current_student.id, requested_course_id: course.id).exists? or CourseStudent.where(student_id: current_student.id, course_id: course.id).exists?) %>
+            <button id="request-join-button-<%= course.id %>" 
+                    class= "button" type="button" 
+                    onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">
+              Solicitar Unirse
+            </button>
+          <% end %>
+        <% end %>
 
       </div>
 
       <div class="card_back_info">
-        <p><strong>Alumnos:</strong> <%= course.people_amount %> <p>
-        <p class="course_card_description"><em><%= course.description %></em><p>
+        <% if display_info %>
+          <p><strong>Alumnos:</strong> <%= course.people_amount %> <p>
+          <p class="course_card_description"><em><%= course.description %></em><p>
+        <% elsif student_signed_in? %>
+          <% if !Review.where(student_id: current_student.id, course_id: course.id).exists? %>
+            <%= link_to 'Añadir Review', new_review_path(:course_id => course.id), class: 'button' %>
+          <% end %>
+          <button id="abandon-button-<%= course_student_id %>" class="button" type="button" onClick="abandon_course(<%= course_student_id %>)">Abandonar Curso</button>
+        <% end %>
       </div>
-      
 
     </div>
 

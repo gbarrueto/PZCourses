@@ -4,6 +4,7 @@
 display_request = student_signed_in?
 display_abandon = false
 display_add_review = false
+display_info = true
 %>
 
 <div class="index_header">
@@ -18,7 +19,7 @@ display_add_review = false
 <div class="row row-cols-3 g-4">
   <% @courses.each do |course| %>
     <div class="col">
-      <%= render 'components/course/course_card', course: course, display_request: display_request, display_abandon: display_abandon, display_add_review: display_add_review %>
+      <%= render 'components/course/course_card', course: course, display_request: display_request, display_abandon: display_abandon, display_add_review: display_add_review, display_info: display_info %>
     </div>
   <% end %>
 </div>

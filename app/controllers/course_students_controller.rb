@@ -15,6 +15,7 @@ class CourseStudentsController < ApplicationController
     @display_request = false
     @display_abandon = false
     @display_add_review = false
+    @display_info = false
     render 'layouts/my_courses'
   end
   
