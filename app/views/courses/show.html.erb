@@ -16,14 +16,25 @@
 
 
 <header>
-  <% if @display_edit_button %>
-    <%= link_to "Editar este curso", edit_course_path(@course), class: "button" %>
-  <% end %>
-
+  <!-- General buttons -->
   <% if @display_course_buttons %>
     <%= link_to 'Anuncios', mailbox_path(Mailbox.find_by(course_id: @course.id)), class: 'button' %>
     <%= link_to 'Contenido', course_sections_path(@course), class: 'button' %>
+    <%= link_to "Ver evaluaciones del curso", course_tests_path(@course), class: "button" %>
   <% end %>
+
+  <div id="special_button">
+    <!-- Professor button -->
+    <% if @display_edit_button %>
+      <%= link_to "Editar este curso", edit_course_path(@course), class: "button" %>
+    <% end %>
+
+    <!-- Student button -->
+    <% if @display_student_buttons %>
+      <% course_student = @course.course_students.detect { |e| e.course == @course && e.student == current_student } %>
+      <button id="abandon-button-<%= course_student.id %>" class="button" type="button" onClick="abandon_course(<%= course_student.id %>)">Abandonar Curso</button>
+    <% end %>
+  </div>
 </header>
 
 
@@ -50,26 +61,6 @@
       <tr>
         <td><b>Formato:</b></td>
         <td><i><%= @course.class_type %></i></td>
-      <tr>
-      <!-- BOTÓN QUE NOS ENVIA A LAS EVALUACIONES O TESTS.  -->
-      <tr>
-        <td colspan="2">
-          <% if student_signed_in? or professor_signed_in? or administrator_signed_in? %>
-            <% if professor_signed_in? %>
-              <% is_course_professor = @course.professor_id == current_professor.id %>
-            <% elsif student_signed_in? %>
-              <% is_course_student = CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists? %>
-            <% end %>
-
-            <% if is_course_professor || is_course_student || administrator_signed_in? %>
-              <%= link_to "Ver evaluaciones del curso", course_tests_path(@course), class: "btn btn-primary" %>
-            <% else %>
-              <button id="show-tests-button" class="btn btn-primary" disabled title="Debes pertenecer al curso">Ver evaluaciones del curso</button>
-            <% end %>
-          <% else %>
-            <button id="show-tests-button" class="btn btn-primary" disabled title="Debes pertenecer al curso">Ver evaluaciones del curso</button>
-          <% end %>
-        </td>
       <tr>
     </table>
     <% if student_signed_in? %>

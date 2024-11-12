@@ -16,6 +16,7 @@ class CoursesController < ApplicationController
     @chat = Chat.find_by(course: @course)
     @messages = Message.where(chat: @chat)
     @display_edit_button = display_edit?
+    @display_student_buttons = display_student_buttons?
     @display_course_buttons = display_buttons?
   end
 
@@ -83,12 +84,18 @@ class CoursesController < ApplicationController
     return false
   end
 
+  def display_student_buttons?
+    return student_signed_in? && @course.students.include?(current_student)
+  end
+
   def display_buttons?
-    if student_signed_in? or professor_signed_in?
+    if student_signed_in? or professor_signed_in? or administrator_signed_in?
       if student_signed_in?
         return CourseStudent.where(student: current_student, course_id: params[:id]).exists?
-      else
+      elsif professor_signed_in?
         return @course.professor == current_professor
+      else
+        return true
       end
     end
 
