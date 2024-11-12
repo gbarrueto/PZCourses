@@ -24,40 +24,7 @@
       <%= link_to "Ver evaluaciones del curso", course_tests_path(@course), class: "button" %>
     </div>
 
-  <% if (student_signed_in? && CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?) or (professor_signed_in? && @course.professor == current_professor) || administrator_signed_in? %>
-  
-  <% if student_signed_in? %>
-    <% current_user = current_student %>
-  <% elsif professor_signed_in? %>
-    <% current_user = current_professor %>
-  <% else %>
-    <% current_user = current_administrator %>
-  <% end %>
-
-  <% username = current_user.name %>
-
-  <div id="chat" data-course-id="<%= @course.id %>" data-user-name="<%=username%>" data-user-id="<%= current_user.id %>" data-user-type="<%= current_user.class.name %>">
-    <div id="messages">
-      <% if @messages %>
-        <% @messages.each do |message| %>
-          <% if message.user.class.name == 'Professor' %>
-            <div class="professor_chat_message">
-          <% elsif message.user.class.name == 'Administrator' %>
-            <div class="admin_chat_message">
-          <% else %>
-            <div>
-          <% end %>
-            <strong><%= message.user.name %> (<%= message.user.class.name %>):</strong>
-            <%= message.body %>
-          </div>
-        <% end %>
-      <% end %>
-    </div>
-    <input id="chat-input" type="text" placeholder="Type your message..." autocomplete="off">
-  </div>
-  
-<% end %>
-
+    <%= render 'components/course/chat' %>
   <% end %>
 
   <div id="special_button">
