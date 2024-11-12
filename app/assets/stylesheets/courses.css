@@ -352,6 +352,7 @@ textarea[name="course[description]"] {
   background-image: url('spiffo_teaching.png');
   background-repeat: no-repeat;
   background-size: contain;
+  background-position: center;
 }
 
 /* Courses index */
