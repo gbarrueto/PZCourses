@@ -3,10 +3,21 @@
   <%= stylesheet_link_tag 'profile', "data-turbo-track": "reload" %>
 <% end %>
 
+<% user_type = @user.class.name %>
+
 <% if student_signed_in? %>
   <% user_path = student_profile_path %>
-<% else %>
+<% elsif professor_signed_in?%>
   <% user_path = professor_profile_path %>
+<% else %>
+  <% if user_type == 'Student' %>
+    <% user_path = admin_student_profile_path(@user.id) %>
+  <% else %>
+    <% user_path = admin_professor_profile_path(@user.id) %>
+  <% end %>
+  <div class="edit_div">
+    <h2> Vista de Administrador </h2>
+  </div>
 <% end %>
 
 <div class="edit_div">

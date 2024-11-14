@@ -5,7 +5,18 @@
 
 <div class="profile_div">
 
-  <% if student_signed_in? %>
+  <% user_type = @user.class.name %>
+  
+  <% if administrator_signed_in?%>
+    <h2> Vista de Administrador </h2>
+    <% if user_type == 'Student' %>
+      <% user_str = 'Estudiante' %>
+      <% edit_path = admin_student_edit_path(@user) %>
+    <% else %>
+      <% user_str = 'Profesor' %>
+      <% edit_path = admin_professor_edit_path(@user) %>  
+    <% end %>
+  <% elsif student_signed_in? %>
     <% user_str = 'Estudiante' %>
     <% edit_path = edit_student_profile_path(@user) %>
   <% else %>

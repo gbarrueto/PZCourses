@@ -14,7 +14,7 @@
     <tbody>
       <% @professors.each do |professor| %>
         <tr>
-          <td><%= professor.name %></td>
+          <td><%= link_to professor.name, admin_professor_profile_path(professor.id) %></td>
           <td><%= professor.description %></td>
           <td><%= professor.phone %></td>
           <td><%= professor.email %></td>
