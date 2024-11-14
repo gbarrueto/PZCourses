@@ -14,6 +14,9 @@ class CoursesController < ApplicationController
     @course = Course.find(params[:id])
     @chat = Chat.find_by(course: @course)
     @messages = Message.where(chat: @chat)
+    if current_student && Request.where(student_id: current_student.id, requested_course_id: @course.id).exists?
+      @request = Request.find_by(student_id: current_student.id, requested_course_id: @course.id)
+    end
   end
 
   # GET /courses/new
