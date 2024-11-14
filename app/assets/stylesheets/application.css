@@ -129,6 +129,27 @@ p {
   align-content: center;
 }
 
+
+/* Inputs */
+.input_box {
+  padding: 0 2%;
+  border: none;
+  border-radius: 5%;
+  background-color: transparent;
+  background-image: url('pz_icons/UI/ui.png');
+  background-size: 864% 2500%;
+  background-repeat: no-repeat;
+  background-position: 0.1% 96%;
+  color: var(--colors-night-4);
+  transition: .3s;
+}
+.input_box:hover, .input_box:focus {
+  color: var(--colors-extra-1);
+  outline: none;
+  box-shadow: 0 0 1em 1px var(--colors-map-grass-trees);
+}
+
+
 /* Buttons */
 .button {
   border: 1px solid var(--colors-map-dirt);
