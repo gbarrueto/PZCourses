@@ -544,6 +544,24 @@ textarea[name="course[description]"] {
   height: 100%;
   width: 100%;
   margin: 0 2%;
+  border: none;
+  border-radius: 5%;
+  background-color: transparent;
+  background-image: url('pz_icons/UI/ui.png');
+  background-size: 865% 2500%;
+  background-repeat: no-repeat;
+  background-position: 0.1% 96%;
+  color: var(--colors-night-4);
+  transition: .3s;
+}
+#chat-input:hover {
+  color: var(--colors-extra-1);
+}
+#chat-input:focus {
+  color: var(--colors-extra-1);
+}
+#chat-input:focus #chat_interactable {
+  opacity: 1;
 }
 
 #course_container {
