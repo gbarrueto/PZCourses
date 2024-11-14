@@ -627,12 +627,6 @@ textarea[name="course[description]"] {
   width: auto;
 }
 
-.section_header {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  gap: 5%;
-}
 #review_section_header {
   justify-content: space-between;
   border-bottom: 1px solid;
