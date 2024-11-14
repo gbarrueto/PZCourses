@@ -5,7 +5,7 @@ class ProfessorsController < ApplicationController
   before_action :admin_or_professor, only: [:profile, :courses, :edit, :update]
   
   def profile
-    @user = Professor.find(current_professor.id)
+    @user = current_professor
   end
 
   def courses
@@ -18,11 +18,11 @@ class ProfessorsController < ApplicationController
   end
 
   def edit
-    @user = Professor.find(current_professor.id)
+    @user = current_professor
   end
 
   def update
-    @user = Professor.find(current_professor.id)
+    @user = current_professor
     if @user.update(professor_params)
       redirect_to professor_profile_path, notice: "Updated"
     else

@@ -3,19 +3,15 @@ class StudentsController < ApplicationController
   before_action :authenticate_student!, only: [:profile, :edit, :update]
 
   def profile
-    if student_signed_in?
-      @user = Student.find(current_student.id)
-    else
-      redirect_to '/students/sign_in'
-    end
+    @user = current_student
   end
 
   def edit
-    @user = Student.find(current_student.id)
+    @user = current_student
   end
 
   def update
-    @user = Student.find(current_student.id)
+    @user = current_student
     if @user.update(student_params)
       redirect_to student_profile_path, notice: "Updated"
     else
