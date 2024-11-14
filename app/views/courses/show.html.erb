@@ -49,8 +49,9 @@
     <div id="course_title_container" class="section_header">
       <!-- Request Button -->
       <% if student_signed_in? && !@display_course_buttons && !@course.requests.detect { |request| request.student == current_student } %>
-        <button id="request-join-button-<%= @course.id %>" class="button show_course_request_button" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
-        <button id="request-cancel-button-<%= @request.id %>" class="button" type="button" onClick="request_cancel_request(<%= @request.id %>)">Cancelar solicitud</button>
+        <button id="request-join-button-<%= @course.id %>" class="button show_course_request_button" type="button" onClick="request_join_course_show(<%= @course.to_json %>, <%= @course.professor.id %>, <%= current_student.to_json %>)">Solicitar Unirse</button>
+      <% elsif student_signed_in? && @course.requests.detect { |request| request.student == current_student } %>
+        <button id="request-cancel-button-<%= @request.id %>" class="button" type="button" onClick="request_cancel_request(<%= @request.id %>, <%= @course.to_json %>, <%= current_student.to_json %>)">Cancelar solicitud</button>
       <% end %>
 
       <!-- Title -->
@@ -113,9 +114,43 @@
 
 
 
-
-
 <script>
+  function change_to_cancel_button(request_button, request_id, course, current_student) {
+    request_button.style.boxShadow = '0 0 20px .5em green';
+    // Obtener container de botones
+    const buttons_container = request_button.parentElement;
+    // Setear nuevo botón para cancelar
+    const cancel_button = document.createElement('button');
+    cancel_button.setAttribute('id', `request-cancel-button-${request_id}`);
+    cancel_button.setAttribute('class', 'button show_course_request_button');
+    cancel_button.setAttribute('type', 'button');
+    cancel_button.textContent = 'Cancelar solicitud';
+    cancel_button.onclick = () => request_cancel_request(request_id, course, current_student);
+    setTimeout(() => {
+      request_button.style.display = 'none';
+      buttons_container.insertBefore(cancel_button, request_button);
+      request_button.remove();
+    }, 1000);
+  }
+
+  function change_to_request_button(cancel_button, course, current_student) {
+    cancel_button.style.boxShadow = '0 0 20px .5em green';
+    // Obtener container de botones
+    const buttons_container = cancel_button.parentElement;
+    // Setear nuevo botón para cancelar
+    const request_button = document.createElement('button');
+    request_button.setAttribute('id', `request-join-button-${course.id}`);
+    request_button.setAttribute('class', 'button show_course_request_button');
+    request_button.setAttribute('type', 'button');
+    request_button.textContent = 'Solicitar Unirse';
+    request_button.onclick = () => request_join_course_show(course, course.professor_id, current_student);
+    setTimeout(() => {
+      cancel_button.style.display = 'none';
+      buttons_container.insertBefore(request_button, cancel_button);
+      cancel_button.remove();
+    }, 1000);
+  }
+
   function abandon_course(course_student_id) {
     const abandon_button = document.getElementById(`abandon-button-${course_student_id}`);
     abandon_button.disabled = true;
@@ -142,9 +177,8 @@
     });
   }
 
-  function request_cancel_request(request_id) {
+  function request_cancel_request(request_id, course, current_student) {
     const request_cancel_button = document.getElementById(`request-cancel-button-${request_id}`);
-    const notice_element = document.getElementById('request_notice');
     request_cancel_button.disabled = true;
 
     fetch(`/requests/${request_id}`, {
@@ -156,9 +190,7 @@
     })
     .then(response => {
       if (response.ok) {
-        notice_element.textContent = 'Solicitud cancelada correctamente.';
-        notice_element.style.color = 'green';
-        window.location.reload();
+        change_to_request_button(request_cancel_button, course, current_student);
       }
       else {
         alert("Couldn't cancel request");
@@ -171,16 +203,14 @@
     });
   }
 
-  function request_join_course(course_id, professor_id, student_id) {
-    const request_button = document.getElementById(`request-join-button-${course_id}`);
+  function request_join_course_show(course, professor_id, current_student) {
+    const request_button = document.getElementById(`request-join-button-${course.id}`);
     request_button.disabled = true;
-
-    const notice_element = document.getElementById('request_notice');
 
     const request_data = {
       request: {
-        student_id: student_id,
-        requested_course_id: course_id,
+        student_id: current_student.id,
+        requested_course_id: course.id,
         professor_id: professor_id,
         description: "",
         date_course_range: "30-10-24",
@@ -200,19 +230,13 @@
     .then(response => response.json())
     .then(data => {
       if (data.id) {
-        notice_element.textContent = 'Solicitud enviada correctamente.';
-        notice_element.style.color = 'green';
-        window.location.reload();
+        change_to_cancel_button(request_button, data.id, course, current_student);
       }
       else {
-        notice_element.textContent = 'No se pudo enviar la solicitud.';
-        notice_element.style.color = 'red';
         request_button.disabled = false;
       }
     })
     .catch(error => {
-      notice_element.textContent = 'Ocurrió un error al enviar la solicitud.';
-      notice_element.style.color = 'red';
       console.error('Error:', error)
       request_button.disabled = false;
     });
