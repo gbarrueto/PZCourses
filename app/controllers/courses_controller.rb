@@ -1,6 +1,7 @@
 require 'date'
 
 class CoursesController < ApplicationController
+  layout 'courses'
 
   before_action :authenticate_professor! , only: [:new, :create, :edit, :update]
   before_action :authorize_professor, only: [:edit, :update]
@@ -14,9 +15,12 @@ class CoursesController < ApplicationController
     @course = Course.find(params[:id])
     @chat = Chat.find_by(course: @course)
     @messages = Message.where(chat: @chat)
-    if current_student && Request.where(student_id: current_student.id, requested_course_id: @course.id).exists?
-      @request = Request.find_by(student_id: current_student.id, requested_course_id: @course.id)
-    end
+    @request = Request.find_by(student_id: current_student.id, requested_course_id: @course.id)
+    
+    # Display variables.
+    @display_edit_button = display_edit?
+    @display_student_buttons = display_student_buttons?
+    @display_course_buttons = display_buttons?
   end
 
   # GET /courses/new
@@ -76,10 +80,35 @@ class CoursesController < ApplicationController
     end
   end
 
+  def display_edit?
+    unless !professor_signed_in?
+      return current_professor == @course.professor
+    end
+    return false
+  end
+
+  def display_student_buttons?
+    return student_signed_in? && @course.students.include?(current_student)
+  end
+
+  def display_buttons?
+    if student_signed_in? or professor_signed_in? or administrator_signed_in?
+      if student_signed_in?
+        return CourseStudent.where(student: current_student, course_id: params[:id]).exists?
+      elsif professor_signed_in?
+        return @course.professor == current_professor
+      else
+        return true
+      end
+    end
+
+    return false
+  end
+
 
 
   def course_params
-    params.require(:course).permit(:professor_id, :description, :title, :people_amount, :date, :class_type, :questions_quizz, 
+    params.require(:course).permit(:professor_id, :description, :title, :people_amount, :date, :class_type, :course_image, :questions_quizz, 
                                    tests_attributes: [:id, :name, :contents, :questions_amount, :_destroy, 
                                                       questions_attributes: [:id, :body, :feedback, :_destroy, 
                                                                              alternatives_attributes: [:id, :body, :correct, :_destroy]

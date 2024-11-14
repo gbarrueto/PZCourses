@@ -1,4 +1,5 @@
 class TestsController < ApplicationController
+  layout 'courses'
 
   before_action :authorize_student_or_professor, only: [:show, :index]
   before_action :authorize_professor_edit, only: [:new, :create, :edit, :update]

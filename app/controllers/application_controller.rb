@@ -1,6 +1,11 @@
 class ApplicationController < ActionController::Base
+  layout 'application'
+
   # Para permitir los parámetros adicionales en la creación de un usuario (registro)
   before_action :configure_permitted_parameters, if: :devise_controller?
+
+  def index
+  end
 
   protected
 

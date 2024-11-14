@@ -24,6 +24,10 @@
       <%= f.input :class_type, collection: Course::CLASS_TYPES, label: "Formato", prompt: "Seleccione una modalidad" %>
     </div>
 
+    <div id='image-input'>
+      <%= f.input :course_image, label: "Imagen de curso" %>
+    </div>
+
     <div id='btn-Test' class="centered-button">
       <%= link_to_add_test 'Agregar Evaluación', f, :tests, class: 'btn btn-primary' %>
     </div>

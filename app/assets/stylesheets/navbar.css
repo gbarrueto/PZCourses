@@ -1,16 +1,45 @@
 
+.navbar {
+  --bs-navbar-color: var(--navbar-font-color);
+
+  background: linear-gradient(0deg, var(--navbar-effect-color), transparent);
+  border-bottom: 1px solid var(--navbar-border-color);
+  padding: 1.5vw 0;
+
+  font-size: 1.2vw;
+}
+
+.navbar-nav {
+  --bs-nav-link-hover-color: var(--navbar-font-color);
+}
+
 /* Logo */
 .navbar-brand {
+  color: var(--navbar-font-color);
   transition: 0.3s;
   display: flex;
+  font-size: var(--font-general-size);
+  padding: 0 1vw;
+  margin: 0;
 }
 
 .navbar-brand:hover {
+  color: var(--navbar-font-color);
   transform: scale(1.1);
 }
 .navbar-brand:active {
   transform: scale(0.9);
   transition: .3s;
+}
+
+.navbar-brand img {
+  width: 3.5vw;
+  height: 3.5vw;
+}
+.navbar-brand p {
+  margin: 0 .5vw;
+  align-self: center;
+  font-style: italic;
 }
 
 /* Navbar messages */
@@ -21,11 +50,17 @@
 
 /* Navbar items */
 .nav-item {
+  color: var(--navbar-font-color);
   transition: .3s;
   align-content: center;
+  padding: 0 1vw;
 }
 
 .nav-item:hover {
+  background: var(--navbar-hover-backgound-image);
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
   transform: scale(1.1);
   transition: .3s;
 }
@@ -34,58 +69,48 @@
   transform: scale(0.9);
 }
 
-#optionsBubble {
-  position: absolute;
-  top: 80px;
-  left: 90%;
-  transform: translateX(-50%);
-  padding: 30px;
-  background-color: white;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  flex-direction: row;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-  z-index: 100;
-}
-
 .hidden {
-
   display: none;
-  
-}
-
-.btn:hover #optionsBubble {
-  display: flex; /* Mostramos la burbuja al hacer hover */
 }
 
 .session_button {
-  margin: 3px 15px;
-  padding: 5px;
-  font-size: 16px;
   background-color: transparent; /* Fondo transparente */
   color: rgb(52, 146, 222); /* Color de texto */
   border: none; /* Sin borde */
-  text-align: left; /* Alinear texto a la izquierda */
   cursor: pointer; /* Cambiar el cursor a pointer */
   transition: color 0.3s; /* Suavizar la transición del color */
 }
-
-.bubble_button_1 {
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  padding: 10px;
-  margin: 10px 10px;
-  background-color: #007bff; /* Azul Bootstrap */
-  color: #fff; /* Texto blanco */
-  border-color: #007bff; /* Borde azul */
+.session_item:hover {
+  background-image: url('questionmark.png');
+}
+.profile_item:hover {
+  background: none;
 }
 
-.bubble_button_2 {
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  padding: 10px;
-  margin: 10px 8px;
-  background-color: #5a6268;
-  color: #fff; /* Texto blanco */
-  border-color: #6c757d; /* Borde gris */
+#logout_button {
+  color: red;
+}
+#logout_button:hover {
+  background-image: none;
+}
+
+
+/* Session Modal */
+.modal-content {
+  background-color: var(--main-background-color);
+}
+
+.modal-header {
+  justify-content: center;
+}
+
+.modal-body {
+  display: flex;
+  justify-content: space-around;
+  margin: 1vw 0;
+}
+
+.close {
+  position: absolute;
+  right: 5%;
 }
