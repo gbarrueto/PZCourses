@@ -30,7 +30,7 @@ Rails.application.routes.draw do
 
   # RUTAS TEST HISTORIAl
   
-  resources :test_historials, only: [:new, :create, :show]
+  resources :test_historials, only: [:new, :create, :show, :destroy]
 
   resources :mailboxes
   resources :messages
@@ -40,9 +40,9 @@ Rails.application.routes.draw do
   get 'students/profile', to: 'students#profile', as: 'student_profile'
   get 'students/edit', to: 'students#edit', as: 'edit_student_profile'
   patch 'students/update', to: 'students#update', as: 'update_student_profile'
+  delete 'students/:id', to: 'students#destroy'
 
   # RUTAS PROFESSOR
-
   get 'professors/profile', to: 'professors#profile', as: 'professor_profile'
   get 'professors/edit', to: 'professors#edit', as: 'edit_professor_profile'
   get 'professors/courses', to: 'professors#courses', as: 'professor_courses'

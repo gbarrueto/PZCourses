@@ -46,9 +46,42 @@
 
   </div>
 
-  <div class="button_div">
+  <div class="button_div" id="account_buttons">
     <%= link_to "Editar perfil", edit_path, class: "button" %>
+    <button id="delete-account-<%= current_student.id %>" class="button" type="button" onClick="delete_account(<%= current_student.id %>)">Eliminar cuenta</button>
   </div>
 
 </div>
 
+
+
+<script>
+  function delete_account(student_id) {
+    const abandon_button = document.getElementById(`delete-account-${student_id}`);
+    const notice_element = document.getElementById('account_buttons');
+    abandon_button.disabled = true;
+
+    fetch(`/students/${student_id}`, {
+      method: 'DELETE',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+        'Content-Type': 'application/json'
+      }
+    })
+    .then(response => {
+      if (response.ok) {
+        notice_element.textContent = 'Cuenta eliminada correctamente.';
+        notice_element.style.color = 'green';
+        window.location.reload();
+      }
+      else {
+        alert("La cuenta no pudo ser eliminada");
+        abandon_button.disabled = false;
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error)
+      abandon_button.disabled = false;
+    });
+  }
+</script>
