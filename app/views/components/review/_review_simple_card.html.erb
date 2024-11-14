@@ -1,0 +1,20 @@
+
+<div class="review_simple_card">
+
+  <span id="review_section_header" class="section_header">
+    <ul class="horizontal_elements">
+      <% if review.student.profile_image.representable? %>
+        <%= image_tag review.student.profile_image %>
+      <% end %>
+      <p><%= review.student.name %></p>
+    </ul>
+    <ul class="horizontal_elements">
+      <% for i in 0...review.calification do %>
+        <li class="calification"></li>
+      <% end %>
+    </ul>
+  </span>
+
+  <p><%= review.body %></p>
+
+</div>

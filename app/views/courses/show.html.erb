@@ -15,170 +15,101 @@
 </style>
 
 
-<div>
-  <% if professor_signed_in? %>
-    <% if @course.professor_id == current_professor.id %>
-      <%= link_to "Editar este curso", edit_course_path(@course), class: "button" %> |
-    <% else %>
-      <button id="edit-test-button" class="btn btn-secondary" disabled=true style= "--bs-btn-padding-y: 4px
-      ;">Editar este curso</button> |
-    <%end%>
-  <% end %>
-  <%= link_to "Ir a cursos", courses_path, class: "button" %>
-  <% if student_signed_in? %>
-    | <%= link_to "Ir a mis cursos", course_students_path, class: "button" %>
-  <% end %>
-
-  <% if student_signed_in? %>
-    <% if CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists? %>
-      <%= link_to 'Anuncios', mailbox_path(Mailbox.find_by(course_id: @course.id)), class: 'button' %>
-      <%= link_to 'Contenido', course_sections_path(@course), class: 'button' %>
-    <% end %>
-  <% elsif professor_signed_in? && @course.professor_id == current_professor.id %>
-    <%= link_to 'Anuncios', mailbox_path(Mailbox.find_by(course_id: @course.id)), class: 'button' %>
-    <%= link_to 'Contenido', course_sections_path(@course), class: 'button' %>
-  <% else %>
-    <button id="show-content-button" class="btn btn-primary" disabled=true>Ver contenido del curso</button>
-  <% end %>
-</div>
-
-<div style = "display: flex; justify-content: space-between;">
-  <div style = "margin: 0 10px; flex: 1;">
-    <table class="styled-table">
-      <tr>
-        <td><b>Título:</b></td>
-        <td><i><%= @course.title %></i></td>
-      <tr>
-      <tr>
-        <td><b>Descripcion:</b></td>
-        <td><i><%= @course.description %></i></td>
-      <tr>
-      <tr>
-        <td><b>Cantidad de alumnos:</b></td>
-        <td><i><%= @course.people_amount %></i></td>
-      <tr>
-      <tr>
-        <td><b>Fecha:</b></td>
-        <td><i><%= @course.date %></i></td>
-      <tr>
-      <tr>
-        <td><b>Formato:</b></td>
-        <td><i><%= @course.class_type %></i></td>
-      <tr>
-      <!-- BOTÓN QUE NOS ENVIA A LAS EVALUACIONES O TESTS.  -->
-      <tr>
-        <td colspan="2">
-          <% if student_signed_in? or professor_signed_in? or administrator_signed_in? %>
-            <% if professor_signed_in? %>
-              <% is_course_professor = @course.professor_id == current_professor.id %>
-            <% elsif student_signed_in? %>
-              <% is_course_student = CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists? %>
-            <% end %>
-
-            <% if is_course_professor || is_course_student || administrator_signed_in? %>
-              <%= link_to "Ver evaluaciones del curso", course_tests_path(@course), class: "btn btn-primary" %>
-            <% else %>
-              <button id="show-tests-button" class="btn btn-primary" disabled title="Debes pertenecer al curso">Ver evaluaciones del curso</button>
-            <% end %>
-          <% else %>
-            <button id="show-tests-button" class="btn btn-primary" disabled title="Debes pertenecer al curso">Ver evaluaciones del curso</button>
-          <% end %>
-        </td>
-      <tr>
-    </table>
-    <% if student_signed_in? %>
-
-      <div style="display:flex;">
-
-          <!-- Request exists -->
-          <% if Request.where(student_id: current_student.id, requested_course_id: @course.id).exists? %>
-            <!-- Disabled button, non-clickable, grey shaded. Solicitud pendiente -->
-            <button id="request-join-button-<%= @course.id %>" class="btn btn-primary" type="button" disabled=true style="background-color: #009879; border-color: #0a6b26">Solicitud Pendiente</button>
-          
-          <!-- Student is not in the course -->
-          <% elsif !CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?%>
-            <button id="request-join-button-<%= @course.id %>" class="button" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
-          
-          <!-- Student in the course -->
-          <% else %>
-            <% course_student = CourseStudent.find_by(student_id: current_student.id, course_id: @course.id) %>
-            <button id="abandon-button-<%= course_student.id %>" class="button" type="button" onClick="abandon_course(<%= course_student.id %>)">Abandonar Curso</button>
-            
-            <!-- Link_to if student haven't made a review -->
-
-            <% if !Review.where(student_id: current_student.id, course_id: @course.id).exists? %>
-              <%= link_to 'Añadir Review', new_review_path(:course_id => @course.id), class: 'button' %>
-            <% end %>
-          <% end %>
-
+<% if @display_course_buttons %>
+  <header id="show_course_header">
+      <div id="course_general_buttons">
+        <!-- General buttons -->
+        <%= link_to 'Anuncios', mailbox_path(Mailbox.find_by(course_id: @course.id)), class: 'button' %>
+        <%= link_to 'Contenido', course_sections_path(@course), class: 'button' %>
+        <%= link_to "Ver evaluaciones del curso", course_tests_path(@course), class: "button" %>
       </div>
-      <p id="request_notice"></p>
 
-    <% end %>
-  <div style = "margin: 0 10px; flex: 1;">
-  <h2>Reviews</h2>
-  <!-- Check if course has any reviews-->
+      <%= render 'components/course/chat' %>
 
-  <% if Review.where(course_id: @course.id).exists? %>
-    <table class="styled-table">
-      <thead>
-        <tr>
-          <th>Alumno</th>
-          <th>Comentario</th>
-          <th>Calificación</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% Review.where(course_id: @course.id).each do |review| %>
-          <% @student = Student.find(review.student_id) %>
-          <tr>
-            <td><%= @student.name %></td>
-            <td><%= review.body %></td>
-            <td><%= review.calification %></td>
-          </tr>
-        <% end %>
-      </tbody>
-    </table>
+    <div id="special_button">
+      <!-- Professor button -->
+      <% if @display_edit_button %>
+        <%= link_to "Editar este curso", edit_course_path(@course), class: "button" %>
+      <% end %>
 
-  <% else %>
-    <p>No reviews yet</p>
-  <% end %>
-</div>
-  </div>
-
-<% if (student_signed_in? && CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?) or (professor_signed_in? && @course.professor == current_professor) || administrator_signed_in? %>
-  
-  <% if student_signed_in? %>
-    <% current_user = current_student %>
-  <% elsif professor_signed_in? %>
-    <% current_user = current_professor %>
-  <% else %>
-    <% current_user = current_administrator %>
-  <% end %>
-
-  <% username = current_user.name %>
-
-  <div id="chat" data-course-id="<%= @course.id %>" data-user-name="<%=username%>" data-user-id="<%= current_user.id %>" data-user-type="<%= current_user.class.name %>">
-    <div id="messages" style="border: 1px solid black; overflow-y: auto; height: 60vh; width: 80vh">
-      <% if @messages %>
-        <% @messages.each do |message| %>
-          <% if message.user.class.name == 'Professor' %>
-            <div class="professor_chat_message">
-          <% elsif message.user.class.name == 'Administrator' %>
-            <div class="admin_chat_message">
-          <% else %>
-            <div>
-          <% end %>
-            <strong><%= message.user.name %> (<%= message.user.class.name %>):</strong>
-            <%= message.body %>
-          </div>
-        <% end %>
+      <!-- Student button -->
+      <% if @display_student_buttons %>
+        <% course_student = @course.course_students.detect { |e| e.course == @course && e.student == current_student } %>
+        <button id="abandon-button-<%= course_student.id %>" class="button" type="button" onClick="abandon_course(<%= course_student.id %>)">Abandonar Curso</button>
       <% end %>
     </div>
-    <input id="chat-input" type="text" placeholder="Type your message..." autocomplete="off" style="width: 100%;">
-  </div>
-  
+  </header>
 <% end %>
+
+
+
+<div id="course_container" class="container">
+  <div id="course_info_container" class="container">
+
+    <div id="course_title_container" class="section_header">
+      <!-- Request Button -->
+      <% if !@display_course_buttons && !@course.requests.detect { |request| request.student == current_student } %>
+        <button id="request-join-button-<%= @course.id %>" class="button show_course_request_button" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
+      <% end %>
+
+      <!-- Title -->
+      <h1><%= @course.title %></h1>
+    </div>
+
+    <!-- Professor -->
+    <span id="course_professor_container">
+      <!-- Cargar imagen -->
+      <% if @course.professor.profile_image.representable? %>
+        <%= image_tag @course.professor.profile_image, id: 'course_professor_image', alt: "Professor Image" %>
+      <% else %>
+        <p><em>- Profesor sin imagen -</em></p>
+      <% end %>
+      <p><%= @course.professor.name %></p>
+    </span>
+
+    <!-- Description -->
+    <p><%= @course.description %></p>
+
+    <!-- Course left info -->
+    <span id="course_details_container">
+      <span>
+        <b>Cantidad de alumnos</b>
+        <p><%= @course.people_amount %></p>
+      </span>
+      <span>
+        <b>Formato</b>
+        <p><%= @course.class_type %></p>
+      </span>
+      <span>
+        <b>Fecha</b>
+        <p><%= @course.date %></p>
+      </span>
+    </span>
+  </div>
+
+  <!-- Reviews -->
+  <div id="reviews_container" class="container">
+    <div class="section_header">
+      <h1>Reviews</h1>
+      <!-- Link_to if student haven't made a review -->
+      <% if @display_student_buttons && !@course.reviews.detect { |review| review.student == current_student } %>
+        <%= link_to 'Añadir Review', new_review_path(:course_id => @course.id), class: 'button' %>
+      <% end %>
+    </div>
+
+    <div id="reviews_container_cards" class="container">
+      <!-- Check if course has any reviews-->
+      <% if @course.reviews.length != 0 %>
+        <% @course.reviews.each do |review| %>
+          <%= render 'components/review/review_simple_card', review: review %>
+        <% end %>
+      <% else %>
+        <p>No reviews yet</p>
+      <% end %>
+    </div>
+  </div>
+
+
 
 
 
