@@ -94,6 +94,7 @@
           <% if Request.where(student_id: current_student.id, requested_course_id: @course.id).exists? %>
             <!-- Disabled button, non-clickable, grey shaded. Solicitud pendiente -->
             <button id="request-join-button-<%= @course.id %>" class="btn btn-primary" type="button" disabled=true style="background-color: #009879; border-color: #0a6b26">Solicitud Pendiente</button>
+            <button id="request-cancel-button-<%= @request.id %>" class="button" type="button" onClick="request_cancel_request(<%= @request.id %>)">Cancelar solicitud</button>
           
           <!-- Student is not in the course -->
           <% elsif !CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?%>
@@ -210,6 +211,35 @@
     });
   }
 
+    function request_cancel_request(request_id) {
+    const request_cancel_button = document.getElementById(`request-cancel-button-${request_id}`);
+    const notice_element = document.getElementById('request_notice');
+    request_cancel_button.disabled = true;
+
+    fetch(`/requests/${request_id}`, {
+      method: 'DELETE',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+        'Content-Type': 'application/json'
+      }
+    })
+    .then(response => {
+      if (response.ok) {
+        notice_element.textContent = 'Solicitud cancelada correctamente.';
+        notice_element.style.color = 'green';
+        window.location.reload();
+      }
+      else {
+        alert("Couldn't cancel request");
+        request_cancel_button.disabled = false;
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error)
+      request_cancel_button.disabled = false;
+    });
+  }
+
   function request_join_course(course_id, professor_id, student_id) {
     const request_button = document.getElementById(`request-join-button-${course_id}`);
     request_button.disabled = true;
@@ -241,6 +271,7 @@
       if (data.id) {
         notice_element.textContent = 'Solicitud enviada correctamente.';
         notice_element.style.color = 'green';
+        window.location.reload();
       }
       else {
         notice_element.textContent = 'No se pudo enviar la solicitud.';
