@@ -635,6 +635,10 @@ textarea[name="course[description]"] {
   padding-bottom: 2%;
 }
 
+.review_author_section {
+  width: 100%;
+}
+
 .horizontal_elements {
   list-style-type: none;
   display: flex;
