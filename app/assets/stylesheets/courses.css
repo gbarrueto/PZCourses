@@ -582,3 +582,9 @@ textarea[name="course[description]"] {
   height: 80%;
   width: auto;
 }
+
+#course_title_container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
