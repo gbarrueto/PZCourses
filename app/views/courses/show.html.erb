@@ -46,7 +46,7 @@
 <div id="course_container" class="container">
   <div id="course_info_container" class="container">
 
-    <div id="course_title_container">
+    <div id="course_title_container" class="section_header">
       <!-- Request Button -->
       <% if !@display_course_buttons && !@course.requests.detect { |request| request.student == current_student } %>
         <button id="request-join-button-<%= @course.id %>" class="button show_course_request_button" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
@@ -88,37 +88,20 @@
   </div>
 
   <div id="reviews_container" class="container">
-    <h1>Reviews</h1>
-    <% if @display_student_buttons %>
+    <div class="section_header">
+      <h1>Reviews</h1>
       <!-- Link_to if student haven't made a review -->
-      <% if !@course.reviews.detect { |review| review.student == current_student } %>
+      <% if @display_student_buttons && !@course.reviews.detect { |review| review.student == current_student } %>
         <%= link_to 'Añadir Review', new_review_path(:course_id => @course.id), class: 'button' %>
       <% end %>
-    <% end %>
+    </div>
 
     <div style = "margin: 0 10px; flex: 1;">
-    <!-- Check if course has any reviews-->
-    <% if Review.where(course_id: @course.id).exists? %>
-      <table class="styled-table">
-        <thead>
-          <tr>
-            <th>Alumno</th>
-            <th>Comentario</th>
-            <th>Calificación</th>
-          </tr>
-        </thead>
-        <tbody>
-          <% Review.where(course_id: @course.id).each do |review| %>
-            <% @student = Student.find(review.student_id) %>
-            <tr>
-              <td><%= @student.name %></td>
-              <td><%= review.body %></td>
-              <td><%= review.calification %></td>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
-
+      <!-- Check if course has any reviews-->
+      <% if @course.reviews.length != 0 %>
+        <% @course.reviews.each do |review| %>
+          <%= render 'components/review/review_simple_card', review: review %>
+        <% end %>
       <% else %>
         <p>No reviews yet</p>
       <% end %>
