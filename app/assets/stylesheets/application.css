@@ -121,6 +121,13 @@ p {
 .left-align {
   justify-content: left;
 }
+.center-align {
+  justify-content: center;
+}
+.align-center {
+  align-items: center;
+  align-content: center;
+}
 
 /* Buttons */
 .button {

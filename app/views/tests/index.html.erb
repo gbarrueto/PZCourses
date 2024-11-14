@@ -9,28 +9,34 @@
 
   <!-- Si está conectado un estudiante y está inscrito -->
   <% if current_student && @is_enrolled %>
-    <p><strong>Progreso en el curso:</strong> <%= @progress_percentage %>%</p>
+    <p class="section_header center-align gap-2">
+      <strong>Progreso en el curso:</strong>
+      <span class="progress_bar">
+        <span class="progress_bar_content" style="width: <%= @progress_percentage %>%"></span>
+      </span>
+      <%= @progress_percentage %>%
+    </p>
     <p><strong>Tests realizados:</strong> <%= @completed_tests_count %> de <%= @total_tests %></p>
 
     <% if @completed_tests_titles.any? %>
-    <h3>Contenidos aprendidos:</h3>
-    <ul>
-      <% @completed_tests_titles.each do |test_title| %>
-        <li><%= test_title %></li>
-      <% end %>
-    </ul>
+      <h3>Contenidos aprendidos:</h3>
+      <ul class="vertical_container center_align align-center">
+        <% @completed_tests_titles.each do |test_title| %>
+          <li><%= test_title %></li>
+        <% end %>
+      </ul>
     <% else %>
       <p>Aún no has completado ningún test en este curso.</p>
     <% end %>
   <% end %>
 
-  <table class="styled-table">
+  <table id="tests_list" class="styled-table">
     <thead>
       <tr>
         <th>Título</th>
         <th>Cantidad de preguntas</th>
-        <th>Detalles Test</th>
-        <th>Realizar Test</th>
+        <th></th>
+        <th></th>
         <th></th>
       </tr>
     </thead>
@@ -39,7 +45,7 @@
         <tr>
           <td><%= test.name %></td>
           <td><%= test.questions_amount %></td>
-          <td><%= link_to 'Ver detalles', course_test_path(@course, test), class: "btn btn-primary" %></td>
+          <td><%= link_to 'Ver detalles', course_test_path(@course, test), class: "button" %></td>
 
           <!-- Si está conectado un profesor -->
           <% if current_professor && @is_professor %>
@@ -50,7 +56,7 @@
             <% if @completed_tests_total.include?(test.id) %>
               <td>Ya has realizado esta evaluación.</td>
             <% else %>
-              <td><%= link_to 'Realizar Test', new_test_historial_path(test_id: test.id), class: "btn btn-primary" %></td>
+              <td><%= link_to 'Realizar Test', new_test_historial_path(test_id: test.id), class: "button" %></td>
             <% end %>
 
           <!-- Si está conectado un estudiante, pero no está inscrito -->

@@ -660,3 +660,25 @@ textarea[name="course[description]"] {
   display: grid;
   gap: 10%;
 }
+
+.progress_bar {
+  display: flex;
+  width: 10%;
+  /* - Height from inner element - */
+  border: 1px solid;
+  border-radius: 1em;
+}
+.progress_bar span {
+  background-color: var(--colors-zombie-4);
+  /* width: 40%; */
+  height: 1em;
+  border-radius: inherit;
+}
+
+#tests_list tbody tr {
+  border: 1px solid;
+}
+
+#tests_list td {
+  padding: 1% 0;
+}
