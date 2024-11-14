@@ -12,6 +12,7 @@
   <% username = current_user.name %>
 
   <div id="chat" data-course-id="<%= @course.id %>" data-user-name="<%=username%>" data-user-id="<%= current_user.id %>" data-user-type="<%= current_user.class.name %>">
+    <span id="chat_icon"></span>
     <div id="messages">
       <% if @messages %>
         <% @messages.each do |message| %>

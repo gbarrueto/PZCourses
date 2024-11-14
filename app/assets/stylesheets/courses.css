@@ -500,7 +500,7 @@ textarea[name="course[description]"] {
 }
 
 #chat {
-  min-width: 35%;
+  min-width: 40%;
   width: auto;
   height: 100%;
   border-radius: 5%;
@@ -513,6 +513,21 @@ textarea[name="course[description]"] {
   height: fit-content;
   max-height: 30vw;
   background-color: var(--colors-zombie-1);
+}
+#chat:hover #chat_icon {
+  transform: rotateX(180deg);
+}
+#chat_icon {
+  position: absolute;
+  top: 10%;
+  left: 0;
+  width: 1em;
+  height: 1em;
+  background-image: url('pz_icons/UI/ui.png');
+  background-size: 4500% 4500%;
+  background-repeat: no-repeat;
+  background-position: 42% 98.6%;
+  transition: .2s;
 }
 
 #messages {
@@ -542,7 +557,7 @@ textarea[name="course[description]"] {
 
 #chat-input {
   height: 100%;
-  width: 100%;
+  width: 90%;
   margin: 0 2%;
   border: none;
   border-radius: 5%;
