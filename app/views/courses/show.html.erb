@@ -48,7 +48,7 @@
 
     <div id="course_title_container" class="section_header">
       <!-- Request Button -->
-      <% if !@display_course_buttons && !@course.requests.detect { |request| request.student == current_student } %>
+      <% if student_signed_in? && !@display_course_buttons && !@course.requests.detect { |request| request.student == current_student } %>
         <button id="request-join-button-<%= @course.id %>" class="button show_course_request_button" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
       <% end %>
 
