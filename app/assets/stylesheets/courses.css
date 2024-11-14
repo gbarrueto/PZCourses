@@ -444,6 +444,7 @@ textarea[name="course[description]"] {
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
+  overflow-wrap: anywhere;
 }
 .card_back_info .dangerous_button {
   margin-top: auto;
@@ -585,6 +586,7 @@ textarea[name="course[description]"] {
   text-align: center;
   margin-top: 3vw;
   justify-content: center;
+  overflow-wrap: anywhere;
 }
 
 #course_info_container {
@@ -627,12 +629,6 @@ textarea[name="course[description]"] {
   width: auto;
 }
 
-.section_header {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  gap: 5%;
-}
 #review_section_header {
   justify-content: space-between;
   border-bottom: 1px solid;
@@ -665,4 +661,26 @@ textarea[name="course[description]"] {
   font-size: 60%;
   display: grid;
   gap: 10%;
+}
+
+.progress_bar {
+  display: flex;
+  width: 10%;
+  /* - Height from inner element - */
+  border: 1px solid;
+  border-radius: 1em;
+}
+.progress_bar span {
+  background-color: var(--colors-zombie-4);
+  /* width: 40%; */
+  height: 1em;
+  border-radius: inherit;
+}
+
+#tests_list tbody tr {
+  border: 1px solid;
+}
+
+#tests_list td {
+  padding: 1% 0;
 }

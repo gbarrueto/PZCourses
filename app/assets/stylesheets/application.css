@@ -80,6 +80,7 @@ body {
 header {
   height: 5vw;
   width: 100%;
+  display: flex;
   align-items: center;
 }
 
@@ -91,6 +92,7 @@ h1 {
 
 h2, h3 {
   font-weight: bold;
+  margin: 0 0;
 }
 
 p {
@@ -100,6 +102,34 @@ p {
 
 
 /* * * * * * Define own classes * * * * * */
+
+/* Containers */
+.vertical_container {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: 1em;
+}
+
+.section_header {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 5%;
+}
+
+.left-align {
+  justify-content: left;
+}
+.center-align {
+  justify-content: center;
+}
+.align-center {
+  align-items: center;
+  align-content: center;
+}
+
+/* Buttons */
 .button {
   border: 1px solid var(--colors-map-dirt);
   border-radius: .9vw;

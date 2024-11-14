@@ -1,60 +1,74 @@
-<h1>Evaluaciones de <%= @course.title %></h1>
 
-<!-- Si está conectado un estudiante y está inscrito -->
-<% if current_student && @is_enrolled %>
-  <p><strong>Progreso en el curso:</strong> <%= @progress_percentage %>%</p>
-  <p><strong>Tests realizados:</strong> <%= @completed_tests_count %> de <%= @total_tests %></p>
+<header class="section_header left-align">
+  <%= link_to 'Volver al curso', @course, class: 'button' %>
+  <h2><%= @course.title %></h2>
+</header>
 
-  <% if @completed_tests_titles.any? %>
-  <h3>Contenidos aprendidos:</h3>
-  <ul>
-    <% @completed_tests_titles.each do |test_title| %>
-      <li><%= test_title %></li>
-    <% end %>
-  </ul>
-  <% else %>
-    <p>Aún no has completado ningún test en este curso.</p>
-  <% end %>
-<% end %>
+<div class="container vertical_container">
+  <h1>Evaluaciones</h1>
 
-<table class="styled-table">
-  <thead>
-    <tr>
-      <th>Título</th>
-      <th>Cantidad de preguntas</th>
-      <th>Detalles Test</th>
-      <th>Realizar Test</th>
-      <th></th>
-    </tr>
-  </thead>
-  <tbody>
-    <% @tests.each do |test| %>
-      <tr>
-        <td><%= test.name %></td>
-        <td><%= test.questions_amount %></td>
-        <td><%= link_to 'Ver detalles', course_test_path(@course, test), class: "btn btn-primary" %></td>
+  <!-- Si está conectado un estudiante y está inscrito -->
+  <% if current_student && @is_enrolled %>
+    <p class="section_header center-align gap-2">
+      <strong>Progreso en el curso:</strong>
+      <span class="progress_bar">
+        <span class="progress_bar_content" style="width: <%= @progress_percentage %>%"></span>
+      </span>
+      <%= @progress_percentage %>%
+    </p>
+    <p><strong>Tests realizados:</strong> <%= @completed_tests_count %> de <%= @total_tests %></p>
 
-        <!-- Si está conectado un profesor -->
-        <% if current_professor && @is_professor %>
-          <td>Eres el profesor, no puedes realizar la evaluación.</td>
-
-        <!-- Si está conectado un estudiante y está inscrito -->
-        <% elsif current_student && @is_enrolled %>
-          <% if @completed_tests_total.include?(test.id) %>
-            <td>Ya has realizado esta evaluación.</td>
-          <% else %>
-            <td><%= link_to 'Realizar Test', new_test_historial_path(test_id: test.id), class: "btn btn-primary" %></td>
-          <% end %>
-
-        <!-- Si está conectado un estudiante, pero no está inscrito -->
-        <% elsif current_student %>
-          <td>No estás inscrito en este curso.</td>
-
-        <!-- Si no hay estudiante ni profesor conectado (opcional) -->
-        <% else %>
-          <td>No tienes acceso a este contenido.</td>
+    <% if @completed_tests_titles.any? %>
+      <h3>Contenidos aprendidos:</h3>
+      <ul class="vertical_container center_align align-center">
+        <% @completed_tests_titles.each do |test_title| %>
+          <li><%= test_title %></li>
         <% end %>
-      </tr>
+      </ul>
+    <% else %>
+      <p>Aún no has completado ningún test en este curso.</p>
     <% end %>
-  </tbody>
-</table>
+  <% end %>
+
+  <table id="tests_list" class="styled-table">
+    <thead>
+      <tr>
+        <th>Título</th>
+        <th>Cantidad de preguntas</th>
+        <th></th>
+        <th></th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @tests.each do |test| %>
+        <tr>
+          <td><%= test.name %></td>
+          <td><%= test.questions_amount %></td>
+          <td><%= link_to 'Ver detalles', course_test_path(@course, test), class: "button" %></td>
+
+          <!-- Si está conectado un profesor -->
+          <% if current_professor && @is_professor %>
+            <td>Eres el profesor, no puedes realizar la evaluación.</td>
+
+          <!-- Si está conectado un estudiante y está inscrito -->
+          <% elsif current_student && @is_enrolled %>
+            <% if @completed_tests_total.include?(test.id) %>
+              <td>Ya has realizado esta evaluación.</td>
+            <% else %>
+              <td><%= link_to 'Realizar Test', new_test_historial_path(test_id: test.id), class: "button" %></td>
+            <% end %>
+
+          <!-- Si está conectado un estudiante, pero no está inscrito -->
+          <% elsif current_student %>
+            <td>No estás inscrito en este curso.</td>
+
+          <!-- Si no hay estudiante ni profesor conectado (opcional) -->
+          <% else %>
+            <td>No tienes acceso a este contenido.</td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
