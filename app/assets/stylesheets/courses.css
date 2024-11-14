@@ -512,7 +512,7 @@ textarea[name="course[description]"] {
 #chat:hover #messages {
   height: fit-content;
   max-height: 30vw;
-  background-color: var(--colors-zombie-1);
+  background-color: var(--colors-map-dark-grass);
 }
 #chat:hover #chat_icon {
   transform: rotateX(180deg);
@@ -559,11 +559,12 @@ textarea[name="course[description]"] {
   height: 100%;
   width: 90%;
   margin: 0 2%;
+  padding: 0 2%;
   border: none;
   border-radius: 5%;
   background-color: transparent;
   background-image: url('pz_icons/UI/ui.png');
-  background-size: 865% 2500%;
+  background-size: 864% 2500%;
   background-repeat: no-repeat;
   background-position: 0.1% 96%;
   color: var(--colors-night-4);
