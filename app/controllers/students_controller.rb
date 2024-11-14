@@ -1,6 +1,6 @@
 class StudentsController < ApplicationController
 
-  before_action :authenticate_student!, only: [:profile, :edit, :update]
+  before_action :authenticate_student!, only: [:profile, :edit, :update, :destroy]
 
   def profile
     @user = current_student
@@ -16,6 +16,13 @@ class StudentsController < ApplicationController
       redirect_to student_profile_path, notice: "Updated"
     else
       render :edit, status: :unprocessable_entity 
+    end
+  end
+
+  def destroy
+    @user = Student.find(current_student.id)
+    if @user
+      @user.destroy
     end
   end
 

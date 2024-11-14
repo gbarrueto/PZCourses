@@ -688,3 +688,7 @@ textarea[name="course[description]"] {
 #tests_list td {
   padding: 1% 0;
 }
+
+#review_h1 {
+  width: -moz-available;
+}

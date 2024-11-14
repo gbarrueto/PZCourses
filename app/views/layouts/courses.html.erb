@@ -10,6 +10,72 @@
 <% end %>
 
 <%= content_for :scripts do %>
+
+  function change_to_cancel_button(request_button, request_id, course, current_student) {
+    request_button.style.boxShadow = '0 0 20px .5em green';
+    // Obtener container de botones
+    const buttons_container = request_button.parentElement;
+    // Setear nuevo botón para cancelar
+    const cancel_button = document.createElement('button');
+    cancel_button.setAttribute('id', `request-cancel-button-${request_id}`);
+    cancel_button.setAttribute('class', 'button show_course_request_button');
+    cancel_button.setAttribute('type', 'button');
+    cancel_button.textContent = 'Cancelar solicitud';
+    cancel_button.onclick = () => request_cancel_request(request_id, course, current_student);
+    setTimeout(() => {
+      request_button.style.display = 'none';
+      buttons_container.insertBefore(cancel_button, request_button);
+      request_button.remove();
+    }, 1000);
+  }
+
+
+  function change_to_request_button(cancel_button, course, current_student) {
+    cancel_button.style.boxShadow = '0 0 20px .5em green';
+    // Obtener container de botones
+    const buttons_container = cancel_button.parentElement;
+    // Setear nuevo botón para cancelar
+    const request_button = document.createElement('button');
+    request_button.setAttribute('id', `request-join-button-${course.id}`);
+    request_button.setAttribute('class', 'button show_course_request_button');
+    request_button.setAttribute('type', 'button');
+    request_button.textContent = 'Solicitar Unirse';
+    request_button.onclick = () => request_join_course_show(course, course.professor_id, current_student);
+    setTimeout(() => {
+      cancel_button.style.display = 'none';
+      buttons_container.insertBefore(request_button, cancel_button);
+      cancel_button.remove();
+    }, 1000);
+  }
+
+
+  function request_cancel_request(request_id, course, current_student) {
+    const request_cancel_button = document.getElementById(`request-cancel-button-${request_id}`);
+    request_cancel_button.disabled = true;
+
+    fetch(`/requests/${request_id}`, {
+      method: 'DELETE',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+        'Content-Type': 'application/json'
+      }
+    })
+    .then(response => {
+      if (response.ok) {
+        change_to_request_button(request_cancel_button, course, current_student);
+      }
+      else {
+        alert("Couldn't cancel request");
+        request_cancel_button.disabled = false;
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error)
+      request_cancel_button.disabled = false;
+    });
+  }
+
+
   function request_join_course(course_id, professor_id, student_id) {
     const request_button = document.getElementById(`request-join-button-${course_id}`);
     request_button.disabled = true;
@@ -53,6 +119,46 @@
     })
     .catch(error => {
       course_div.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
+      console.error('Error:', error)
+      request_button.disabled = false;
+    });
+  }
+
+
+  function request_join_course_show(course, professor_id, current_student) {
+    const request_button = document.getElementById(`request-join-button-${course.id}`);
+    request_button.disabled = true;
+
+    const request_data = {
+      request: {
+        student_id: current_student.id,
+        requested_course_id: course.id,
+        professor_id: professor_id,
+        description: "",
+        date_course_range: "30-10-24",
+        status: "Pending",
+        request_type: "Join"
+      }
+    }
+
+    fetch(`/requests`, {
+      method: 'POST',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'), // CSRF token for Rails
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(request_data)
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.id) {
+        change_to_cancel_button(request_button, data.id, course, current_student);
+      }
+      else {
+        request_button.disabled = false;
+      }
+    })
+    .catch(error => {
       console.error('Error:', error)
       request_button.disabled = false;
     });
