@@ -50,6 +50,7 @@
       <!-- Request Button -->
       <% if student_signed_in? && !@display_course_buttons && !@course.requests.detect { |request| request.student == current_student } %>
         <button id="request-join-button-<%= @course.id %>" class="button show_course_request_button" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
+        <button id="request-cancel-button-<%= @request.id %>" class="button" type="button" onClick="request_cancel_request(<%= @request.id %>)">Cancelar solicitud</button>
       <% end %>
 
       <!-- Title -->
@@ -141,6 +142,35 @@
     });
   }
 
+  function request_cancel_request(request_id) {
+    const request_cancel_button = document.getElementById(`request-cancel-button-${request_id}`);
+    const notice_element = document.getElementById('request_notice');
+    request_cancel_button.disabled = true;
+
+    fetch(`/requests/${request_id}`, {
+      method: 'DELETE',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+        'Content-Type': 'application/json'
+      }
+    })
+    .then(response => {
+      if (response.ok) {
+        notice_element.textContent = 'Solicitud cancelada correctamente.';
+        notice_element.style.color = 'green';
+        window.location.reload();
+      }
+      else {
+        alert("Couldn't cancel request");
+        request_cancel_button.disabled = false;
+      }
+    })
+    .catch(error => {
+      console.error('Error:', error)
+      request_cancel_button.disabled = false;
+    });
+  }
+
   function request_join_course(course_id, professor_id, student_id) {
     const request_button = document.getElementById(`request-join-button-${course_id}`);
     request_button.disabled = true;
@@ -172,6 +202,7 @@
       if (data.id) {
         notice_element.textContent = 'Solicitud enviada correctamente.';
         notice_element.style.color = 'green';
+        window.location.reload();
       }
       else {
         notice_element.textContent = 'No se pudo enviar la solicitud.';
