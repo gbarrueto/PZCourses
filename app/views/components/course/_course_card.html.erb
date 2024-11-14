@@ -36,9 +36,18 @@
         <% if display_request %>
           <% if !(Request.where(student_id: current_student.id, requested_course_id: course.id).exists? or CourseStudent.where(student_id: current_student.id, course_id: course.id).exists?) %>
             <button id="request-join-button-<%= course.id %>" 
-                    class= "button" type="button" 
-                    onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">
+                    class= "button" 
+                    type="button" 
+                    onClick="request_join_course_show(<%= course.to_json %>, <%= course.professor.id %>, <%= current_student.to_json %>)">
               Solicitar Unirse
+            </button>
+          <% elsif Request.where(student_id: current_student.id, requested_course_id: course.id).exists? %>
+            <% request = Request.find_by(student_id: current_student.id, requested_course_id: course.id) %>
+            <button id="request-cancel-button-<%= request.id %>" 
+                    class= "button" 
+                    type="button" 
+                    onClick="request_cancel_request(<%= request.id %>, <%= course.to_json %>, <%= current_student.to_json %>)">
+              Cancelar solicitud
             </button>
           <% end %>
         <% end %>
