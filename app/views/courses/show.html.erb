@@ -124,28 +124,6 @@
       <% end %>
     </div>
   </div>
-  <div>
-    
-    <% if false %>
-
-      <div style="display:flex;">
-
-          <!-- Request exists -->
-          <% if Request.where(student_id: current_student.id, requested_course_id: @course.id).exists? %>
-            <!-- Disabled button, non-clickable, grey shaded. Solicitud pendiente -->
-            <button id="request-join-button-<%= @course.id %>" class="btn btn-primary" type="button" disabled=true style="background-color: #009879; border-color: #0a6b26">Solicitud Pendiente</button>
-          
-          <!-- Student is not in the course -->
-          <% elsif !CourseStudent.where(student_id: current_student.id, course_id: @course.id).exists?%>
-            <button id="request-join-button-<%= @course.id %>" class="button" type="button" onClick="request_join_course(<%= @course.id %>, <%= @course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
-
-          <% end %>
-
-      </div>
-
-    <% end %>
-  
-  </div>
 
 
 
