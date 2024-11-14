@@ -1,8 +1,9 @@
 class RequestsController < ApplicationController
 
-  before_action :authenticate_professor!, only: [:index, :update, :destroy]
-
+  before_action :authenticate_professor!, only: [:index, :update]
   before_action :authenticate_student!, only: [:create]
+  # before_action :no_one_logged!, only: [:destroy]
+
 
   # GET /requests
   def index
