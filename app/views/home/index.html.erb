@@ -41,7 +41,7 @@
       <div class="row row-cols-2 g-4">
         <% @best_courses.each do |course| %>
           <div class="col">
-            <%= render 'components/course/course_card', course: course, display_request: false, display_abandon: false, display_add_review: false %>
+            <%= render 'components/course/course_card', course: course, display_request: false, display_abandon: false, display_add_review: false, display_info: true %>
           </div>
         <% end %>
       </div>

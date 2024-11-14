@@ -11,7 +11,12 @@ class CourseStudentsController < ApplicationController
 
   # GET /course_students
   def index
-    @course_students = CourseStudent.where(student_id: current_student.id)
+    @courses_user = CourseStudent.where(student_id: current_student.id)
+    @display_request = false
+    @display_abandon = false
+    @display_add_review = false
+    @display_info = false
+    render 'layouts/my_courses'
   end
   
   # GET /course_students/:id

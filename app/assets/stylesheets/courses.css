@@ -344,8 +344,15 @@ textarea[name="course[description]"] {
 
 
 #courses_container {
-  margin-top: 5vw;
   margin-bottom: 5vw;
+  
+}
+
+#courses_list {
+  background-image: url('spiffo_teaching.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
 }
 
 /* Courses index */
@@ -355,17 +362,24 @@ textarea[name="course[description]"] {
   align-items: center;
   justify-content: center;
   position: relative;
+  margin: 2vw 0;
+
+  background: radial-gradient(circle at center, var(--colors-map-dirt) 0, var(--main-background-color) 100%);
+}
+
+#index_header_create {
+  margin: 3vw 0;
 }
 
 #courses_index_create {
-  position: absolute;
-  left: 2%;
-  top: 2%;
+  /* position: absolute; */
+  /* left: 2%; */
+  /* top: 2%; */
 }
 
 
 
-/* Course card */
+/* * * * * Course card * * * * */
 .card {
   --card-bg-front: transparent;
   --card-bg-back: #d2c8a0;
@@ -411,6 +425,7 @@ textarea[name="course[description]"] {
 
 .card_front img {
   width: auto;
+  max-width: 100%;
   height: 65%;
   margin: 1vw 0;
 }
@@ -425,6 +440,14 @@ textarea[name="course[description]"] {
 .card_back_info {
   height: 70%;
   padding: 1vw 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.card_back_info .dangerous_button {
+  margin-top: auto;
 }
 .course_card_description {
   height: 90%;
@@ -450,4 +473,218 @@ textarea[name="course[description]"] {
 .card:hover .card_front {
   display: inherit;
   transform: translateY(-100%);
+}
+
+
+
+/* * * * * Show Course * * * * */
+#show_course_header {
+  display: flex;
+  justify-content: space-between;
+  height: 7vw;
+  gap: 1%;
+}
+
+#course_general_buttons {
+  width: auto;
+  max-width: 30%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1%;
+}
+
+#special_button {
+  width: auto;
+}
+
+#chat {
+  min-width: 40%;
+  width: auto;
+  height: 100%;
+  border-radius: 5%;
+  position: relative;
+}
+#chat:hover #chat_interactable {
+  opacity: 1;
+}
+#chat:hover #messages {
+  height: fit-content;
+  max-height: 30vw;
+  background-color: var(--colors-map-dark-grass);
+}
+#chat:hover #chat_icon {
+  transform: rotateX(180deg);
+}
+#chat_icon {
+  position: absolute;
+  top: 10%;
+  left: 0;
+  width: 1em;
+  height: 1em;
+  background-image: url('pz_icons/UI/ui.png');
+  background-size: 4500% 4500%;
+  background-repeat: no-repeat;
+  background-position: 42% 98.6%;
+  transition: .2s;
+}
+
+#messages {
+  max-height: 100%;
+  padding: 5%;
+  overflow-y: scroll;
+  background-color: transparent;
+  border-radius: 0 0 5% 5%;
+  transition: max-height .3s ease-in-out, background-color .3s;
+}
+
+#chat_interactable {
+  position: absolute;
+  top: 1%;
+  left: 0;
+  height: 40%;
+  width: 100%;
+  display: flex;
+  opacity: 0;
+  transition: .3s;
+  justify-content: space-around;
+}
+
+#chat_expand_button {
+  height: 100%;
+}
+
+#chat-input {
+  height: 100%;
+  width: 90%;
+  margin: 0 2%;
+  padding: 0 2%;
+  border: none;
+  border-radius: 5%;
+  background-color: transparent;
+  background-image: url('pz_icons/UI/ui.png');
+  background-size: 864% 2500%;
+  background-repeat: no-repeat;
+  background-position: 0.1% 96%;
+  color: var(--colors-night-4);
+  transition: .3s;
+}
+#chat-input:hover {
+  color: var(--colors-extra-1);
+}
+#chat-input:focus {
+  color: var(--colors-extra-1);
+}
+#chat-input:focus #chat_interactable {
+  opacity: 1;
+}
+
+#course_container {
+  display: flex;
+  text-align: center;
+  margin-top: 3vw;
+  justify-content: center;
+  overflow-wrap: anywhere;
+}
+
+#course_info_container {
+  width: 70%;
+  display: flex;
+  flex-direction: column;
+  gap: 1vw;
+  margin: 0;
+}
+
+#reviews_container {
+  width: 30%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3%;
+}
+
+#reviews_container_cards {
+  display: grid;
+  gap: 10%;
+}
+
+#course_details_container {
+  display: flex;
+  justify-content: space-around;
+}
+
+#course_professor_container {
+  height: 10%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 1% 0;
+  gap: 1vw;
+}
+
+#course_professor_image {
+  height: 80%;
+  width: auto;
+}
+
+#review_section_header {
+  justify-content: space-between;
+  border-bottom: 1px solid;
+  padding-bottom: 2%;
+}
+
+.review_author_section {
+  width: 100%;
+}
+
+.horizontal_elements {
+  list-style-type: none;
+  display: flex;
+  gap: 5%;
+  margin: 0;
+  padding: 0;
+  height: 1vw;
+  /* font-size: 60%; */
+}
+
+.calification {
+  background-image: url('pz_icons/UI/ui.png');
+  background-size: 8000% 5500%;
+  background-repeat: no-repeat;
+  background-position: 94.9% 96.2%;
+  width: 1.1vw;
+  height: 1vw;
+  image-rendering: pixelated;
+}
+
+.review_simple_card {
+  padding: 4%;
+  border: 1px solid;
+  font-size: 60%;
+  display: grid;
+  gap: 10%;
+}
+
+.progress_bar {
+  display: flex;
+  width: 10%;
+  /* - Height from inner element - */
+  border: 1px solid;
+  border-radius: 1em;
+}
+.progress_bar span {
+  background-color: var(--colors-zombie-4);
+  /* width: 40%; */
+  height: 1em;
+  border-radius: inherit;
+}
+
+#tests_list tbody tr {
+  border: 1px solid;
+}
+
+#tests_list td {
+  padding: 1% 0;
 }

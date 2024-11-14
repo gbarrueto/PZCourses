@@ -6,6 +6,7 @@
     <%= f.input_field :_destroy, as: :hidden %>
     <%= link_to 'Eliminar', '#', class: 'remove_record_test btn btn-danger' %>
     <%= f.input :name, label: "Nombre Evaluación" %>
+    <%= f.input :contents, label: "Contenidos", placeholder: "Separados por coma" %>
     <%= link_to_add_question 'Agregar Pregunta', f, :questions, class: 'btn btn-secondary' %>
   </div>
   

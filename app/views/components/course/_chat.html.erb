@@ -1,0 +1,35 @@
+
+<!-- Parámetros { course: Course } -->
+
+<% if student_signed_in? %>
+    <% current_user = current_student %>
+  <% elsif professor_signed_in? %>
+    <% current_user = current_professor %>
+  <% else %>
+    <% current_user = current_administrator %>
+  <% end %>
+
+  <% username = current_user.name %>
+
+  <div id="chat" data-course-id="<%= @course.id %>" data-user-name="<%=username%>" data-user-id="<%= current_user.id %>" data-user-type="<%= current_user.class.name %>">
+    <span id="chat_icon"></span>
+    <div id="messages">
+      <% if @messages %>
+        <% @messages.each do |message| %>
+          <% if message.user.class.name == 'Professor' %>
+            <div class="professor_chat_message">
+          <% elsif message.user.class.name == 'Administrator' %>
+            <div class="admin_chat_message">
+          <% else %>
+            <div>
+          <% end %>
+            <strong><%= message.user.name %> (<%= message.user.class.name %>):</strong>
+            <%= message.body %>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+    <div id="chat_interactable">
+      <input id="chat-input" type="text" placeholder="Type your message..." autocomplete="off">
+    </div>
+  </div>

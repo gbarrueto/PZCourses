@@ -4,73 +4,24 @@
 display_request = student_signed_in?
 display_abandon = false
 display_add_review = false
+display_info = true
 %>
 
-<div class="index_header">
+<div class="index_header">    
+  <h1> Cursos </h1>
+</div>
+
+<div id="index_header_create">
   <!-- Verificar que sea un procesor el que inició sesión. -->
   <% if professor_signed_in? %>
     <%= link_to 'Crear curso', new_course_path, id: 'courses_index_create', class: 'button text-decoration-none' %>
   <% end %>
-    
-  <h1> Cursos </h1>
 </div>
 
-<div class="row row-cols-3 g-4">
+<div id="courses_list" class="row row-cols-3 g-4">
   <% @courses.each do |course| %>
     <div class="col">
-      <%= render 'components/course/course_card', course: course, display_request: display_request, display_abandon: display_abandon, display_add_review: display_add_review %>
+      <%= render 'components/course/course_card', course: course, display_request: display_request, display_abandon: display_abandon, display_add_review: display_add_review, display_info: display_info %>
     </div>
   <% end %>
 </div>
-
-
-
-<script>
-  function request_join_course(course_id, professor_id, student_id) {
-    const request_button = document.getElementById(`request-join-button-${course_id}`);
-    request_button.disabled = true;
-
-    const course_div = document.getElementById(`back_header_${course_id}`);
-
-    const request_data = {
-      request: {
-        student_id: student_id,
-        requested_course_id: course_id,
-        professor_id: professor_id,
-        description: "",
-        date_course_range: "30-10-24",
-        status: "Pending",
-        request_type: "Join"
-      }
-    }
-
-    fetch(`/requests`, {
-      method: 'POST',
-      headers: {
-        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'), // CSRF token for Rails
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(request_data)
-    })
-    .then(response => response.json())
-    .then(data => {
-      if (data.id) {
-        // Enviada
-        course_div.style.backgroundColor = 'rgba(69, 245, 39, 0.2)';
-        setTimeout(() => {
-          course_div.style.background = 'none';
-          request_button.style.display = 'none';
-        }, 1000);
-      }
-      else {
-        course_div.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
-        request_button.disabled = false;
-      }
-    })
-    .catch(error => {
-      course_div.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
-      console.error('Error:', error)
-      request_button.disabled = false;
-    });
-  }
-</script>
