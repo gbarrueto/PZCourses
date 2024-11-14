@@ -33,8 +33,6 @@ class CoursesController < ApplicationController
     @course.people_amount = 0
     logger.info "Course Parameters: #{course_params.inspect}"
     if @course.save
-      Mailbox.new(course_id: @course.id).save
-      Chat.new(course_id: @course.id).save
       logger.info "redirect"
 
       redirect_to course_url(@course), notice: "The course and the test have been successfully created."

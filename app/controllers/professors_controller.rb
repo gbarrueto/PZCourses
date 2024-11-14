@@ -1,6 +1,8 @@
+include Authorizations
+
 class ProfessorsController < ApplicationController
 
-  before_action :authenticate_professor!, only: [:profile, :courses, :edit, :update]
+  before_action :admin_or_professor, only: [:profile, :courses, :edit, :update]
   
   def profile
     @user = Professor.find(current_professor.id)
@@ -27,4 +29,5 @@ class ProfessorsController < ApplicationController
   def professor_params
     params.require(:professor).permit(:name, :description, :profile_image, :phone, :email)
   end
+
 end

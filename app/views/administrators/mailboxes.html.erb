@@ -1,0 +1,25 @@
+<div id="mailboxes">
+  <h1> Mailbox </h1>
+  <%= link_to 'Volver' , administrator_panel_path, class: "btn btn-primary" %>
+  <table class="styled-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Curso</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @mailboxes.each do |mailbox| %>
+      <% curso = Course.where(id: mailbox.course_id).first %>
+        <tr>
+          <td><%= mailbox.id %></td>
+          <td><%= curso.title %></td>
+          <td>
+            <%= link_to 'Ver', mailbox_path(mailbox), class: "btn btn-primary" %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>  
+</div>

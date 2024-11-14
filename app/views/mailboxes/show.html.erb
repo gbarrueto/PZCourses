@@ -1,5 +1,14 @@
 
 <div class="mailbox">
+  
+  <% if administrator_signed_in? %>
+    <div>
+      <h1>Vista Admin: Mailbox</h1>
+      <%= link_to 'Volver a mailboxes' , administrator_mailboxes_path, class: "button" %>
+      <%= link_to 'Volver a cursos' , administrator_courses_path, class: "button" %>
+    </div>
+  <% end %>
+
   <h1>Anuncios curso <%= @course.title%></h1>
 
   <div class="buttons">

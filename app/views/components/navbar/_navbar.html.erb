@@ -80,15 +80,15 @@
           <% else %>
           <!-- Activar modal de opciones -->
           <li class="nav-item session_item">
-            <button id="loginBtn" class="session_button" data-bs-toggle="modal" data-bs-target="#optionsModal">Iniciar Sesión</button>
+            <button id="loginBtn" class="session_button" data-bs-toggle="modal" data-bs-target="#optionsModal_login">Iniciar Sesión</button>
           </li>
           <li class="nav-item session_item">
-            <button id="registerBtn" class="session_button" data-bs-toggle="modal" data-bs-target="#optionsModal">Registrarse</button>
+            <button id="registerBtn" class="session_button" data-bs-toggle="modal" data-bs-target="#optionsModal_reg">Registrarse</button>
           </li>
 
           <!-- Modal de opciones -->
           <% if !(professor_signed_in? or student_signed_in?)%>
-            <div id="optionsModal" class="modal fade" tabindex="-1" role="dialog">
+            <div id="optionsModal_login" class="modal fade" tabindex="-1" role="dialog">
               <div class="modal-dialog modal-dialog-centered" role="document">
                 <div class="modal-content">
                   <div class="modal-header">
@@ -100,6 +100,22 @@
                   <div class="modal-body">
                     <button id="studentLogin" type="button" class="btn btn-primary" onclick="window.location.href='/students/sign_in'" data-bs-dismiss="modal">Alumno</button>
                     <button id="professorLogin" type="button" class="btn btn-secondary" onclick="window.location.href='/professors/sign_in'" data-bs-dismiss="modal">Profesor</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="optionsModal_reg" class="modal fade" tabindex="-1" role="dialog">
+              <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h3 class="modal-title">¿Rol?</h3>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <div class="modal-body">
+                    <button id="studentLogin" type="button" class="btn btn-primary" onclick="window.location.href='/students/sign_up'" data-bs-dismiss="modal">Alumno</button>
+                    <button id="professorLogin" type="button" class="btn btn-secondary" onclick="window.location.href='/professors/sign_up'" data-bs-dismiss="modal">Profesor</button>
                   </div>
                 </div>
               </div>

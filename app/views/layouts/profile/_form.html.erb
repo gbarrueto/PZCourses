@@ -15,11 +15,20 @@
   }
 </style>
 
+<% user_type = @user.class.name %>
 
 <% if student_signed_in? %>
   <% update_path = update_student_profile_path %>
-<% else %>
+<% elsif professor_signed_in? %>
   <% update_path = update_professor_profile_path %>
+<% else %>
+
+  <% if user_type == 'Student' %>
+    <% update_path = admin_student_update_path(@user) %>
+  <% else %>
+    <% update_path = admin_professor_update_path(@user) %>
+  <% end %>
+
 <% end %>
 
 <div class="form_div">

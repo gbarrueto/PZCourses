@@ -52,12 +52,29 @@ Rails.application.routes.draw do
 
   get 'administrators/panel', to: 'administrators#panel', as: 'administrator_panel'
 
+  # Listas
+
   get 'administrators/panel/students', to: 'administrators#students', as: 'administrator_students'
   get 'administrators/panel/professors', to: 'administrators#professors', as: 'administrator_professors'
   get 'administrators/panel/courses', to: 'administrators#courses', as: 'administrator_courses'
   get 'administrators/panel/reviews', to: 'administrators#reviews', as: 'administrator_reviews'
   get 'administrators/panel/sections', to: 'administrators#sections', as: 'administrator_sections'
   get 'administrators/panel/student_courses', to: 'administrators#student_courses', as: 'administrator_student_courses'
+  get 'administrators/panel/mailboxes', to: 'administrators#mailboxes', as: 'administrator_mailboxes'
+  # Editar
+
+  get 'students/profile/:id', to: 'administrators#student_profile', as: 'admin_student_profile'
+  get 'professors/profile/:id', to: 'administrators#professor_profile', as: 'admin_professor_profile'
+  get 'students/edit/:id', to: 'administrators#student_edit', as: 'admin_student_edit'
+  get 'professors/edit/:id', to: 'administrators#professor_edit', as: 'admin_professor_edit'
+
+  # Actualizar
+
+  patch 'students/update/:id', to: 'administrators#student_update', as: 'admin_student_update'
+  patch 'professors/update/:id', to: 'administrators#professor_update', as: 'admin_professor_update'
+
+  # Eliminar
+
   delete 'administrators/panel/students/:id', to: 'administrators#destroy_student', as: 'destroy_student'
   delete 'administrators/panel/professors/:id', to: 'administrators#destroy_professor', as: 'destroy_professor'
   delete 'administrators/panel/courses/:id', to: 'administrators#destroy_course', as: 'destroy_course'
