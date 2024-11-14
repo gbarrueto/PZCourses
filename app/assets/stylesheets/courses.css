@@ -582,6 +582,14 @@ textarea[name="course[description]"] {
 #reviews_container {
   width: 30%;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3%;
+}
+
+#reviews_container_cards {
+  display: grid;
+  gap: 10%;
 }
 
 #course_details_container {

@@ -87,6 +87,7 @@
     </span>
   </div>
 
+  <!-- Reviews -->
   <div id="reviews_container" class="container">
     <div class="section_header">
       <h1>Reviews</h1>
@@ -96,7 +97,7 @@
       <% end %>
     </div>
 
-    <div style = "margin: 0 10px; flex: 1;">
+    <div id="reviews_container_cards" class="container">
       <!-- Check if course has any reviews-->
       <% if @course.reviews.length != 0 %>
         <% @course.reviews.each do |review| %>
