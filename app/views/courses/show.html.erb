@@ -49,9 +49,19 @@
     <div id="course_title_container" class="section_header">
       <!-- Request Button -->
       <% if student_signed_in? && !@display_course_buttons && !@course.requests.detect { |request| request.student == current_student } %>
-        <button id="request-join-button-<%= @course.id %>" class="button show_course_request_button" type="button" onClick="request_join_course_show(<%= @course.to_json %>, <%= @course.professor.id %>, <%= current_student.to_json %>)">Solicitar Unirse</button>
+        <button id="request-join-button-<%= @course.id %>" 
+                class="button show_course_request_button" 
+                type="button" 
+                onClick="request_join_course_show(<%= @course.to_json %>, <%= @course.professor.id %>, <%= current_student.to_json %>)">
+          Solicitar Unirse
+        </button>
       <% elsif student_signed_in? && @course.requests.detect { |request| request.student == current_student } %>
-        <button id="request-cancel-button-<%= @request.id %>" class="button" type="button" onClick="request_cancel_request(<%= @request.id %>, <%= @course.to_json %>, <%= current_student.to_json %>)">Cancelar solicitud</button>
+        <button id="request-cancel-button-<%= @request.id %>" 
+                class="button" 
+                type="button" 
+                onClick="request_cancel_request(<%= @request.id %>, <%= @course.to_json %>, <%= current_student.to_json %>)">
+          Cancelar solicitud
+        </button>
       <% end %>
 
       <!-- Title -->
