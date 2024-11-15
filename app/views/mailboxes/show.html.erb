@@ -1,5 +1,10 @@
 
-<div class="mailbox">
+<header class="section_header left-align">
+  <%= link_to 'Volver al curso', @course, class: 'button' %>
+  <h2><%= @course.title %></h2>
+</header>
+
+<div class="vertical_container pt-2">
   
   <% if administrator_signed_in? %>
     <div>
@@ -9,25 +14,27 @@
     </div>
   <% end %>
 
-  <h1>Anuncios curso <%= @course.title%></h1>
+  <h1>Anuncios</h1>
 
   <div class="buttons">
     <% if professor_signed_in? %>
       <%= link_to 'Crear anuncio', new_message_path(:mailbox_id => @mailbox.id), class: 'button' %>
     <% end %>
-    <%= link_to 'Volver al curso', course_path(@course), class: 'button' %>
   </div>
+
+  <hr>
 
   <div class="messages">
 
-    <% Message.where(mailbox_id: @mailbox.id).reverse.each do |message| %>
+    <% @mailbox.messages.reverse.each do |message| %>
       <div class="message">
         <div class="message_head">
           <h3><%= message.user.name %></h3>
-          <h6><%= l message.created_at.in_time_zone('Santiago'), format: :short %></h6>
+          <h6><%= message.created_at.in_time_zone('Santiago').strftime('%d-%m-%Y %T') %></h6>
         </div>
-        <p><%= message.body %></p>
+        <p><%= simple_format(message.body.gsub(/\n{2,}/, "\n<br>\n")) %></p>
       </div>
+      <hr>
     <% end %>
 
   </div>
