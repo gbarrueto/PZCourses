@@ -815,3 +815,12 @@ textarea[name="course[description]"] {
   padding-top: 1%;
   gap: 0;
 }
+
+#button_alumni {
+  position: absolute;
+  left: 1%;
+  margin-top: 1%;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  padding: 1%;
+}
