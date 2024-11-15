@@ -12,6 +12,8 @@ class ApplicationController < ActionController::Base
     @user = params[:role].capitalize.constantize.find(params[:id])
     route = params[:role].downcase + "s/profile"
 
+    @display_buttons = display_buttons?
+
     render route
   end
 
@@ -32,6 +34,16 @@ class ApplicationController < ActionController::Base
     else
       root_path
     end
+  end
+
+  
+  private
+
+  def display_buttons?
+    unless current_administrator or current_user == @user
+      return false
+    end
+    return true
   end
 
 end

@@ -6,6 +6,7 @@ class ProfessorsController < ApplicationController
   
   def profile
     @user = current_professor
+    @display_buttons = true
   end
 
   def courses

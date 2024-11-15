@@ -57,10 +57,12 @@
 
   </div>
 
-  <div class="button_div" id="account_buttons">
-    <%= link_to "Editar perfil", edit_path, class: "button" %>
-    <button id="delete-account-<%= @user.id %>" class="button" type="button" onClick="confirm_delete_account(<%= [@user.id, user_type] %>)">Eliminar cuenta</button>
-  </div>
+  <% if @display_buttons %>
+    <div class="button_div" id="account_buttons">
+      <%= link_to "Editar perfil", edit_path, class: "button" %>
+      <button id="delete-account-<%= @user.id %>" class="button" type="button" onClick="confirm_delete_account(<%= [@user.id, user_type] %>)">Eliminar cuenta</button>
+    </div>
+  <% end %>
 
 </div>
 
