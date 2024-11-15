@@ -554,6 +554,11 @@ textarea[name="course[description]"] {
   transition: max-height .3s ease-in-out, background-color .3s;
 }
 
+.message {
+  padding: 2%;
+  margin: 1% 0;
+}
+
 #chat_interactable {
   position: absolute;
   top: 1%;

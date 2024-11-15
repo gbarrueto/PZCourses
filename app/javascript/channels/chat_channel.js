@@ -26,13 +26,14 @@ document.addEventListener('turbo:load', () => {
 
         received(data) {
           const messageElement = document.createElement('div');
+          messageElement.className = 'message ';
           if (data.user_type === 'Professor') {
-            messageElement.className = 'professor_chat_message';
+            messageElement.className += 'professor_chat_message';
           }
           else if (data.user_type === 'Administator') {
-            messageElement.className = 'admin_chat_message';
+            messageElement.className += 'admin_chat_message';
           }
-          messageElement.innerHTML = `<strong>${data.user} (${data.user_type}):</strong> ${data.body}`;
+          messageElement.innerHTML = `<strong>${data.user}:</strong> ${data.body}`;
           messages.appendChild(messageElement);
           updateScroll();
         },

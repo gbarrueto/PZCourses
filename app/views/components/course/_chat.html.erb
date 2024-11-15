@@ -17,11 +17,11 @@
       <% if @messages %>
         <% @messages.each do |message| %>
           <% if message.user.class.name == 'Professor' %>
-            <div class="professor_chat_message">
+            <div class="message professor_chat_message">
           <% elsif message.user.class.name == 'Administrator' %>
-            <div class="admin_chat_message">
+            <div class="message admin_chat_message">
           <% else %>
-            <div>
+            <div class="message">
           <% end %>
             <strong><%= message.user.name %>:</strong>
             <%= message.body %>
