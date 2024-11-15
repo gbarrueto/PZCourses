@@ -6,25 +6,26 @@
 <div class="profile_div">
 
   <% user_type = @user.class.name %>
+  <% if user_type == 'Student' %>
+    <% user_str = 'Estudiante' %>
+  <% elsif user_type == 'Professor' %>
+    <% user_str = 'Profesor' %>
+  <% end %>
   
   <% if administrator_signed_in?%>
     <h2> Vista de Administrador </h2>
     <% if user_type == 'Student' %>
-      <% user_str = 'Estudiante' %>
       <% edit_path = admin_student_edit_path(@user) %>
     <% else %>
-      <% user_str = 'Profesor' %>
       <% edit_path = admin_professor_edit_path(@user) %>  
     <% end %>
   <% elsif student_signed_in? %>
-    <% user_str = 'Estudiante' %>
     <% edit_path = edit_student_profile_path(@user) %>
   <% else %>
-    <% user_str = 'Profesor' %>
     <% edit_path = edit_professor_profile_path(@user) %>
   <% end %>
 
-  <h1>Mi Perfil de <%= user_str %></h1>
+  <h1>Perfil</h1>
 
   <div class="profile_card">
 
@@ -39,6 +40,10 @@
         <li>
           <p><strong>Nombre</strong></p>
           <p><%= @user.name %> </p>
+        </li>
+        <li>
+          <p><strong>Tipo de usuario</strong></p>
+          <p><%= user_str %> </p>
         </li>
         <li>
           <p><strong>Descripción</strong></p>
