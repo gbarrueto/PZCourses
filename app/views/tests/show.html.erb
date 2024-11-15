@@ -6,8 +6,8 @@
 
 <div class="vertical_container align-center pt-4">
 
+  <!-- Contenido para Estudiante -->
   <% if current_student %>
-    <!-- Contenido para Estudiante -->
 
     <div class="vertical_container">
 
@@ -49,27 +49,32 @@
 
       <h2 style="margin-top: 40px;">¡Recuerda visualizar la retroalimentación!</h2>
 
+  <!-- Contenido para Profesor -->
   <% elsif current_professor || current_administrator %>
-    <!-- Contenido para Profesor -->
-    <h1>Evaluación: <%= @test.name %></h1>
 
-    <div style="margin-top: 20px;">
-      <h2>Detalles de la evaluación:</h2>
-      <table class="styled-table">
-        <tr>
-          <td><b>Título:</b></td>
-          <td><%= @test.name %></td>
-        </tr>
-        <tr>
-          <td><b>Cantidad de preguntas:</b></td>
-          <td><%= @test.questions_amount %></td>
-        </tr>
-      </table>
+    <div class="vertical_container">
 
-      <h2 style="margin-top: 40px;">Preguntas</h2>
+      <h2>Detalles de la evaluación</h2>
+
+      <hr>
+
+      <span class="section_header center-align">
+        <span>
+          <p><b>Título</b></p>
+          <p><%= @test.name %></p>
+        </span>
+        <span>
+          <p><b>Cantidad de preguntas</b></p>
+          <p><%= @test.questions_amount %></p>
+        </span>
+      </span>
+
+      <hr>
+
+      <h2>Preguntas</h2>
 
       <% @questions.each do |question| %>
-        <div class="question" style="margin-top: 20px;">
+        <div class="question vertical_container gap-1">
           <h3><%= question.body %></h3>
           <ul>
             <% question.alternatives.each do |alternative| %>
