@@ -6,25 +6,26 @@
 <div class="profile_div">
 
   <% user_type = @user.class.name %>
+  <% if user_type == 'Student' %>
+    <% user_str = 'Estudiante' %>
+  <% elsif user_type == 'Professor' %>
+    <% user_str = 'Profesor' %>
+  <% end %>
   
   <% if administrator_signed_in?%>
     <h2> Vista de Administrador </h2>
     <% if user_type == 'Student' %>
-      <% user_str = 'Estudiante' %>
       <% edit_path = admin_student_edit_path(@user) %>
     <% else %>
-      <% user_str = 'Profesor' %>
       <% edit_path = admin_professor_edit_path(@user) %>  
     <% end %>
   <% elsif student_signed_in? %>
-    <% user_str = 'Estudiante' %>
     <% edit_path = edit_student_profile_path(@user) %>
   <% else %>
-    <% user_str = 'Profesor' %>
     <% edit_path = edit_professor_profile_path(@user) %>
   <% end %>
 
-  <h1>Mi Perfil de <%= user_str %></h1>
+  <h1>Perfil</h1>
 
   <div class="profile_card">
 
@@ -41,13 +42,19 @@
           <p><%= @user.name %> </p>
         </li>
         <li>
+          <p><strong>Tipo de usuario</strong></p>
+          <p><%= user_str %> </p>
+        </li>
+        <li>
           <p><strong>Descripción</strong></p>
           <p><%= @user.description %> </p>
         </li>
-        <li>
-          <p><strong>Teléfono</strong></p>
-          <p><%= @user.phone %> </p>
-        </li>
+        <% if @display_personal_info %>
+          <li>
+            <p><strong>Teléfono</strong></p>
+            <p><%= @user.phone %> </p>
+          </li>
+        <% end %>
         <li>
           <p><strong>Email</strong></p>
           <p><%= @user.email %> </p>
@@ -57,12 +64,16 @@
 
   </div>
 
-  <div class="button_div" id="account_buttons">
-    <%= link_to "Editar perfil", edit_path, class: "button" %>
-    <button id="delete-account-<%= @user.id %>" class="button" type="button" onClick="confirm_delete_account(<%= [@user.id, user_type] %>)">Eliminar cuenta</button>
-  </div>
+  <% if @display_personal_info %>
+    <div class="button_div" id="account_buttons">
+      <%= link_to "Editar perfil", edit_path, class: "button" %>
+      <button id="delete-account-<%= @user.id %>" class="button" type="button" onClick="confirm_delete_account(<%= [@user.id, user_type] %>)">Eliminar cuenta</button>
+    </div>
+  <% end %>
 
 </div>
+
+
 
 <script>
   function confirm_delete_account(data) {

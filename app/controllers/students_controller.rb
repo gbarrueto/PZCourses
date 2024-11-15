@@ -5,6 +5,7 @@ class StudentsController < ApplicationController
   before_action :admin_or_student, only: [:edit, :update, :destroy]
   def profile
     @user = current_student
+    @display_personal_info = true
   end
 
   def edit
