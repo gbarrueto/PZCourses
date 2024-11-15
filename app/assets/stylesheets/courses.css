@@ -274,6 +274,11 @@
   width: 30vw;
 }
 
+#course_class_type option {
+  background-color: var(--colors-night-2);
+  color: var(--colors-night-4);
+}
+
 
 .test-section {
   /* background-color: #f0f8ff; */
@@ -320,6 +325,10 @@ textarea[name="course[description]"] {
 
 .is-invalid {
   box-shadow: 0 0 1em .5em var(--colors-map-trees);
+}
+.invalid-feedback {
+  margin-top: 1em;
+  font-weight: bold;
 }
 
 /* Button Styles */
