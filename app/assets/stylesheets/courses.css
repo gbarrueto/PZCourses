@@ -255,7 +255,7 @@
   width: 80%;
   display: grid;
   justify-items: center;
-  background-color: var(--colors-map-dark-pothole);
+  background-color: rgba(from var(--colors-map-sand) r g b / .5);
 }
 
 .fields {
