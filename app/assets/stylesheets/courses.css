@@ -246,14 +246,20 @@
 
 .course-inputs, .test-section, .question-section, .alternative-section {
   padding: 20px;
-  border: 1px solid #dddddd;
+  border: 1px solid;
   margin-bottom: 15px;
   border-radius: 8px;
 }
 
 .course-inputs {
-  background-color: #f9f9f9;
-  width: 60vw;
+  width: 80%;
+  display: grid;
+  justify-items: center;
+  background-color: var(--colors-map-dark-pothole);
+}
+
+.fields {
+  width: 80%;
 }
 
 #title-input {
@@ -267,7 +273,7 @@
 
 .test-section {
   /* background-color: #f0f8ff; */
-  width: 60vw;
+  width: 100%;
 }
 
 .question-section {

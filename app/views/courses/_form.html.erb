@@ -5,12 +5,14 @@
   }
 </script>
 
-<%= simple_form_for(@course) do |f| %>
+<%= simple_form_for(@course, html: {class:'new_course vertical_container align-center'}) do |f| %>
   <%= f.error_notification %>
 
 
   <div class='course-inputs'>
     <h1>Curso</h1>
+
+    <hr>
 
     <div id='title-input'>
       <%= f.input :title %>
@@ -34,7 +36,7 @@
 
   </div>
 
-  <div class="fields">
+  <div class="fields vertical_container align-center">
     <%= f.simple_fields_for :tests do |builder| %>
       <%= render 'test', f: builder %>
     <% end %>
