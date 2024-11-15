@@ -770,6 +770,30 @@ textarea[name="course[description]"] {
   to { opacity: 1; }
 }
 
+#message_and_icon {
+  display: flex;
+  align-items: center;
+}
+
+#message_and_icon .filter-icon {
+  width: 48px; /* Ajusta el tamaño del icono */
+  height: 48px;
+  margin-left: 10px; /* Espacio entre el texto y el icono */
+  margin-bottom: 5px;  /* Espacio entre los filtros y el ícono */
+  image-rendering: pixelated;
+}
+
+#no_courses_icon_message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#no_courses_icon_message .death-icon {
+  width: 250px;
+  height: 250px;
+  image-rendering: pixelated;
+}
 
 #review_h1 {
   width: -moz-available;
