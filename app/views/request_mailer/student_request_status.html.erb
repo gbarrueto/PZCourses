@@ -5,7 +5,7 @@
   </head>
   <body>
     <h1>Curso <%= @course_title %></h1>
-    <p>Estimado <%= @student_name %><br><br></p>
+    <p>Estimado/a <%= @student_name %><br><br></p>
     <p>
       Le informamos que su solicitud de ingreso 
       al curso <%= @course_title %> se encuentra
@@ -18,7 +18,7 @@
 
       Revise los cursos disponibles en <%= @courses_url %>
       <% else %>
-      a la espera de ser revisada por el profesor
+      a la espera de ser revisada por el/la profesor/a
       <%= @professor_name %>.<br><br>
 
       Revise más cursos en <%= @courses_url %>
