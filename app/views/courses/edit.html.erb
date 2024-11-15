@@ -4,8 +4,10 @@
   <h2><%= @course.title %></h2>
 </header>
 
-<h1>Editando curso</h1>
+<div class="vertical_container pt-4">
+  <h1>Editando curso</h1>
 
-<hr>
+  <hr>
 
-<%= render "form", course: @course %>
+  <%= render "form", course: @course %>
+</div>
