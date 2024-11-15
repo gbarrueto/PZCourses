@@ -24,10 +24,10 @@ class CoursesController < ApplicationController
       else
         # Filtrar por calificación promedio del curso
         @courses = @courses
-                  .joins(:reviews)
-                  .select("courses.*, AVG(reviews.calification) as average_rating")
-                  .group("courses.id")
-                  .having("ROUND(AVG(reviews.calification)) = ?", params[:rating].to_i)
+                   .joins(:reviews)
+                   .select("courses.*, AVG(reviews.calification) as average_rating")
+                   .group("courses.id")
+                   .having("ROUND(AVG(reviews.calification)) = ?", params[:rating].to_i)
       end
     end
 

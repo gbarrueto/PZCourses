@@ -6,33 +6,6 @@ Rails.application.routes.draw do
   # root "articles#index"
   root "home#index"
 
-  # devise
-  
-  devise_for :students, controllers: {
-    sessions: 'students/sessions',
-    registrations: 'students/registrations',
-    passwords: 'students/passwords',
-    confirmations: 'students/confirmations',
-    unlocks: 'students/unlocks'
-  }
-
-  devise_for :professors, controllers: {
-    sessions: 'professors/sessions',
-    registrations: 'professors/registrations',
-    passwords: 'professors/passwords',
-    confirmations: 'professors/confirmations',
-    unlocks: 'professors/unlocks'
-  }
-
-  # resources :students
- 
-  devise_for :administrators, skip: [:mailer, :confirmations], controllers: {
-    sessions: 'administrators/sessions',
-    registrations: 'administrators/registrations',
-    passwords: 'administrators/passwords',
-    confirmations: 'administrators/confirmations',
-    unlocks: 'administrators/unlocks'
-  }
 
   # --------- KAEL CHANGES ----------------
   # RUTAS CURSO, TESTS Y SECCIONES
@@ -67,19 +40,51 @@ Rails.application.routes.draw do
   resources :mailboxes
   resources :messages
 
-  # RUTAS STUDENT
-
-  get 'students/profile', to: 'students#profile', as: 'student_profile'
+  # STUDENT Y PROFESOR
   get 'students/edit', to: 'students#edit', as: 'edit_student_profile'
+  get 'students/profile', to: 'students#profile', as: 'student_profile'
   patch 'students/update', to: 'students#update', as: 'update_student_profile'
-  delete 'students/:id', to: 'students#destroy'
 
-  # RUTAS PROFESSOR
   get 'professors/profile', to: 'professors#profile', as: 'professor_profile'
   get 'professors/edit', to: 'professors#edit', as: 'edit_professor_profile'
   get 'professors/courses', to: 'professors#courses', as: 'professor_courses'
-  delete 'professors/:id', to: 'professors#destroy'
   patch 'professors/update', to: 'professors#update', as: 'update_professor_profile'
+  # devise
+  
+  devise_for :students, controllers: {
+      sessions: 'students/sessions',
+      registrations: 'students/registrations',
+      passwords: 'students/passwords',
+      confirmations: 'students/confirmations',
+      unlocks: 'students/unlocks'
+    }
+  
+  devise_for :professors, controllers: {
+      sessions: 'professors/sessions',
+      registrations: 'professors/registrations',
+      passwords: 'professors/passwords',
+      confirmations: 'professors/confirmations',
+      unlocks: 'professors/unlocks'
+    }
+  
+    # resources :students
+   
+    devise_for :administrators, skip: [:mailer, :confirmations], controllers: {
+      sessions: 'administrators/sessions',
+      registrations: 'administrators/registrations',
+      passwords: 'administrators/passwords',
+      confirmations: 'administrators/confirmations',
+      unlocks: 'administrators/unlocks'
+    }
+
+
+  # DELETE STUDENT
+
+  delete 'students/:id', to: 'students#destroy'
+
+  # DELETE PROFESSOR
+
+  delete 'professors/:id', to: 'professors#destroy'
   
   # RUTAS ADMIN
 
