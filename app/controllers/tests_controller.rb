@@ -36,6 +36,7 @@ class TestsController < ApplicationController
 
   # GET /tests/:id
   def show
+    @course = Course.find(params[:course_id])
     @test = Test.find(params[:id])
     @questions = @test.questions.includes(:alternatives)
 

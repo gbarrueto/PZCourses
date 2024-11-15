@@ -5,9 +5,43 @@ class CoursesController < ApplicationController
 
   before_action :authenticate_professor! , only: [:new, :create, :edit, :update]
   before_action :authorize_professor, only: [:edit, :update]
-  # GET /courses
+
   def index
+    @professors = Professor.all # Para desplegar los nombres en el filtro
+    @ratings = [1, 2, 3, 4, 5] # Supón que las calificaciones van del 1 al 5
     @courses = Course.all
+
+    # Filtrar por nombre del profesor
+    if params[:professor_id].present?
+      @courses = @courses.where(professor_id: params[:professor_id])
+    end
+
+    # Filtrar por calificación promedio del curso o cursos sin calificación
+    if params[:rating].present?
+      if params[:rating] == "none"
+        # Seleccionar cursos que no tengan reviews asociados
+        @courses = @courses.left_outer_joins(:reviews).where(reviews: { id: nil })
+      else
+        # Filtrar por calificación promedio del curso
+        @courses = @courses
+                  .joins(:reviews)
+                  .select("courses.*, AVG(reviews.calification) as average_rating")
+                  .group("courses.id")
+                  .having("ROUND(AVG(reviews.calification)) = ?", params[:rating].to_i)
+      end
+    end
+
+    # Filtrar por fecha del curso
+    if params[:date].present?
+      # Convertir el parámetro de fecha en un objeto Date para hacer la consulta
+      begin
+        selected_date = Date.parse(params[:date])
+        @courses = @courses.where(date: selected_date)
+      rescue ArgumentError
+        # Manejar la excepción si la fecha no es válida
+        flash[:alert] = "Formato de fecha inválido."
+      end
+    end
   end
 
   # GET /courses/1
@@ -15,7 +49,7 @@ class CoursesController < ApplicationController
     @course = Course.find(params[:id])
     @chat = Chat.find_by(course: @course)
     @messages = Message.where(chat: @chat)
-    @request = Request.find_by(student_id: current_student.id, requested_course_id: @course.id)
+    @request = student_signed_in? ? Request.find_by(student_id: current_student.id, requested_course_id: @course.id) : nil
     
     # Display variables.
     @display_edit_button = display_edit?

@@ -1,4 +1,5 @@
 class TestHistorialsController < ApplicationController
+  layout 'courses'
 
   def show
     @test_historial = TestHistorial.find(params[:id])

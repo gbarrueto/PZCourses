@@ -21,7 +21,24 @@
         <p><strong>Modalidad:</strong> <%= course.class_type %> <p>
       </div>
 
+      <!-- Calcular el promedio de las calificaciones del curso -->
+      <% if course.reviews.any? %>
+        <% average_rating = course.reviews.average(:calification).to_f.round %>
+      <% else %>
+        <% average_rating = 'none' %>
+      <% end %>
+
+      <!-- Mostrar el ícono de calificación en la esquina superior -->
+      <div class="rating-icon">
+        <% if average_rating == 'none' %>
+          <%= image_tag 'pz_icons/no_rating_icon.png', alt: 'Sin calificación', class: 'course-rating-icon' %>
+        <% else %>
+          <%= image_tag "pz_icons/rating_#{average_rating}.png", alt: "#{average_rating} estrellas", class: 'course-rating-icon' %>
+        <% end %>
+      </div>
+
     </div>
+
 
     <!-- Card Back -->
     <div class="card-body card_back">
