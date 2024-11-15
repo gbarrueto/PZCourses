@@ -848,3 +848,18 @@ textarea[name="course[description]"] {
   text-orientation: upright;
   padding: 1%;
 }
+
+#alumni_table tbody tr {
+  border: 1px solid;
+}
+#alumni_table td {
+  padding: 1% 0;
+}
+
+.user_link {
+  text-decoration: none;
+  color: inherit;
+}
+.user_link:hover, .user_link:focus {
+  color: var(--colors-map-water);
+}
