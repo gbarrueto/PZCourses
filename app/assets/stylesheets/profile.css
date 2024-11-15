@@ -33,9 +33,17 @@
   padding-top: 2em;
 }
 
-.edit_div {
+.form_div {
+  width: 60vw;
+}
+
+.field {
   display: grid;
-  text-align: center;
-  justify-content: center;
-  padding-top: 10vh;
+  row-gap: 1vh;
+  border-bottom: 1px solid white;
+  padding-top: 5vh;
+}
+
+.field label {
+  color: white;
 }

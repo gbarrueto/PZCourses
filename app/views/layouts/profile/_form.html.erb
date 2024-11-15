@@ -1,19 +1,3 @@
-<style>
-  .form_div {
-    width: 60vw;
-  }
-
-  .field {
-    display: grid;
-    row-gap: 1vh;
-    border-bottom: 1px solid white;
-    padding-top: 5vh;
-  }
-
-  .field label {
-    color: white;
-  }
-</style>
 
 <% user_type = @user.class.name %>
 
@@ -32,16 +16,16 @@
 <% end %>
 
 <div class="form_div">
-  <%= form_with(model: @user, url: update_path, method: :patch, local: true) do |f| %>
+  <%= form_with(model: @user, url: update_path, method: :patch, local: true, class: 'vertical_container') do |f| %>
 
   <div class="field">
     <%= f.label :name, "Nombre" %><br/>
-    <%= f.text_field :name %>
+    <%= f.text_field :name, class: 'input_box' %>
   </div>
   
   <div class="field">
     <%= f.label :description, "Descripción" %><br/>
-    <%= f.text_area :description %>
+    <%= f.text_area :description, class: 'input_box' %>
   </div>
 
   <div class="field">
@@ -51,16 +35,16 @@
   
   <div class="field">
     <%= f.label :phone, "Teléfono" %><br/>
-    <%= f.text_field :phone %>
+    <%= f.text_field :phone, class: 'input_box' %>
   </div>
 
   <div class="field">
     <%= f.label :email, "Email" %><br/>
-    <%= f.text_field :email %>
+    <%= f.text_field :email, class: 'input_box' %>
   </div>
 
   <div class="actions">
-    <%= f.submit "Guardar", class: 'button' %>
+    <%= f.submit "Guardar", class: 'button primary_button' %>
   </div>
 <% end %>
 </div>
