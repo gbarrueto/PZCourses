@@ -9,4 +9,4 @@ import "controllers"
 //= require jquery_ujs
 //= require_tree .
 
-
+import "channels"
