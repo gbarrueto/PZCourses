@@ -65,6 +65,8 @@
   --welcome-background-image: url('blood2.png');
   --col-4-backgound-color: #646464;
   --container-row-height: 15vw;
+
+  scrollbar-color: var(--colors-extra-1) transparent;
 }
 
 body {

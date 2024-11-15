@@ -463,7 +463,7 @@ textarea[name="course[description]"] {
 }
 
 .card_back {
-  overflow: scroll;
+  overflow-y: scroll;
 }
 
 .card:hover .card_back {
