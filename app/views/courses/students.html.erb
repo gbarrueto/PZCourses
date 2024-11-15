@@ -1,6 +1,11 @@
-<div id="students">
+
+<header class="section_header left-align">
+  <%= link_to 'Volver al curso', @course, class: 'button' %>
+  <h2><%= @course.title %></h2>
+</header>
+
+<div id="students" class="vertical_container">
   <h1> Participantes del curso <% @course.title %> </h1>
-  <%= link_to 'Volver' , course_path(@course), class: "btn btn-primary" %>
   <table class="styled-table">
     <thead>
       <tr>
