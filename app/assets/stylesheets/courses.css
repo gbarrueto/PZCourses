@@ -506,6 +506,7 @@ textarea[name="course[description]"] {
   height: 100%;
   border-radius: 5%;
   position: relative;
+  z-index: 1;
 }
 #chat:hover #chat_interactable {
   opacity: 1;
@@ -660,11 +661,34 @@ textarea[name="course[description]"] {
 }
 
 .review_simple_card {
+  position: relative;
   padding: 4%;
   border: 1px solid;
   font-size: 60%;
   display: grid;
   gap: 10%;
+  transition: .3s;
+}
+.review_simple_card:hover {
+  transform: scale(1.4) translateX(-10%);
+  background-color: var(--colors-map-dark-grass);
+  z-index: 1;
+}
+
+#review_expand_icon {
+  width: 1vw;
+  height: 1vw;
+  position: absolute;
+  top: -.5em;
+  left: -.5em;
+  background-image: url('pz_icons/UI/ui.png');
+  background-size: 4100% 3000%;
+  background-repeat: no-repeat;
+  background-position: 58.2% 100%;
+  transform: rotate(130deg);
+}
+.review_simple_card:hover #review_expand_icon {
+  background-image: none;
 }
 
 .progress_bar {
