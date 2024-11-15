@@ -11,6 +11,13 @@ display_info = true
   <h1> Cursos </h1>
 </div>
 
+<div id="index_header_create">
+  <!-- Verificar que sea un procesor el que inició sesión. -->
+  <% if professor_signed_in? %>
+    <%= link_to 'Crear curso', new_course_path, id: 'courses_index_create', class: 'button text-decoration-none' %>
+  <% end %>
+</div>
+
 <div id='message_and_icon'>
   <h3> Solo es posible seleccionar un filtro a la vez </h3> 
   <%= image_tag 'pz_icons/UI2/Moodle_Icon_Angry.png', alt: 'Un filtro a la vez', class: 'filter-icon' %>
@@ -55,13 +62,6 @@ display_info = true
   <div class="dropdown">
     <%= link_to "Limpiar Filtros", courses_path, class: "button clear-filters" %>
   </div>
-</div>
-
-<div id="index_header_create">
-  <!-- Verificar que sea un procesor el que inició sesión. -->
-  <% if professor_signed_in? %>
-    <%= link_to 'Crear curso', new_course_path, id: 'courses_index_create', class: 'button text-decoration-none' %>
-  <% end %>
 </div>
 
 <!-- Verificar si hay cursos después de aplicar los filtros -->
