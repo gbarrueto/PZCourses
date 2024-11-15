@@ -5,31 +5,66 @@
 
 <p style="color: green"><%= notice %></p>
 <div class="requests-body" style=" display: flex; flex-direction: column; text-align: center; ">
-  <h1> Solicitudes </h1>
-  <% if @requests.any? %>
-    <table class="styled-table">
-      <thead>
-        <tr style="text-align: center;">
-          <th>Alumno</th>
-          <th>Curso</th>
-          <th>Solicita</th>
-          <th></th>
-          <th></th>
+
+  <% if professor_signed_in? %>
+    <h1> Solicitudes </h1>
+    <% if @requests.any? %>
+      <table class="styled-table">
+        <thead>
+          <tr style="text-align: center;">
+            <th>Alumno</th>
+            <th>Curso</th>
+            <th>Solicita</th>
+            <th></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+      <% @requests.all.each do |request| %>
+        <tr id="request_<%= request.id %>" style="transition: 1s;">
+          <td><%= Student.find(request.student_id).name %></td>
+          <td><%= Course.find(request.requested_course_id).title %></td>
+          <td><%= request.request_type %></td>
+          <td style="width: 10%;"><button style="width: 100%;" id="accept-request-button-<%= request.id %>" type="button" onClick="accept_request(<%= request.id %>, <%= request.student_id %>, <%= request.requested_course_id %>)">Aceptar</button></td>
+          <td style="width: 10%;"><button style="width: 100%;" id="deny-request-button-<%= request.id %>" type="button" onClick="deny_request(<%= request.id %>)">Rechazar</button></td>
         </tr>
-      </thead>
-      <tbody>
-    <% @requests.all.each do |request| %>
-      <tr id="request_<%= request.id %>" style="transition: 1s;">
-        <td><%= Student.find(request.student_id).name %></td>
-        <td><%= Course.find(request.requested_course_id).title %></td>
-        <td><%= request.request_type %></td>
-        <td style="width: 10%;"><button style="width: 100%;" id="accept-request-button-<%= request.id %>" type="button" onClick="accept_request(<%= request.id %>, <%= request.student_id %>, <%= request.requested_course_id %>)">Aceptar</button></td>
-        <td style="width: 10%;"><button style="width: 100%;" id="deny-request-button-<%= request.id %>" type="button" onClick="deny_request(<%= request.id %>)">Rechazar</button></td>
-      </tr>
+      <% end %>
+    <% else %>
+      <p>No hay solicitudes pendientes</p>
     <% end %>
-  <% else %>
-    <p>No hay solicitudes pendientes</p>
+
+  <% elsif student_signed_in? %>
+      <h1> Mis solicitudes </h1>
+      <% if @requests.any? %>
+      <table class="styled-table">
+        <thead>
+          <tr style="text-align: center;">
+            <th>Profesor</th>
+            <th>Curso</th>
+            <th>Tipo solicitud</th>
+            <th>Cancelar</th>
+          </tr>
+        </thead>
+        <tbody>
+      <% @requests.all.each do |request| %>
+        <tr id="request_<%= request.id %>" style="transition: 1s;">
+          <td><%= Professor.find(request.professor_id).name %></td>
+          <td><%= Course.find(request.requested_course_id).title %></td>
+          <td><%= request.request_type %></td>
+          <td>
+          <button id="request-cancel-button-<%= request.id %>" 
+            class="button" 
+            type="button" 
+            onClick="cancel_request(<%= request.id %>)">
+          Cancelar solicitud
+        </button></td>
+        </tr>
+      <% end %>
+    <% else %>
+      <p>No hay solicitudes</p>
+    <% end %>
   <% end %>
+
     </tbody>
   </table>  
 </div>
@@ -154,6 +189,41 @@
       request.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
       console.error('Error:', error)
       accept_button.disabled = false;
+      deny_button.disabled = false;
+    });  
+  }
+
+  function cancel_request(request_id) {
+    const cancel_button = document.getElementById(`request-cancel-button-${request_id}`);
+    cancel_button.disabled = true;
+
+    const request = document.getElementById(`request_${request_id}`);
+
+    fetch(`/requests/${request_id}`, {
+      method: 'PATCH',
+      headers: {
+        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        request: { status: 'Canceled' }
+      })
+    })
+    .then(response => response.json())
+    .then(data => {
+      if (data.id) {
+        // Aceptada
+        request.style.backgroundColor = 'rgba(69, 245, 39, 0.2)';
+        destroy_request(request_id);
+      }
+      else {
+        request.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
+        deny_button.disabled = false;
+      }
+    })
+    .catch(error => {
+      request.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
+      console.error('Error:', error)
       deny_button.disabled = false;
     });  
   }

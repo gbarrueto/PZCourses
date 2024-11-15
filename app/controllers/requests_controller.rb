@@ -1,13 +1,18 @@
 class RequestsController < ApplicationController
 
-  before_action :authenticate_professor!, only: [:index, :update]
   before_action :authenticate_student!, only: [:create]
-  # before_action :no_one_logged!, only: [:destroy]
+  # before_action :authenticate_professor!, only: [:update]
+  # before_action :no_one_logged!, only: [:index, :destroy, :update]
 
 
   # GET /requests
   def index
-    @requests = Request.where(professor_id: current_professor.id)
+    if student_signed_in?
+      @requests = Request.where(student_id: current_student.id)
+    elsif professor_signed_in?
+      @requests = Request.where(professor_id: current_professor.id)
+    end
+
   end
   
   # GET /requests/:id
