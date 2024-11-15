@@ -28,9 +28,9 @@ class RequestsController < ApplicationController
     @request = Request.new(request_params)
 
     if @request.save
-      @professor = Professor.find(@request.professor_id)
-      @student = Student.find(@request.student_id)
-      @course = Course.find(@request.requested_course_id)
+      @professor = @request.professor
+      @student = @request.student
+      @course = @request.course
       RequestMailer.with(professor: @professor, student: @student, course: @course).notify_request_to_professor.deliver_later
 
       render json: @request
@@ -48,6 +48,18 @@ class RequestsController < ApplicationController
     @request = Request.find(params[:id])
 
     if @request.update(request_params)
+      student = @request.student
+      student_email = student.email
+      student_name = student.name
+      professor_name = @request.professor.name
+      course_title = @request.course.title
+      request_status = @request.status
+
+      unless request_status == 'Canceled'
+        RequestMailer.with(request_status: request_status, professor_name: professor_name, student_name: student_name, student_email: student_email, 
+                            course_title: course_title).student_request_status.deliver_later
+      end
+
       render json: @request
     else
       render json: @request.errors
@@ -59,17 +71,7 @@ class RequestsController < ApplicationController
     @request = Request.find(params[:id])
 
     if @request
-      student = Student.find(@request.student_id)
-      student_email = student.email
-      student_name = student.name
-      professor_name = Professor.find(@request.professor_id).name
-      course_title = Course.find(@request.requested_course_id).title
-      request_status = @request.status
-
-      if @request.destroy
-        RequestMailer.with(request_status: request_status, professor_name: professor_name, student_name: student_name, student_email: student_email, 
-                           course_title: course_title).student_request_status.deliver_later
-      end
+      @request.destroy
     end
   end
 

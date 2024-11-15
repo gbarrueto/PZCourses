@@ -1,10 +1,10 @@
 Curso <%= @course_title %>
 ===============================================
 
-Estimado <%= @student_name %>
+Estimado/a <%= @student_name %>
 
 Le informamos que su solicitud de ingreso 
-al curso <%= @course_title %> se encuentra
+al curso [ <%= @course_title %> ] se encuentra
 <% if @request_status == 'Accepted' %>
 aceptada.
 
@@ -14,8 +14,8 @@ rechazada.
 
 Revise los cursos disponibles en <%= @courses_url %>
 <% else %>
-a la espera de ser revisada por el profesor
-<%= @professor_name %>.
+a la espera de ser revisada por el/la profesor/a
+[ <%= @professor_name %> ].
 
 Revise más cursos en <%= @courses_url %>
 <% end %>
