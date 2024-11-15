@@ -689,30 +689,87 @@ textarea[name="course[description]"] {
   padding: 1% 0;
 }
 
+.filters {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
 .dropdown {
   position: relative;
-  display: inline-block;
+}
+
+.dropdown-button {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #ffffff;
+  background-color: #007bff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.dropdown-button:hover {
+  background-color: #0056b3;
 }
 
 .dropdown-content {
   display: none;
   position: absolute;
-  background-color: #f9f9f9;
-  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  top: 100%;
+  left: 0;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  width: 200px;
+  padding: 10px 0;
   z-index: 1;
-  min-width: 160px;
+  animation: fadeIn 0.3s ease;
 }
 
-.dropdown-content a {
-  color: black;
-  padding: 12px 16px;
+.dropdown-content a,
+.dropdown-content form {
+  display: block;
+  padding: 10px 20px;
+  color: #333;
   text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.dropdown-content a:hover,
+.dropdown-content button:hover {
+  background-color: #f1f1f1;
+}
+
+.clear-filters {
+  color: #ffffff;
+  background-color: #ff4d4d;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  text-decoration: none;
+}
+
+.clear-filters:hover {
+  background-color: #cc0000;
+}
+
+/* Mostrar el dropdown cuando se active */
+.dropdown:hover .dropdown-content {
   display: block;
 }
 
-.dropdown-content a:hover {background-color: #f1f1f1;}
+/* Animación de entrada */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 
-.show { display: block; }
 
 #review_h1 {
   width: -moz-available;

@@ -16,9 +16,19 @@ class CoursesController < ApplicationController
       @courses = @courses.where(professor_id: params[:professor_id])
     end
 
-    # Filtrar por calificación del curso
+    # Filtrar por calificación promedio del curso o cursos sin calificación
     if params[:rating].present?
-      @courses = @courses.joins(:reviews).where(reviews: { calification: params[:rating] })
+      if params[:rating] == "none"
+        # Seleccionar cursos que no tengan reviews asociados
+        @courses = @courses.left_outer_joins(:reviews).where(reviews: { id: nil })
+      else
+        # Filtrar por calificación promedio del curso
+        @courses = @courses
+                  .joins(:reviews)
+                  .select("courses.*, AVG(reviews.calification) as average_rating")
+                  .group("courses.id")
+                  .having("ROUND(AVG(reviews.calification)) = ?", params[:rating].to_i)
+      end
     end
 
     # Filtrar por fecha del curso
