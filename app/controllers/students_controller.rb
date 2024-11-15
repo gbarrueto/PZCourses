@@ -1,7 +1,8 @@
 class StudentsController < ApplicationController
 
-  before_action :authenticate_student!, only: [:profile, :edit, :update, :destroy]
+  include Authorizations
 
+  before_action :admin_or_student, only: [:edit, :update, :destroy]
   def profile
     @user = current_student
   end
@@ -20,10 +21,15 @@ class StudentsController < ApplicationController
   end
 
   def destroy
-    @user = Student.find(current_student.id)
-    if @user
-      @user.destroy
-    end
+    if current_student # student deleting their own account
+      @user = current_student
+    else # admin
+      @user = Student.find(params[:id])
+    end 
+    
+    @user.destroy
+
+    
   end
 
   private

@@ -1,0 +1,29 @@
+.admin_content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px; /* Espacio entre los elementos */
+  padding: 20px;
+}
+
+.admin_content td, th {
+    text-align: center;
+    border-width: 1px;
+}
+
+
+.panel-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px; /* Espacio entre los botones */
+  padding: 20px;
+}
+
+.panel-buttons .btn {
+  width: 200px; /* Ajusta el tamaño de los botones */
+  text-align: center; /* Centra el texto dentro del botón */
+  margin: 10px;
+  padding: 30px 40px;
+;
+}

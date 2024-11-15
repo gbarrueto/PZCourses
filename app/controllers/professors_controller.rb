@@ -2,7 +2,7 @@ include Authorizations
 
 class ProfessorsController < ApplicationController
 
-  before_action :admin_or_professor, only: [:profile, :courses, :edit, :update]
+  before_action :admin_or_professor, only: [:profile, :courses, :edit, :update, :destroy]
   
   def profile
     @user = current_professor
@@ -29,6 +29,19 @@ class ProfessorsController < ApplicationController
       render :edit, status: :unprocessable_entity 
     end
   end
+
+  def destroy
+    if current_professor # professor deleting their own account
+      @user = current_professor
+    else # admin
+      @user = Professor.find(params[:id])
+    end
+
+    @user.destroy
+
+    
+  end
+
 
   private
   def professor_params

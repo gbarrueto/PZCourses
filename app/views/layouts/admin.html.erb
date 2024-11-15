@@ -1,0 +1,21 @@
+<!-- app/views/layouts/admin.html.erb -->
+
+<%= content_for :stylesheets do %>
+  <%= stylesheet_link_tag 'admin', "data-turbo-track": "reload" %>
+<% end %>
+
+<%= content_for :content do %>
+  <article id="admin_container" class="container">
+
+    <div class="index_header">
+      <h1> Administración </h1>
+    </div>
+
+    <div class = "admin_content">
+      <%= yield %>
+    </div>
+
+  </article>
+<% end %>
+
+<%= render template: "layouts/application" %>
