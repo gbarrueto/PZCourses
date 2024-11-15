@@ -1,8 +1,11 @@
+
+<header class="section_header left-align">
+  <%= link_to 'Volver al curso', @course, class: 'button' %>
+  <h2><%= @course.title %></h2>
+</header>
+
 <h1>Editando curso</h1>
 
-<div>
-  <%= link_to "Volver a este curso", @course, class: "btn btn-primary" %> |
-  <%= link_to "Añadir / Modificar contenido", "#", class: "btn btn-primary" %>
-</div>
-<br>
+<hr>
+
 <%= render "form", course: @course %>
