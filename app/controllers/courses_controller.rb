@@ -5,9 +5,33 @@ class CoursesController < ApplicationController
 
   before_action :authenticate_professor! , only: [:new, :create, :edit, :update]
   before_action :authorize_professor, only: [:edit, :update]
-  # GET /courses
+
   def index
+    @professors = Professor.all # Para desplegar los nombres en el filtro
+    @ratings = [1, 2, 3, 4, 5] # Supón que las calificaciones van del 1 al 5
     @courses = Course.all
+
+    # Filtrar por nombre del profesor
+    if params[:professor_id].present?
+      @courses = @courses.where(professor_id: params[:professor_id])
+    end
+
+    # Filtrar por calificación del curso
+    if params[:rating].present?
+      @courses = @courses.joins(:reviews).where(reviews: { calification: params[:rating] })
+    end
+
+    # Filtrar por fecha del curso
+    if params[:date].present?
+      # Convertir el parámetro de fecha en un objeto Date para hacer la consulta
+      begin
+        selected_date = Date.parse(params[:date])
+        @courses = @courses.where(date: selected_date)
+      rescue ArgumentError
+        # Manejar la excepción si la fecha no es válida
+        flash[:alert] = "Formato de fecha inválido."
+      end
+    end
   end
 
   # GET /courses/1

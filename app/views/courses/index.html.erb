@@ -11,6 +11,40 @@ display_info = true
   <h1> Cursos </h1>
 </div>
 
+<div class="filters">
+  <!-- Filtro por Profesor -->
+  <div class="dropdown">
+    <button class="dropdown-button" onclick="toggleDropdown('professor-dropdown')">Filtrar por Profesor</button>
+    <div id="professor-dropdown" class="dropdown-content">
+      <% @professors.each do |professor| %>
+        <a href="?professor_id=<%= professor.id %>"><%= professor.name %></a>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Filtro por Calificación -->
+  <div class="dropdown">
+    <button class="dropdown-button" onclick="toggleDropdown('rating-dropdown')">Filtrar por Calificación</button>
+    <div id="rating-dropdown" class="dropdown-content">
+      <% @ratings.each do |rating| %>
+        <a href="?rating=<%= rating %>"><%= rating %> Estrellas</a>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Filtro por Fecha -->
+  <div class="dropdown">
+    <button class="dropdown-button" onclick="toggleDropdown('date-dropdown')">Filtrar por Fecha</button>
+    <div id="date-dropdown" class="dropdown-content">
+      <!-- Campo de entrada de fecha -->
+      <form action="" method="get">
+        <input type="date" name="date">
+        <button type="submit">Aplicar</button>
+      </form>
+    </div>
+  </div>
+</div>
+
 <div id="index_header_create">
   <!-- Verificar que sea un procesor el que inició sesión. -->
   <% if professor_signed_in? %>
@@ -25,3 +59,6 @@ display_info = true
     </div>
   <% end %>
 </div>
+
+
+<%= javascript_include_tag 'filters', defer: true %>

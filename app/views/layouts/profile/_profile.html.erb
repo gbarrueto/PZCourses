@@ -59,7 +59,9 @@
 
   <div class="button_div" id="account_buttons">
     <%= link_to "Editar perfil", edit_path, class: "button" %>
-    <button id="delete-account-<%= current_student.id %>" class="button" type="button" onClick="delete_account(<%= current_student.id %>)">Eliminar cuenta</button>
+    <% if student_signed_in? %>
+      <button id="delete-account-<%= current_student.id %>" class="button" type="button" onClick="confirm_delete_account(<%= current_student.id %>)">Eliminar cuenta</button>
+    <% end %>
   </div>
 
 </div>
@@ -67,6 +69,14 @@
 
 
 <script>
+  function confirm_delete_account(studentId) {
+    const userConfirmed = window.confirm("¿Estás seguro de que deseas eliminar tu cuenta? Esta acción no se puede deshacer.");
+
+    if (userConfirmed) {
+      delete_account(studentId);
+    }
+  }
+
   function delete_account(student_id) {
     const abandon_button = document.getElementById(`delete-account-${student_id}`);
     const notice_element = document.getElementById('account_buttons');
