@@ -26,13 +26,13 @@
 
   <div class="messages">
 
-    <% Message.where(mailbox_id: @mailbox.id).reverse.each do |message| %>
+    <% @mailbox.messages.reverse.each do |message| %>
       <div class="message">
         <div class="message_head">
           <h3><%= message.user.name %></h3>
           <h6><%= message.created_at.in_time_zone('Santiago').strftime('%d-%m-%Y %T') %></h6>
         </div>
-        <p><%= message.body %></p>
+        <p><%= simple_format(message.body.gsub(/\n{2,}/, "\n<br>\n")) %></p>
       </div>
       <hr>
     <% end %>
