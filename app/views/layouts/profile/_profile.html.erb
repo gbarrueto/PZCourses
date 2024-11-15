@@ -49,10 +49,12 @@
           <p><strong>Descripción</strong></p>
           <p><%= @user.description %> </p>
         </li>
-        <li>
-          <p><strong>Teléfono</strong></p>
-          <p><%= @user.phone %> </p>
-        </li>
+        <% if @display_personal_info %>
+          <li>
+            <p><strong>Teléfono</strong></p>
+            <p><%= @user.phone %> </p>
+          </li>
+        <% end %>
         <li>
           <p><strong>Email</strong></p>
           <p><%= @user.email %> </p>
@@ -62,7 +64,7 @@
 
   </div>
 
-  <% if @display_buttons %>
+  <% if @display_personal_info %>
     <div class="button_div" id="account_buttons">
       <%= link_to "Editar perfil", edit_path, class: "button" %>
       <button id="delete-account-<%= @user.id %>" class="button" type="button" onClick="confirm_delete_account(<%= [@user.id, user_type] %>)">Eliminar cuenta</button>
