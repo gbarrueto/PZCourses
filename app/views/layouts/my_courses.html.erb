@@ -28,34 +28,5 @@
   </article>
 <% end %>
 
-<%= content_for :scripts do %>
-  async function abandon_course(course_student_id) {
-    const abandon_button = document.getElementById(`abandon-button-${course_student_id}`);
-    abandon_button.disabled = true;
-
-    const card = document.getElementById(`card_${course_student_id}`);
-
-    await fetch(`/course_students/${course_student_id}`, {
-      method: 'DELETE',
-      headers: {
-        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-        'Content-Type': 'application/json'
-      }
-    })
-    .then(response => {
-      if (response.ok) {
-        card.style.display = 'none';
-      }
-      else {
-        abandon_button.disabled = false;
-      }
-    })
-    .catch(error => {
-      console.error('Error:', error)
-      abandon_button.disabled = false;
-    });
-  }
-<% end %>
-
 <%= render template: "layouts/application" %>
 

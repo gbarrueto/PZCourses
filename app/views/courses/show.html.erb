@@ -102,7 +102,7 @@
   <!-- Reviews -->
   <div id="reviews_container" class="container">
     <div class="section_header">
-      <h1>Reviews</h1>
+      <h1 id="review_h1">Reviews</h1>
       <!-- Link_to if student haven't made a review -->
       <% if @display_student_buttons && !@course.reviews.detect { |review| review.student == current_student } %>
         <%= link_to 'Añadir Review', new_review_path(:course_id => @course.id), class: 'button' %>

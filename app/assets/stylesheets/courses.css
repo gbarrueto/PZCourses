@@ -689,7 +689,6 @@ textarea[name="course[description]"] {
   padding: 1% 0;
 }
 
-
 .dropdown {
   position: relative;
   display: inline-block;
@@ -714,3 +713,7 @@ textarea[name="course[description]"] {
 .dropdown-content a:hover {background-color: #f1f1f1;}
 
 .show { display: block; }
+
+#review_h1 {
+  width: -moz-available;
+}
