@@ -1,6 +1,7 @@
 include Authorizations
 
 class MailboxesController < ApplicationController
+  layout 'courses'
 
   before_action :authorize_user, only: [:show]
 
