@@ -1,6 +1,14 @@
 
 <!-- Parámetros: { course: Course, bool: { display_request, display_abandon, display_add_review } } -->
 
+<!-- Calcular el promedio de las calificaciones del curso -->
+<% if course.reviews.any? %>
+  <% average_rating = course.reviews.average(:calification).to_f.round %>
+<% else %>
+  <% average_rating = 'none' %>
+<% end %>
+
+
 <div class="card">
   <div class="card_container">
 
@@ -8,6 +16,16 @@
     <div class="card-body card_front">
       
       <h2 class="card-title"> <%= course.title %> </h2>
+
+      <ul id="average_calification" class="horizontal_elements">
+        <% if average_rating == 'none' %>
+          <p>- Sin reviews -</p>
+        <% else %>
+          <% for i in 0...average_rating do %>
+            <li class="calification"></li>
+          <% end %>
+        <% end %>
+      </ul>
 
       <!-- Cargar imagen -->
       <% if course.course_image.representable? %>
@@ -19,22 +37,6 @@
       <div class="course_card_header_info">
         <p class="card-text"><strong>Profesor:</strong> <%= course.professor.name %> <p>
         <p><strong>Modalidad:</strong> <%= course.class_type %> <p>
-      </div>
-
-      <!-- Calcular el promedio de las calificaciones del curso -->
-      <% if course.reviews.any? %>
-        <% average_rating = course.reviews.average(:calification).to_f.round %>
-      <% else %>
-        <% average_rating = 'none' %>
-      <% end %>
-
-      <!-- Mostrar el ícono de calificación en la esquina superior -->
-      <div class="rating-icon">
-        <% if average_rating == 'none' %>
-          <%= image_tag 'pz_icons/no_rating_icon.png', alt: 'Sin calificación', class: 'course-rating-icon' %>
-        <% else %>
-          <%= image_tag "pz_icons/rating_#{average_rating}.png", alt: "#{average_rating} estrellas", class: 'course-rating-icon' %>
-        <% end %>
       </div>
 
     </div>
