@@ -15,7 +15,7 @@ class CoursesController < ApplicationController
     @course = Course.find(params[:id])
     @chat = Chat.find_by(course: @course)
     @messages = Message.where(chat: @chat)
-    @request = Request.find_by(student_id: current_student.id, requested_course_id: @course.id)
+    @request = student_signed_in? ? Request.find_by(student_id: current_student.id, requested_course_id: @course.id) : nil
     
     # Display variables.
     @display_edit_button = display_edit?
