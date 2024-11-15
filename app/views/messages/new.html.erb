@@ -1,16 +1,10 @@
 
-<style>
-  .new_message_div {
-    display: flex;
-    flex-direction: column;
-    text-align: center;
-  }
-</style>
+<header class="section_header left-align">
+  <%= link_to 'Volver a anuncios', mailbox_path(@mailbox), class: 'button' %>
+  <h2><%= @course.title %></h2>
+</header>
 
-<div class="new_message_div">
+<div class="vertical_container pt-2">
   <h1>New message</h1>
   <%= render 'form', mailbox_id: params[:mailbox_id] %>
-  <div class="button_div">
-    <%= link_to 'Volver a anuncios', mailbox_path(@mailbox), class: 'button' %>
-  </div>
 </div>

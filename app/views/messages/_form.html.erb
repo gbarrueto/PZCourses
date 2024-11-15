@@ -1,15 +1,15 @@
 
-  <%= form_with(model: @message, local: true) do |f| %>
+  <%= form_with(model: @message, local: true, class: 'vertical_container') do |f| %>
 
   <%= hidden_field_tag :mailbox_id, mailbox_id %>
   
   <div class="field">
     <%= f.label :body, "Mensaje" %><br/>
-    <%= f.text_area :body, size: "70x5" %>
+    <%= f.text_area :body, class: 'input_box', size: "70x5" %>
   </div>
 
   <div class="actions">
-    <%= f.submit "Guardar", class: 'button' %>
+    <%= f.submit "Guardar", class: 'button primary_button' %>
   </div>
 
   <% end %>

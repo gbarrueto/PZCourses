@@ -1,4 +1,5 @@
 class MessagesController < ApplicationController
+  layout 'courses'
 
   before_action :authenticate_professor!, only: [:new, :create]
 
@@ -6,6 +7,7 @@ class MessagesController < ApplicationController
   def new 
     @message = Message.new
     @mailbox = Mailbox.find(params[:mailbox_id])
+    @course = @mailbox.course
   end
 
   # POST /messages
