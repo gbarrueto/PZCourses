@@ -3,7 +3,7 @@
   display: grid;
   text-align: center;
   justify-content: center;
-  row-gap: 4em;
+  row-gap: 5%;
 }
 
 .profile_card {
@@ -12,11 +12,12 @@
   width: 70vw;
   box-shadow: .1em .1em 2.5em .1em black;
   border-radius: 1em;
+  padding: 2%;
 }
 
 .profile_image {
-  width: 25vw;
-  height: 25vw;
+  width: 20vw;
+  height: 20vw;
 }
 
 .user_details {
@@ -32,9 +33,17 @@
   padding-top: 2em;
 }
 
-.edit_div {
+.form_div {
+  width: 60vw;
+}
+
+.field {
   display: grid;
-  text-align: center;
-  justify-content: center;
-  padding-top: 10vh;
+  row-gap: 1vh;
+  border-bottom: 1px solid white;
+  padding-top: 5vh;
+}
+
+.field label {
+  color: white;
 }

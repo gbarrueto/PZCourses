@@ -3,7 +3,7 @@
   <%= stylesheet_link_tag 'profile', "data-turbo-track": "reload" %>
 <% end %>
 
-<div class="profile_div">
+<div class="profile_div pt-4">
 
   <% user_type = @user.class.name %>
   <% if user_type == 'Student' %>
@@ -30,7 +30,7 @@
   <div class="profile_card">
 
     <% if @user.profile_image.representable? %>
-      <%= image_tag @user.profile_image.representation(resize_to_fit: [512, 512]), class: "profile_image", alt: "Profile Image" %>
+      <%= image_tag @user.profile_image, class: "profile_image", alt: "Profile Image" %>
     <% else %>
       <p>Sin Imagen de Perfil</p>
     <% end %>
