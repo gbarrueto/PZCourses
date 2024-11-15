@@ -31,6 +31,8 @@
           <!-- Feedback si la respuesta es incorrecta -->
           <% if answer.question.feedback.present? %>
             <p class="feedback"><strong>Retroalimentación:</strong> <%= answer.question.feedback %></p>
+          <% else %>
+            <p class="feedback"><em>El profesor no agregó retroalimentación para esta pregunta :(</em></p>
           <% end %>
         <% end %>
       </div>
