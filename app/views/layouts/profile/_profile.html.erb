@@ -59,30 +59,30 @@
 
   <div class="button_div" id="account_buttons">
     <%= link_to "Editar perfil", edit_path, class: "button" %>
-    <% if student_signed_in? %>
-      <button id="delete-account-<%= current_student.id %>" class="button" type="button" onClick="confirm_delete_account(<%= current_student.id %>)">Eliminar cuenta</button>
-    <% end %>
+    <button id="delete-account-<%= @user.id %>" class="button" type="button" onClick="confirm_delete_account(<%= [@user.id, user_type] %>)">Eliminar cuenta</button>
   </div>
 
 </div>
 
-
-
 <script>
-  function confirm_delete_account(studentId) {
+  function confirm_delete_account(data) {
     const userConfirmed = window.confirm("¿Estás seguro de que deseas eliminar tu cuenta? Esta acción no se puede deshacer.");
 
     if (userConfirmed) {
-      delete_account(studentId);
+      delete_account(data);
     }
   }
 
-  function delete_account(student_id) {
-    const abandon_button = document.getElementById(`delete-account-${student_id}`);
+  function delete_account(data) {
+    const user_id = data[0];
+    const user_type = data[1];
+    const abandon_button = document.getElementById(`delete-account-${user_id}`);
     const notice_element = document.getElementById('account_buttons');
     abandon_button.disabled = true;
 
-    fetch(`/students/${student_id}`, {
+    url = user_type === 'Student' ? 'students' : 'professors';
+
+    fetch(`/${url}/${user_id}`, {
       method: 'DELETE',
       headers: {
         'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
@@ -93,7 +93,10 @@
       if (response.ok) {
         notice_element.textContent = 'Cuenta eliminada correctamente.';
         notice_element.style.color = 'green';
-        window.location.reload();
+        // Redirect to the root path after 1 second
+        setTimeout(() => {
+          window.location.href = '/';
+        }, 1000);
       }
       else {
         alert("La cuenta no pudo ser eliminada");

@@ -2,12 +2,13 @@ class CourseStudentsController < ApplicationController
   # Este controlador es para estudiantes que pertenecen a un curso
 
   # El estudiante debe estar autenticado para ver sus cursos o abandonar un curso
-  before_action :authenticate_student!, only: [:index , :destroy]
+  before_action :authenticate_student!, only: [:index]
 
   # Solo el profesor puede aceptar o rechazar a un estudiante
 
   before_action :authenticate_professor!, only: [:create]
 
+  before_action :authorize_professor, only: [:destroy]
 
   # GET /course_students
   def index
@@ -52,6 +53,7 @@ class CourseStudentsController < ApplicationController
 
     if @course_student
       @course_student.destroy
+      redirect_to request.referer || root_path, notice: "El estudiante fue eliminado exitosamente del curso."
     end
   end
   
@@ -60,4 +62,12 @@ class CourseStudentsController < ApplicationController
     params.require(:course_student).permit(:student_id, :course_id)
   end
   
+  def authorize_professor
+    @course_student = CourseStudent.find(params[:id])
+    @course = Course.find(@course_student.course_id)
+    @professor = @course.professor
+    if @professor.id != current_professor.id
+      redirect_to root_path, alert: "No tienes permiso para realizar esta acción."
+    end
+  end
 end

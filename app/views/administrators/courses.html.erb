@@ -18,9 +18,9 @@
 
     <% course_professor = Professor.find(course.professor_id) %>
     <% professor_name = course_professor.name %>
-    <% mailbox = Mailbox.where(course_id: course.id).first %>
+    <% mailbox = course.mailbox %>
     <tr>
-    <td><%= course.title %></td>
+    <td><%= link_to course.title, course_path(course) %></td>
     <td><%= course.people_amount %></td>
     <td><%= course.date %></td>
     <td><%= course.class_type %></td>

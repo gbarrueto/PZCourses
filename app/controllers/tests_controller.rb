@@ -31,7 +31,6 @@ class TestsController < ApplicationController
     elsif current_professor
       @is_professor = is_professor(@course, current_professor.id)
     end
-
   end
 
   # GET /tests/:id

@@ -1,7 +1,7 @@
 class AdministratorsController < ApplicationController
   before_action :authenticate_administrator!
   
-  layout 'courses'
+  layout 'admin'
 
   def panel
   end
@@ -32,6 +32,9 @@ class AdministratorsController < ApplicationController
 
   def mailboxes
     @mailboxes = Mailbox.all
+  end
+
+  def complaints
   end
 
   def destroy_student
