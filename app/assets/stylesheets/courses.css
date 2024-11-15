@@ -265,6 +265,13 @@
 #title-input {
   width: 30vw;
 }
+#course_description {
+  background-size: 864% 2700%;
+  background-position-y: 95.9%;
+}
+.input_box::placeholder {
+  color: inherit;
+}
 
 #classtype-input {
   width: 30vw;
