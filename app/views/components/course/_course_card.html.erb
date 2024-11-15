@@ -75,7 +75,7 @@
 
       <div class="card_back_info">
         <% if display_info %>
-          <p><strong>Alumnos:</strong> <%= course.people_amount %> <p>
+          <p><strong>Fecha:</strong> <%= course.date.in_time_zone('Santiago').strftime('%d-%m-%Y') %> <p>
           <p class="course_card_description"><em><%= course.description %></em><p>
         <% elsif student_signed_in? %>
           <% if !Review.where(student_id: current_student.id, course_id: course.id).exists? %>
