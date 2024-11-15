@@ -269,9 +269,6 @@
   background-size: 864% 2700%;
   background-position-y: 95.9%;
 }
-.input_box::placeholder {
-  color: inherit;
-}
 
 #classtype-input {
   width: 30vw;
@@ -319,6 +316,10 @@ textarea[name="course[description]"] {
 
 .submit-button:hover {
   background-color: #45a049;
+}
+
+.is-invalid {
+  box-shadow: 0 0 1em .5em var(--colors-map-trees);
 }
 
 /* Button Styles */

@@ -149,6 +149,10 @@ p {
   color: var(--colors-extra-1);
   outline: none;
   box-shadow: 0 0 1em 1px var(--colors-map-grass-trees);
+  background-color: transparent;
+}
+.input_box::placeholder {
+  color: inherit;
 }
 
 
