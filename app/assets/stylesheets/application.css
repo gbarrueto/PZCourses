@@ -52,7 +52,7 @@
   --font-general-color: var(--colors-extra-1);
   --font-general-size: 1.5vw;
 
-  --main-font: Copperplate, Papyrus, fantasy;
+  --main-font: Papyrus, "Covered By Your Grace", serif;
 
   /* Navbar parameters */
   --navbar-font-color: var(--colors-extra-1);
