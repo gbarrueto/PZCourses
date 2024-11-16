@@ -1,8 +1,12 @@
 
-<div class="review_div" style="display: flex; flex-direction: column; text-align: center;">
-  <h1>New Review</h1>
+<header class="section_header left-align m-2">
+  <%= link_to 'Volver al curso', course_path(@course), class: 'button' %>
+  <h2><%= @course.title %></h2>
+</header>
+
+<div class="vertical_container pt-2">
+  <h1>Crear Review</h1>
 
   <%= render 'form', course_id: params[:course_id] %>
 
-  <%= link_to 'Volver al curso', course_path(@course), class: 'button', style: 'align-self: center;' %>
 </div>
