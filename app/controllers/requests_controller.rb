@@ -12,7 +12,6 @@ class RequestsController < ApplicationController
     elsif professor_signed_in?
       @requests = Request.where(professor_id: current_professor.id)
     end
-
   end
   
   # GET /requests/:id
@@ -57,7 +56,7 @@ class RequestsController < ApplicationController
 
       unless request_status == 'Canceled'
         RequestMailer.with(request_status: request_status, professor_name: professor_name, student_name: student_name, student_email: student_email, 
-                            course_title: course_title).student_request_status.deliver_later
+                           course_title: course_title).student_request_status.deliver_later
       end
 
       render json: @request

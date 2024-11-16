@@ -23,7 +23,7 @@ class MessagesController < ApplicationController
       course_id = mailbox.course.id
       mailbox.course.students.each do |student|
         MessageMailer.with(professor_name: professor_name, student_email: student.email, 
-                              course_title: course_title, course_id: course_id).send_announcement.deliver_later
+                           course_title: course_title, course_id: course_id).send_announcement.deliver_later
       end
       redirect_to mailbox_path(params[:mailbox_id])
     else
