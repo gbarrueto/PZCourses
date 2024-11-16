@@ -1,7 +1,7 @@
 <script>
-  if (!sessionStorage.getItem('page_refreshed')) {
-    sessionStorage.setItem('page_refreshed', 'true');
-    location.reload();
+  if (!window.location.hash) {
+    window.location = window.location + '#loaded';
+    window.location.reload();
   }
 </script>
 
