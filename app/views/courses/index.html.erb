@@ -50,13 +50,19 @@ display_info = true
   <div class="dropdown">
     <button class="dropdown-button" onclick="toggleDropdown('date-dropdown')">Filtrar por Fecha</button>
     <div id="date-dropdown" class="dropdown-content">
-      <!-- Campo de entrada de fecha -->
+      <!-- Campo de entrada de rango de fechas -->
       <form action="" method="get">
-        <input type="date" name="date">
+        <label for="start_date">Desde:</label>
+        <input type="date" id="start_date" name="start_date">
+        
+        <label for="end_date">Hasta:</label>
+        <input type="date" id="end_date" name="end_date">
+        
         <button type="submit">Aplicar</button>
       </form>
     </div>
   </div>
+
 
     <!-- Botón para limpiar todos los filtros -->
   <div class="dropdown">

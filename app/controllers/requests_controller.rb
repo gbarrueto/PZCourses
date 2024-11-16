@@ -1,8 +1,8 @@
 class RequestsController < ApplicationController
-
+  include Authorizations
   before_action :authenticate_student!, only: [:create]
+  before_action :user_logged, only: [:index, :destroy, :update]
   # before_action :authenticate_professor!, only: [:update]
-  # before_action :no_one_logged!, only: [:index, :destroy, :update]
 
 
   # GET /requests

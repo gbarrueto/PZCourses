@@ -791,6 +791,21 @@ textarea[name="course[description]"] {
   transition: background-color 0.2s;
 }
 
+#date-dropdown form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#date-dropdown form label {
+  font-weight: bold;
+}
+
+#date-dropdown form button {
+  align-self: flex-end;
+}
+
+
 .dropdown-content a:hover,
 .dropdown-content button:hover {
   background-color: #f1f1f1;

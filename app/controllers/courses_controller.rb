@@ -31,15 +31,29 @@ class CoursesController < ApplicationController
       end
     end
 
-    # Filtrar por fecha del curso
-    if params[:date].present?
-      # Convertir el parámetro de fecha en un objeto Date para hacer la consulta
+    # Filtrar por rango de fechas
+    if params[:start_date].present? && params[:end_date].present?
       begin
-        selected_date = Date.parse(params[:date])
-        @courses = @courses.where(date: selected_date)
+        start_date = Date.parse(params[:start_date])
+        end_date = Date.parse(params[:end_date])
+
+        @courses = @courses.where(date: start_date..end_date)
       rescue ArgumentError
-        # Manejar la excepción si la fecha no es válida
         flash[:alert] = "Formato de fecha inválido."
+      end
+    elsif params[:start_date].present?
+      begin
+        start_date = Date.parse(params[:start_date])
+        @courses = @courses.where('date >= ?', start_date)
+      rescue ArgumentError
+        flash[:alert] = "Formato de fecha inválido para la fecha de inicio."
+      end
+    elsif params[:end_date].present?
+      begin
+        end_date = Date.parse(params[:end_date])
+        @courses = @courses.where('date <= ?', end_date)
+      rescue ArgumentError
+        flash[:alert] = "Formato de fecha inválido para la fecha de fin."
       end
     end
   end
