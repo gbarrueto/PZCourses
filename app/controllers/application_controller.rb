@@ -1,6 +1,22 @@
 class ApplicationController < ActionController::Base
+  layout 'application'
+
   # Para permitir los parámetros adicionales en la creación de un usuario (registro)
   before_action :configure_permitted_parameters, if: :devise_controller?
+
+  def current_user
+    current_student || current_professor || current_administrator
+  end
+
+  def user_profile
+    @user = params[:role].capitalize.constantize.find(params[:id])
+    route = params[:role].downcase + "s/profile"
+
+    @display_personal_info = display_personal_info?
+
+    render route
+  end
+
 
   protected
 
@@ -18,6 +34,16 @@ class ApplicationController < ActionController::Base
     else
       root_path
     end
+  end
+
+  
+  private
+
+  def display_personal_info?
+    unless current_administrator or current_user == @user
+      return false
+    end
+    return true
   end
 
 end

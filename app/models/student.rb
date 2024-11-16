@@ -23,6 +23,16 @@ class Student < ApplicationRecord
   
   before_create :set_default_profile_image
   
+
+  def progress_in_course(course)
+    total_tests = course.tests.count
+    completed_tests = test_historials.where(test_id: course.tests.pluck(:id)).count
+    
+    return 0 if total_tests == 0
+    
+    (completed_tests.to_f / total_tests * 100).round(2)
+  end
+
   private
   
   def set_default_profile_image

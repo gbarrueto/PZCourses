@@ -126,16 +126,19 @@ tests_data = [
   {
     course_id: courses.first&.id,
     name: "Test de armas",
+    contents: "Armas, Disparo, Punteria",
     questions_amount: 0
   },
   {
     course_id: courses.second&.id,
     name: "Test de supervivencia",
+    contents: "Supervivencia, Trucos, Pellejeria",
     questions_amount: 0
   },
   {
     course_id: courses.third&.id,
     name: "Test de reptiliano",
+    contents: "Reptil, Reptiliar, Matar",
     questions_amount: 0
   }
 ]

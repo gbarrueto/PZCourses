@@ -8,8 +8,7 @@
 }
 
 .requests-body .styled-table thead tr {
-    background-color: #009879;
-    color: #ffffff;
+    background-color: var(--colors-zombie-5);
     text-align: left;
 }
 
@@ -19,15 +18,7 @@
 }
 
 .requests-body .styled-table tbody tr {
-    border-bottom: 1px solid #dddddd;
-}
-
-.requests-body .styled-table tbody tr:nth-of-type(even) {
-    background-color: #f3f3f3;
-}
-
-.requests-body .styled-table tbody tr:last-of-type {
-    border-bottom: 2px solid #009879;
+    border-bottom: 1px solid var(--colors-zombie-5);
 }
 
 .requests-body .styled-table tbody tr.active-row {

@@ -1,95 +1,89 @@
-<!-- Verificar que sea un procesor el que inició sesión. -->
-<% if professor_signed_in? %>
-  <%= link_to 'Crear curso', new_course_path, class: 'button' %>
-<% end %>
 
-<div id="courses">
+<!-- Declarar variables necesarias en card -->
+<% 
+display_request = student_signed_in?
+display_abandon = false
+display_add_review = false
+display_info = true
+%>
+
+<div class="index_header">    
   <h1> Cursos </h1>
-  <table class="styled-table">
-    <thead>
-      <tr>
-      <th>Título</th>
-      <th>Descripción</th>
-      <th>Alumnos</th>
-      <th>Modalidad</th>
-      <th>Profesor</th>
-      <th>Acciones</th>
-      </tr>
-    </thead>
-    <tbody>
-  <% @courses.each do |course| %>
-
-    <% @course_professor = Professor.find(course.professor_id) %>
-    <% @professor_name = @course_professor.name %>
-
-    <tr id="course_<%= course.id %>" style="transition: 1s;">
-    <td><%= course.title %></td>
-    <td><%= course.description %></td>
-    <td><%= course.people_amount %></td>
-    <td><%= course.class_type %></td>
-    <td><%= @professor_name %></td>
-    <td><%= link_to "Ver curso", course, class: "btn btn-primary" %>
-
-    <!-- Verificar que sea un estudiante el que inició sesión. -->
-    <% if student_signed_in? %>
-        <% if Request.where(student_id: current_student.id, requested_course_id: course.id).exists? or CourseStudent.where(student_id: current_student.id, course_id: course.id).exists? %>
-          <button id="request-join-button-<%= course.id %>" class= "btn btn-primary" type="button" disabled=true onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
-        <% else %>
-          <button id="request-join-button-<%= course.id %>" class= "btn btn-primary" type="button" onClick="request_join_course(<%= course.id %>, <%= course.professor.id %>, <%= current_student.id %>)">Solicitar Unirse</button>
-        <% end %>
-    <% end %>
-    </td>
-    </tr>
-  <% end %>
-    </tbody>
-  </table>  
 </div>
 
+<div id="index_header_create">
+  <!-- Verificar que sea un procesor el que inició sesión. -->
+  <% if professor_signed_in? %>
+    <%= link_to 'Crear curso', new_course_path, id: 'courses_index_create', class: 'button text-decoration-none' %>
+  <% end %>
+</div>
+
+<div id='message_and_icon'>
+  <h3> Solo es posible seleccionar un filtro a la vez </h3> 
+  <%= image_tag 'pz_icons/UI2/Moodle_Icon_Angry.png', alt: 'Un filtro a la vez', class: 'filter-icon' %>
+</div>
+
+<div class="filters">
+  <!-- Filtro por Profesor -->
+  <div class="dropdown">
+    <button class="dropdown-button" onclick="toggleDropdown('professor-dropdown')">Filtrar por Profesor</button>
+    <div id="professor-dropdown" class="dropdown-content">
+      <% @professors.each do |professor| %>
+        <a href="?professor_id=<%= professor.id %>"><%= professor.name %></a>
+      <% end %>
+    </div>
+  </div>
+
+  <!-- Filtro por Calificación Promedio -->
+  <div class="dropdown">
+    <button class="dropdown-button" onclick="toggleDropdown('rating-dropdown')">Filtrar por Calificación</button>
+    <div id="rating-dropdown" class="dropdown-content">
+      <% @ratings.each do |rating| %>
+        <a href="?rating=<%= rating %>"><%= rating %> Estrellas</a>
+      <% end %>
+      <!-- Opción para cursos sin calificación -->
+      <a href="?rating=none">Sin calificación</a>
+    </div>
+  </div>
+
+  <!-- Filtro por Fecha -->
+  <div class="dropdown">
+    <button class="dropdown-button" onclick="toggleDropdown('date-dropdown')">Filtrar por Fecha</button>
+    <div id="date-dropdown" class="dropdown-content">
+      <!-- Campo de entrada de rango de fechas -->
+      <form action="" method="get">
+        <label for="start_date">Desde:</label>
+        <input type="date" id="start_date" name="start_date">
+        
+        <label for="end_date">Hasta:</label>
+        <input type="date" id="end_date" name="end_date">
+        
+        <button type="submit">Aplicar</button>
+      </form>
+    </div>
+  </div>
 
 
+    <!-- Botón para limpiar todos los filtros -->
+  <div class="dropdown">
+    <%= link_to "Limpiar Filtros", courses_path, class: "button clear-filters" %>
+  </div>
+</div>
 
-<script>
-  function request_join_course(course_id, professor_id, student_id) {
-    const request_button = document.getElementById(`request-join-button-${course_id}`);
-    request_button.disabled = true;
+<!-- Verificar si hay cursos después de aplicar los filtros -->
+<% if @courses.empty? %>
+  <div id='no_courses_icon_message'>
+    <p>No existen cursos que coincidan con el filtro seleccionado.</p>
+    <%= image_tag 'pz_icons/UI2/Moodle_Icon_Dead.png', alt: 'Oh no', class: 'death-icon' %>
+  </div>
+<% else %>
+  <div id="courses_list" class="row row-cols-3 g-4">
+    <% @courses.each do |course| %>
+      <div class="col">
+        <%= render 'components/course/course_card', course: course, display_request: display_request, display_abandon: display_abandon, display_add_review: display_add_review, display_info: display_info %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
 
-    const course_div = document.getElementById(`course_${course_id}`);
-
-    const request_data = {
-      request: {
-        student_id: student_id,
-        requested_course_id: course_id,
-        professor_id: professor_id,
-        description: "",
-        date_course_range: "30-10-24",
-        status: "Pending",
-        request_type: "Join"
-      }
-    }
-
-    fetch(`/requests`, {
-      method: 'POST',
-      headers: {
-        'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]').getAttribute('content'), // CSRF token for Rails
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(request_data)
-    })
-    .then(response => response.json())
-    .then(data => {
-      if (data.id) {
-        // Enviada
-        course_div.style.backgroundColor = 'rgba(69, 245, 39, 0.2)';
-      }
-      else {
-        course_div.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
-        course_div.disabled = false;
-      }
-    })
-    .catch(error => {
-      course_div.style.backgroundColor = 'rgba(245, 39, 39, 0.25)';
-      console.error('Error:', error)
-      request_button.disabled = false;
-    });
-  }
-</script>
+<%= javascript_include_tag 'filters', defer: true %>

@@ -1,0 +1,91 @@
+
+<!-- Parámetros: { course: Course, bool: { display_request, display_abandon, display_add_review } } -->
+
+<!-- Calcular el promedio de las calificaciones del curso -->
+<% if course.reviews.any? %>
+  <% average_rating = course.reviews.average(:calification).to_f.round %>
+<% else %>
+  <% average_rating = 'none' %>
+<% end %>
+
+
+<div class="card">
+  <div class="card_container">
+
+    <!-- Card front -->
+    <div class="card-body card_front">
+      
+      <h2 class="card-title"> <%= course.title %> </h2>
+
+      <ul id="average_calification" class="horizontal_elements">
+        <% if average_rating == 'none' %>
+          <p>- Sin reviews -</p>
+        <% else %>
+          <% for i in 0...average_rating do %>
+            <li class="calification"></li>
+          <% end %>
+        <% end %>
+      </ul>
+
+      <!-- Cargar imagen -->
+      <% if course.course_image.representable? %>
+        <%= image_tag course.course_image, class: "course_image", alt: "Course Image" %>
+      <% else %>
+        <p><em>- Curso sin imagen -</em></p>
+      <% end %>
+      
+      <div class="course_card_header_info">
+        <p class="card-text"><strong>Profesor:</strong> <%= course.professor.name %> <p>
+        <p><strong>Modalidad:</strong> <%= course.class_type %> <p>
+      </div>
+
+    </div>
+
+
+    <!-- Card Back -->
+    <div class="card-body card_back">
+
+      <!-- Header -->
+      <div id="back_header_<%= course.id %>" class="card_back_header">
+
+        <%= link_to course, class: "text-decoration-none" do %>
+          <h2>Ver curso</h2>
+        <% end %>
+
+        <% if display_request %>
+          <% if !(Request.where(student_id: current_student.id, requested_course_id: course.id).exists? or CourseStudent.where(student_id: current_student.id, course_id: course.id).exists?) %>
+            <button id="request-join-button-<%= course.id %>" 
+                    class= "button" 
+                    type="button" 
+                    onClick="request_join_course_show(<%= course.to_json %>, <%= course.professor.id %>, <%= current_student.to_json %>)">
+              Solicitar Unirse
+            </button>
+          <% elsif Request.where(student_id: current_student.id, requested_course_id: course.id).exists? %>
+            <% request = Request.find_by(student_id: current_student.id, requested_course_id: course.id) %>
+            <button id="request-cancel-button-<%= request.id %>" 
+                    class= "button" 
+                    type="button" 
+                    onClick="request_cancel_request(<%= request.id %>, <%= course.to_json %>, <%= current_student.to_json %>)">
+              Cancelar solicitud
+            </button>
+          <% end %>
+        <% end %>
+
+      </div>
+
+      <div class="card_back_info">
+        <% if display_info %>
+          <p><strong>Fecha:</strong> <%= course.date.in_time_zone('Santiago').strftime('%d-%m-%Y') %> <p>
+          <p class="course_card_description"><em><%= course.description %></em><p>
+        <% elsif student_signed_in? %>
+          <% if !Review.where(student_id: current_student.id, course_id: course.id).exists? %>
+            <%= link_to 'Añadir Review', new_review_path(:course_id => course.id), class: 'button secondary_button' %>
+          <% end %>
+          <button id="abandon-button-<%= course_student_id %>" class="button dangerous_button" type="button" onClick="abandon_course(<%= course_student_id %>)">Abandonar Curso</button>
+        <% end %>
+      </div>
+
+    </div>
+
+  </div>
+</div>

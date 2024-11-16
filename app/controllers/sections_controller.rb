@@ -92,14 +92,14 @@ class SectionsController < ApplicationController
 
   def authorize_professor
     @course = Course.find(params[:course_id])
-    unless current_professor == @course.professor
+    unless current_professor == @course.professor || current_administrator
       redirect_to course_url(@course), alert: "You are not authorized to perform this action."
     end
   end
 
   def authorize_student_or_professor
     @course = Course.find(params[:course_id])
-    unless is_student_enrolled || current_professor == @course.professor
+    unless is_student_enrolled || current_professor == @course.professor || current_administrator
       redirect_to course_url(@course), alert: "No puedes acceder a los contenidos de este curso."
     end
   end

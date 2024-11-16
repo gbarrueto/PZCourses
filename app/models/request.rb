@@ -5,7 +5,7 @@ class Request < ApplicationRecord
 
   validates :description, presence: false, length: { maximum: 500 }
   validates :date_course_range, presence: true
-  validates :status, presence: true , inclusion: { in: ["Accepted", "Pending", "Rejected"], 
+  validates :status, presence: true , inclusion: { in: ["Accepted", "Pending", "Rejected", "Canceled"], 
                                   message: "%{value} not a valid status" }
 
   validates :request_type, presence: true , inclusion: { in: ["Join", "Drop"] , message: "%{value} not a valid type" }

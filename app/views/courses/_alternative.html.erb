@@ -4,6 +4,6 @@
     <%= f.input_field :_destroy, as: :hidden %>
     <%= link_to 'Eliminar', '#', class: 'remove_record_alternative btn btn-danger' %>
     <%= f.input :body, label: "Alternativa" %>
-    <%= f.input :correct, as: :boolean, label: "¿Es correcta?" %>
+    <%= f.input :correct, input_html: { class: '' }, as: :boolean, label: "¿Es correcta?" %>
   </div>
 </div>

@@ -1,19 +1,216 @@
-/*
- * This is a manifest file that'll be compiled into application.css, which will include all the files
- * listed below.
- *
- * Any CSS (and SCSS, if configured) file within this directory, lib/assets/stylesheets, or any plugin's
- * vendor/assets/stylesheets directory can be referenced here using a relative path.
- *
- * You're free to add application-wide styles to this file and they'll appear at the bottom of the
- * compiled file so the styles you add here take precedence over styles defined in any other CSS
- * files in this directory. Styles in this file should be added after the last require_* statement.
- * It is generally better to create a new file per style scope.
- *
- *= require_tree .
- *= require_self
- */
+
+:root {
+  
+  /* Game colors */
+
+  /* Night colors */
+  --colors-night-1: rgb(13, 25, 31);
+  --colors-night-2: rgb(30, 30, 82);
+  --colors-night-3: rgb(25, 60, 176);
+  --colors-night-4: rgb(76, 150, 149);
+  --colors-night-5: rgb(149, 125, 125);
+  --colors-night-6: rgb(149, 149, 201);
+  --colors-night-7: rgb(107, 97, 168);
+  --colors-night-8: rgb(73, 49, 101);
+  --colors-night-9: rgb(119, 10, 191);
+
+  /* Map colors */
+  --colors-map-dark-grass            : rgb(90, 100, 35);
+  --colors-map-medium-grass          : rgb(117, 118, 47);
+  --colors-map-light-grass           : rgb(145, 134, 61);
+  --colors-map-sand                  : rgb(210, 201, 161);
+  --colors-map-dark-asphalt          : rgb(100, 100, 100);
+  --colors-map-medium-asphalt        : rgb(120, 120, 120);
+  --colors-map-light-asphalt         : rgb(165, 160, 139);
+  --colors-map-dirt                  : rgb(121, 69, 22);
+  --colors-map-water                 : rgb(0, 139, 255);
+  --colors-map-dark-pothole          : rgb(109, 100, 102);
+  --colors-map-light-pothole         : rgb(130, 121, 121);
+  --colors-map-trees                 : rgb(254, 1, 0);
+  --colors-map-trees-dk-grass        : rgb(128, 0, 0);
+  --colors-map-less-trees-dk-grass   : rgb(64, 0, 0);
+  --colors-map-grass-trees           : rgb(1, 128, 1);
+  --colors-map-bushes-trees-dk-grass : rgb(255, 1, 255);
+  /* Zombie style colors */
+  --colors-zombie-1: rgb(181, 182, 156);
+  --colors-zombie-2: rgb(125, 126, 115);
+  --colors-zombie-3: rgb(140, 147, 141);
+  --colors-zombie-4: rgb(111, 147, 116);
+  --colors-zombie-5: rgb(68, 90, 71);
+  --colors-zombie-6: rgb(135, 105, 105);
+  --colors-zombie-7: rgb(109, 65, 65);
+  --colors-zombie-8: rgb(123, 30, 30);
+  --colors-zombie-9: rgb(66, 32, 32);
+  --colors-zombie-10: rgb(58, 9, 9);
+
+  /* Extra colors */
+  --colors-extra-1: rgb(218, 224, 228);
+
+
+  /* General parameters */
+  --main-background-color: var(--colors-night-1);
+  --font-general-color: var(--colors-extra-1);
+  --font-general-size: 1.5vw;
+
+  --main-font: Papyrus, "Covered By Your Grace", serif;
+
+  /* Navbar parameters */
+  --navbar-font-color: var(--colors-extra-1);
+  --navbar-hover-font-color: var(--colors-extra-1);
+  --navbar-border-color: var(--colors-map-less-trees-dk-grass);
+  --navbar-effect-color: var(--colors-map-less-trees-dk-grass);
+  --navbar-hover-backgound-image: url('blood1.png');
+
+  /* Home containers parameters */
+  --welcome-background-image: url('blood2.png');
+  --col-4-backgound-color: #646464;
+  --container-row-height: 15vw;
+
+  scrollbar-color: var(--colors-extra-1) transparent;
+}
+
+body {
+  background-color: var(--main-background-color);
+
+  font-family: var(--main-font);
+  font-size: var(--font-general-size);
+  color: var(--font-general-color);
+
+  margin-bottom: 5vw;
+}
+
+header {
+  height: auto;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
 h1 {
-    color: rgb(52, 146, 222);
-    font-size: 5em;
+  font-size: 3.5vw;
+  font-weight: 900;
+  margin: 0 0;
+}
+
+h2, h3 {
+  font-weight: bold;
+  margin: 0 0;
+}
+
+p {
+  margin: 0;
+}
+
+
+
+/* * * * * * Define own classes * * * * * */
+
+/* Containers */
+.vertical_container {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  gap: 1em;
+}
+
+.section_header {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 5%;
+}
+
+.left-align {
+  justify-content: left;
+}
+.center-align {
+  justify-content: center;
+}
+.align-center {
+  align-items: center;
+  align-content: center;
+}
+
+
+/* Inputs */
+.input_box {
+  padding: 2%;
+  border: none;
+  border-radius: 5%;
+  background-color: transparent;
+  background-image: url('pz_icons/UI/ui.png');
+  background-size: 864% 2500%;
+  background-repeat: no-repeat;
+  background-position: 0.1% 96%;
+  color: var(--colors-night-4);
+  transition: .3s;
+}
+.input_box:hover, .input_box:focus {
+  color: var(--colors-extra-1);
+  outline: none;
+  box-shadow: 0 0 1em 1px var(--colors-map-grass-trees);
+  background-color: transparent;
+}
+.input_box::placeholder {
+  color: inherit;
+}
+
+
+/* Buttons */
+.button {
+  border: 1px solid var(--colors-map-dirt);
+  border-radius: .9vw;
+  padding: .5vw 1.5vw;
+
+  background-color: var(--colors-map-dirt);
+
+  color: var(--colors-extra-1);
+  font-size: 1.3vw;
+  text-decoration: none;
+
+  transition: .3s;
+}
+.button:hover {
+  border-color: var(--colors-map-less-trees-dk-grass);
+  background-color: var(--colors-map-less-trees-dk-grass);
+}
+.button:active {
+  transform: scale(.9);
+}
+.button:disabled {
+  cursor: default;
+  background-color: var(--colors-map-dark-asphalt);
+  border-color: var(--colors-map-dark-asphalt);
+  color: var(--colors-map-light-pothole);
+}
+
+.primary_button {
+  border-color: var(--colors-zombie-1);
+  background-color: var(--colors-zombie-1);
+  color: var(--colors-zombie-9);
+}
+.primary_button:hover {
+  border-color: var(--colors-zombie-2);
+  background-color: var(--colors-zombie-2);
+  color: var(--colors-zombie-8);
+}
+
+.secondary_button {
+  border-color: var(--colors-night-6);
+  background-color: var(--colors-night-6);
+  color: var(--colors-zombie-10);
+}
+.secondary_button:hover {
+  border-color: var(--colors-night-7);
+  background-color: var(--colors-night-7);
+  color: var(--colors-zombie-9);
+}
+
+.dangerous_button {
+  border-color: var(--colors-map-trees);
+  background-color: var(--colors-map-trees);
+}
+.dangerous_button:hover {
+  border-color: var(--colors-map-trees-dk-grass);
+  background-color: var(--colors-map-trees-dk-grass);
 }

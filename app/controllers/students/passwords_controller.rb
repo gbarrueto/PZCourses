@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class Students::PasswordsController < Devise::PasswordsController
+  layout 'reg_session'
+  
   # GET /resource/password/new
   # def new
   #   super

@@ -1,21 +1,25 @@
 
 <div class="review_form">
-  <%= form_with(model: @review, local: true) do |f| %>
+  <%= form_with(model: @review, local: true, class: 'vertical_container') do |f| %>
 
   <%= hidden_field_tag :course_id, course_id %>
   
   <div class="field">
     <%= f.label :calification, "Calificación" %><br/>
 
-    <% for i in 1..5 do %>
-      <%= f.radio_button :calification, i %>
-      <%= f.label :calification, i, :value => i %>
-    <% end %>
+    <ul class="list-unstyled d-flex center-align gap-3">
+      <% for i in 1..5 do %>
+        <li>
+          <%= f.radio_button :calification, i %>
+          <%= f.label :calification, i, :value => i %>
+        </li>
+      <% end %>
+    </ul>
   </div>
   
   <div class="field">
     <%= f.label :body, "Mensaje" %><br/>
-    <%= f.text_area :body, size: "70x5" %>
+    <%= f.text_area :body, class: 'input_box', size: "70x5" %>
   </div>
 
   <div class="actions">

@@ -1,0 +1,136 @@
+
+<% if navbar_id == "profileNav" %>
+  <% class_name = "navbar navbar-expand-lg"  %>
+<% else %>
+  <% class_name = "navbar navbar-expand-lg navbar-light" %>
+<% end %>
+
+<nav id="<%= navbar_id %>" class="<%= class_name %>">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">
+      <img src="<%= asset_path 'zomboidIcon64.png' %>" alt="Logo" class="d-inline-block align-text-middle">
+      <p>PZCourses</p>
+    </a>
+    <div class= "navbar-messages">
+      <% if notice %>
+        <p class="nav_notice" style="color: green; margin-bottom: 0rem"><%= notice %></p>
+      <% else %>
+        <p class="nav_alert" style="color: red; margin-bottom: 0rem;"><%= alert %></p>
+      <% end %>
+    </div>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <!-- Si el admin no esta logueado, mostrar todo en la navbar -->
+        <% if administrator_signed_in? %>
+          <li class="nav-item">
+            <a class="nav-link" href="<%= administrator_panel_path %>">Panel de Administración</a>
+          </li>
+          <li class="nav-item">
+            <%= button_to 'Desconectarse', destroy_administrator_session_path, method: :delete, id: 'logout_button', class: 'btn btn-link nav-link' %>
+          </li>
+        <%else%>
+          <li class="nav-item">
+            <a class="nav-link" href="<%= courses_path %>">Cursos</a>
+          </li>
+
+          <% if student_signed_in? or professor_signed_in? %>
+
+          <% if student_signed_in? %>
+            <li class="nav-item">
+              <a class="nav-link" href="<%= course_students_path %>">Mis Cursos</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="<%= requests_path %>">Mis solicitudes</a>
+            </li>
+
+            <!-- Profile -->
+            <li class="nav-item profile_item">
+              <a class="nav-link" style="text-align: center;" href="<%= student_profile_path %>">
+                <% if current_student.profile_image.representable? %>
+                  <%= image_tag current_student.profile_image.representation(resize_to_fit: [30, 30]), alt: "Mi Perfil" %>
+                <% end %>
+              </a>
+            </li>
+
+            <li class="nav-item session_item">
+              <%= button_to 'Desconectarse', destroy_student_session_path, method: :delete, id: 'logout_button', class: 'btn btn-link nav-link' %>
+            </li>
+          <% elsif professor_signed_in? %>
+          <li class="nav-item">
+            <a class="nav-link" href="<%= requests_path %>">Solicitudes</a>
+          </li>
+          <li class="nav-item">
+              <a class="nav-link" href="<%= professor_courses_path %>">Mis Cursos</a>
+            </li>
+
+          <!-- Profile -->
+          <li class="nav-item profile_item">
+            <a class="nav-link" href="<%= professor_profile_path %>">
+              <% if current_professor.profile_image.representable? %>
+                <%= image_tag current_professor.profile_image.representation(resize_to_fit: [30, 30]), alt: "Mi Perfil" %>
+              <% end %>
+            </a>
+          </li>
+
+          <li class="nav-item session_item">
+            <%= button_to 'Desconectarse', destroy_professor_session_path, method: :delete, id: 'logout_button', class: 'btn btn-link nav-link' %>
+          </li>
+          <% end %>
+
+          <% else %>
+          <!-- Activar modal de opciones -->
+          <li class="nav-item session_item">
+            <button id="loginBtn" class="session_button" data-bs-toggle="modal" data-bs-target="#optionsModal_login">Iniciar Sesión</button>
+          </li>
+          <li class="nav-item session_item">
+            <button id="registerBtn" class="session_button" data-bs-toggle="modal" data-bs-target="#optionsModal_reg">Registrarse</button>
+          </li>
+
+          <!-- Modal de opciones -->
+          <% if !(professor_signed_in? or student_signed_in?)%>
+            <div id="optionsModal_login" class="modal fade" tabindex="-1" role="dialog">
+              <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h3 class="modal-title">¿Rol?</h3>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <div class="modal-body">
+                    <button id="studentLogin" type="button" class="btn btn-primary" onclick="window.location.href='/students/sign_in'" data-bs-dismiss="modal">Alumno</button>
+                    <button id="professorLogin" type="button" class="btn btn-secondary" onclick="window.location.href='/professors/sign_in'" data-bs-dismiss="modal">Profesor</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="optionsModal_reg" class="modal fade" tabindex="-1" role="dialog">
+              <div class="modal-dialog modal-dialog-centered" role="document">
+                <div class="modal-content">
+                  <div class="modal-header">
+                    <h3 class="modal-title">¿Rol?</h3>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
+                      <span aria-hidden="true">&times;</span>
+                    </button>
+                  </div>
+                  <div class="modal-body">
+                    <button id="studentLogin" type="button" class="btn btn-primary" onclick="window.location.href='/students/sign_up'" data-bs-dismiss="modal">Alumno</button>
+                    <button id="professorLogin" type="button" class="btn btn-secondary" onclick="window.location.href='/professors/sign_up'" data-bs-dismiss="modal">Profesor</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+
+          <% end %>
+        <% end %>
+
+      </ul>
+    </div>
+  </div>
+</nav>
+

@@ -1,4 +1,5 @@
 class TestHistorialsController < ApplicationController
+  layout 'courses'
 
   def show
     @test_historial = TestHistorial.find(params[:id])
@@ -56,6 +57,13 @@ class TestHistorialsController < ApplicationController
     session.delete(:test_start_time)
 
     redirect_to test_historial_path(@test_historial), notice: 'Test completado con éxito.'
+  end
+
+  def destroy
+    @test_historial = TestHistorial.find(params[:id])
+    if @test_historial
+      @test_historial.destroy
+    end
   end
 
 end

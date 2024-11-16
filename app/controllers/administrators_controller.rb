@@ -1,7 +1,7 @@
 class AdministratorsController < ApplicationController
   before_action :authenticate_administrator!
   
-  layout 'courses'
+  layout 'admin'
 
   def panel
   end
@@ -28,6 +28,13 @@ class AdministratorsController < ApplicationController
 
   def student_courses
     @student_courses = CourseStudent.all
+  end
+
+  def mailboxes
+    @mailboxes = Mailbox.all
+  end
+
+  def complaints
   end
 
   def destroy_student
@@ -86,12 +93,62 @@ class AdministratorsController < ApplicationController
   def destroy_student_course
     @student_course = CourseStudent.find(params[:id])
     if @student_course.destroy
-      flash[:notice] = "El estudiantes fue borrado exitosamente del curso."
+      flash[:notice] = "El estudiante fue eliminado exitosamente del curso."
       redirect_to administrator_student_courses_path
     else
-      flash[:alert] = "Hubo un error al borar el estudiante del curso."
+      flash[:alert] = "Hubo un error al eliminar el estudiante del curso."
       redirect_to administrator_student_courses_path
     end
   end
+
+
+  def student_profile
+    @user = Student.find(params[:id])
+    render 'students/profile'
+  end
+
+  def student_edit
+    @user = Student.find(params[:id])
+    render 'students/edit'
+  end
+
+  def student_update
+    @user = Student.find(params[:id])
+    if @user.update(student_params)
+      redirect_to admin_student_edit_path(@user.id), notice: "Estudiante actualizado"
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def professor_profile
+    @user = Professor.find(params[:id])
+    render 'professors/profile'
+  end
+
+  def professor_edit
+    @user = Professor.find(params[:id])
+    render 'professors/edit'
+  end
+
+  def professor_update
+    @user = Professor.find(params[:id])
+    if @user.update(professor_params)
+      redirect_to admin_professor_edit_path(@user.id), notice: "Profesor actualizado"
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  private
+
+  def student_params
+    params.require(:student).permit(:name, :description, :profile_image, :phone, :email)
+  end
+
+  def professor_params
+    params.require(:professor).permit(:name, :description, :profile_image, :phone, :email)
+  end
+
 
 end

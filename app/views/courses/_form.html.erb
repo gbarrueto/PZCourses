@@ -1,12 +1,21 @@
-<%= simple_form_for(@course) do |f| %>
+<script>
+  if (!window.location.hash) {
+    window.location = window.location + '#loaded';
+    window.location.reload();
+  }
+</script>
+
+<%= simple_form_for(@course, html: {class:'new_course vertical_container align-center'}, defaults: { input_html: { class: "input_box" } }) do |f| %>
   <%= f.error_notification %>
 
 
   <div class='course-inputs'>
     <h1>Curso</h1>
 
+    <hr>
+
     <div id='title-input'>
-      <%= f.input :title %>
+      <%= f.input :title, label: 'Título' %>
     </div>
 
     <div id='description-input'>
@@ -17,20 +26,24 @@
       <%= f.input :class_type, collection: Course::CLASS_TYPES, label: "Formato", prompt: "Seleccione una modalidad" %>
     </div>
 
+    <div id='image-input'>
+      <%= f.input :course_image, label: "Imagen de curso" %>
+    </div>
+
     <div id='btn-Test' class="centered-button">
-      <%= link_to_add_test 'Agregar Evaluación', f, :tests, class: 'btn btn-primary' %>
+      <%= link_to_add_test 'Agregar Evaluación', f, :tests, class: 'button secondary_button' %>
     </div>
 
   </div>
 
-  <div class="fields">
+  <div class="fields vertical_container align-center">
     <%= f.simple_fields_for :tests do |builder| %>
       <%= render 'test', f: builder %>
     <% end %>
   </div>
 
   <div class="form-actions centered-button">
-    <%= f.button :submit, class: 'submit-button' %>
+    <%= f.button :submit, class: 'button primary_button' %>
   </div>
 <% end %>
 <%= javascript_include_tag 'custom_fields', defer: true %>

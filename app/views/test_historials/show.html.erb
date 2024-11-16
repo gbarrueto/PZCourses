@@ -1,41 +1,46 @@
 <!-- app/views/test_historials/show.html.erb -->
-<h1 class="text-center">Resultados del Test</h1>
 
-<div class="result-summary">
-  <p><strong>Preguntas Totales:</strong> <%= @test_historial.total_questions %></p>
-  <p><strong>Respuestas Correctas:</strong> <%= @test_historial.correct_questions %></p>
-  <p><strong>Fecha:</strong> <%= @test_historial.initial_date.strftime("%d/%m/%Y") %></p>
-  <p><strong>Tiempo Inicial:</strong> <%= @test_historial.initial_date.strftime("%H:%M:%S") %></p>
-  <p><strong>Tiempo Final:</strong> <%= @test_historial.final_date.strftime("%H:%M:%S") %></p>
-  <p><strong>Tiempo Total:</strong> <%= Time.at(@test_historial.total_time).utc.strftime("%H:%M:%S") %></p>
-</div>
+<div class="container pt-4">
+  <h1 class="text-center">Resultados del Test</h1>
 
-<hr>
+  <div class="result-summary vertical_container">
+    <p><strong>Preguntas Totales:</strong> <%= @test_historial.total_questions %></p>
+    <p><strong>Respuestas Correctas:</strong> <%= @test_historial.correct_questions %></p>
+    <p><strong>Fecha:</strong> <%= @test_historial.initial_date.strftime("%d/%m/%Y") %></p>
+    <p><strong>Tiempo Inicial:</strong> <%= @test_historial.initial_date.strftime("%H:%M:%S") %></p>
+    <p><strong>Tiempo Final:</strong> <%= @test_historial.final_date.strftime("%H:%M:%S") %></p>
+    <p><strong>Tiempo Total:</strong> <%= Time.at(@test_historial.total_time).utc.strftime("%H:%M:%S") %></p>
+  </div>
 
-<h2 class="mt-4">Retroalimentación de las preguntas:</h2>
+  <hr>
 
-<div class="feedback-list">
-  <% @test_historial.answers.each do |answer| %>
-    <div class="question-feedback">
-      <h3><%= answer.question.body %></h3>
+  <h2 class="mt-4">Retroalimentación de las preguntas:</h2>
 
-      <p><strong>Tu respuesta:</strong> <%= answer.alternative.body %></p>
+  <div class="feedback-list">
+    <% @test_historial.answers.each do |answer| %>
+      <div class="question-feedback">
+        <h3><%= answer.question.body %></h3>
 
-      <% if answer.alternative.correct? %>
-        <p class="correct">✅ ¡Correcto!</p>
-      <% else %>
-        <p class="incorrect">❌ ¡Incorrecto! Observa la retroalimentación.</p>
+        <p><strong>Tu respuesta:</strong> <%= answer.alternative.body %></p>
 
-        <!-- Feedback si la respuesta es incorrecta -->
-        <% if answer.question.feedback.present? %>
-          <p class="feedback"><strong>Retroalimentación:</strong> <%= answer.question.feedback %></p>
+        <% if answer.alternative.correct? %>
+          <p class="correct">✅ ¡Correcto!</p>
+        <% else %>
+          <p class="incorrect">❌ ¡Incorrecto! Observa la retroalimentación.</p>
+
+          <!-- Feedback si la respuesta es incorrecta -->
+          <% if answer.question.feedback.present? %>
+            <p class="feedback"><strong>Retroalimentación:</strong> <%= answer.question.feedback %></p>
+          <% else %>
+            <p class="feedback"><em>El profesor no agregó retroalimentación para esta pregunta :(</em></p>
+          <% end %>
         <% end %>
-      <% end %>
-    </div>
-    <hr>
-  <% end %>
-</div>
+      </div>
+      <hr>
+    <% end %>
+  </div>
 
-<div class="text-center">
-  <%= link_to "Volver", course_tests_path(@course), class: "btn btn-primary" %>
+  <div class="text-center">
+    <%= link_to "Volver", course_tests_path(@course), class: "button" %>
+  </div>
 </div>

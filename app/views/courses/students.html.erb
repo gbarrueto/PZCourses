@@ -1,0 +1,51 @@
+
+<header class="section_header left-align">
+  <%= link_to 'Volver al curso', @course, class: 'button' %>
+  <h2><%= @course.title %></h2>
+</header>
+
+<div id="students" class="vertical_container">
+
+  <h1> Participantes del curso <% @course.title %> </h1>
+
+  <table id="alumni_table" class="styled-table">
+
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Email</th>
+        <th>Rol</th>
+        <%if current_administrator or current_professor%>
+            <th>Acciones</th>
+        <%end%>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr>
+        <td><%= link_to @professor.name, user_profile_path('professor', @professor.id), class: 'user_link' %></td>
+          <td><%= @professor.email %></td>
+          <td>Profesor</td>
+          <%if current_administrator%>
+            <td>
+              <%= link_to 'Eliminar', destroy_professor_path(@professor), class: "btn btn-danger", data: {turbo_method: :delete, turbo_confirm: "¿Estás seguro que deseas eliminar a #{@professor.name} del curso? Esta acción eliminará también el curso." } %>
+            </td>
+          <% elsif current_professor %>
+            <td>¡Eres tu!</td>
+          <%end%>
+      <% @students.each do |student| %>
+        <% sc = CourseStudent.find_by(student_id: student.id, course_id: @course.id) %>
+        <tr>
+          <td><%= link_to student.name, user_profile_path('student',student.id), class: 'user_link' %></td>
+          <td><%= student.email %></td>
+          <td>Estudiante</td>
+          <%if current_administrator or current_professor%>
+            <td>
+              <%= link_to 'Eliminar', course_student_path(sc), class: "btn btn-danger", data: {turbo_method: :delete, turbo_confirm: "¿Estás seguro que deseas eliminar a #{student.name} del curso?" } %>
+            </td>
+          <%end%>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>  
+</div>
