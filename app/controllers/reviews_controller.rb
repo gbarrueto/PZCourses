@@ -1,4 +1,5 @@
 class ReviewsController < ApplicationController
+  layout 'courses'
   # Este controlador es para las reviews que los estudiantes hacen a los cursos
 
   # El estudiante debe estar autenticado para crear, editar o eliminar una review
