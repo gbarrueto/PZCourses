@@ -7,10 +7,14 @@
   <div class="field">
     <%= f.label :calification, "Calificación" %><br/>
 
-    <% for i in 1..5 do %>
-      <%= f.radio_button :calification, i %>
-      <%= f.label :calification, i, :value => i %>
-    <% end %>
+    <ul class="list-unstyled d-flex center-align gap-3">
+      <% for i in 1..5 do %>
+        <li>
+          <%= f.radio_button :calification, i %>
+          <%= f.label :calification, i, :value => i %>
+        </li>
+      <% end %>
+    </ul>
   </div>
   
   <div class="field">
