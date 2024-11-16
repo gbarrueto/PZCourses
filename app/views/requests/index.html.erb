@@ -41,7 +41,6 @@
           <tr style="text-align: center;">
             <th>Profesor</th>
             <th>Curso</th>
-            <th>Tipo solicitud</th>
             <th>Cancelar</th>
           </tr>
         </thead>
@@ -50,7 +49,6 @@
         <tr id="request_<%= request.id %>" style="transition: 1s;">
           <td><%= Professor.find(request.professor_id).name %></td>
           <td><%= Course.find(request.requested_course_id).title %></td>
-          <td><%= request.request_type %></td>
           <td>
           <button id="request-cancel-button-<%= request.id %>" 
             class="button" 
