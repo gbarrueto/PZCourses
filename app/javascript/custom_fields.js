@@ -35,7 +35,7 @@ $(document).on('turbo:load', function() {
 
   $('form').on('click', '.remove_record_alternative', function(event) {
     $(this).prev('input[type=hidden]').val('1');
-    $(this).closest('.alternative-section').hide();
+    $(this).closest('.alternative-section').remove();
     return event.preventDefault();
   });
 
